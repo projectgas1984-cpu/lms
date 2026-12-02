@@ -1075,18 +1075,19 @@
         const isLatihan = u.Jenis === "LATIHAN";
         const izin = u.Hasil ? u.Hasil.Izin_Ulang : "";
         let actionBtn = "";
-        if (!u.Sudah_Dikerjakan) {
+      if (!u.Sudah_Dikerjakan) {
           actionBtn = `<button onclick="mulaiUjian('${u.ID_Ujian}', ${u.Butuh_Token})" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">Kerjakan</button>`;
         } else {
           const skorBadge = `<div class="text-right"><span class="text-[11px] text-slate-500 block">Nilai</span><span class="font-extrabold text-lg text-emerald-700">${u.Hasil.Skor_Akhir}</span></div>`;
+          const btnHasil = `<button onclick="lihatHasilUjian('${u.ID_Ujian}')" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold">📊 Lihat Hasil</button>`;
           if (isLatihan) {
-            actionBtn = `<div class="flex items-center gap-2">${skorBadge}<button onclick="mulaiUjian('${u.ID_Ujian}', ${u.Butuh_Token})" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold">🔄 Ulang</button></div>`;
+            actionBtn = `<div class="flex flex-wrap items-center justify-end gap-2">${skorBadge}${btnHasil}<button onclick="mulaiUjian('${u.ID_Ujian}', ${u.Butuh_Token})" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold">🔄 Ulang</button></div>`;
           } else if (izin === "DISETUJUI") {
-            actionBtn = `<div class="flex items-center gap-2">${skorBadge}<button onclick="mulaiUjian('${u.ID_Ujian}', ${u.Butuh_Token})" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">🔄 Ulang (Diizinkan)</button></div>`;
+            actionBtn = `<div class="flex flex-wrap items-center justify-end gap-2">${skorBadge}${btnHasil}<button onclick="mulaiUjian('${u.ID_Ujian}', ${u.Butuh_Token})" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">🔄 Ulang (Diizinkan)</button></div>`;
           } else if (izin === "DIMINTA") {
-            actionBtn = `<div class="flex items-center gap-2">${skorBadge}<span class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-500 text-[11px] font-semibold">⏳ Menunggu Izin</span></div>`;
+            actionBtn = `<div class="flex flex-wrap items-center justify-end gap-2">${skorBadge}${btnHasil}<span class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-500 text-[11px] font-semibold">⏳ Menunggu Izin</span></div>`;
           } else {
-            actionBtn = `<div class="flex items-center gap-2">${skorBadge}<button onclick="mintaIzinUlang('${u.ID_Ujian}')" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold">🙋 Minta Ulang</button></div>`;
+            actionBtn = `<div class="flex flex-wrap items-center justify-end gap-2">${skorBadge}${btnHasil}<button onclick="mintaIzinUlang('${u.ID_Ujian}')" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold">🙋 Minta Ulang</button></div>`;
           }
         }
         return `
@@ -1464,10 +1465,95 @@
       }).join("");
     }
     function confirmKeluarCBT() {
+      if (!document.getElementById("cbtHasilBox").classList.contains("hidden")) {
+        tutupHasilCBT();
+        return;
+      }
       askConfirm("Keluar dari layar ujian? Waktu tetap berjalan dan jawaban sementara tersimpan.", () => {
         stopCBTTimer();
         showView("viewSiswa");
       });
+    }
+    function tampilkanHasilCBT(res, info) {
+      document.getElementById("cbtJudul").innerText = info.Judul;
+      document.getElementById("cbtMapel").innerText = info.Mapel;
+      document.getElementById("cbtArena").classList.add("hidden");
+      document.getElementById("cbtHasilBox").classList.remove("hidden");
+      document.getElementById("hasilStatus").innerText = res.statusKoreksi;
+
+      document.getElementById("hasilFoto").innerHTML = renderAvatarHTML(currentUser.foto, currentUser.nama);
+      document.getElementById("hasilNama").innerText = currentUser.nama;
+      document.getElementById("hasilMeta").innerText = "NISN: " + currentUser.nisn + " • Kelas " + currentUser.kelas;
+      document.getElementById("hasilUjianInfo").innerText = info.Mapel + " — " + info.Judul;
+
+      const rank = Number(res.peringkat || 0);
+      const cardEl = document.getElementById("hasilCard");
+      const fotoEl = document.getElementById("hasilFoto");
+      const badgeEl = document.getElementById("hasilRankBadge");
+
+      if (rank >= 1 && rank <= 3) {
+        const medalIcon = rank === 1 ? "🏆" : rank === 2 ? "🥈" : "🥉";
+        cardEl.className = "relative bg-gradient-to-b from-amber-50/70 to-white border-2 border-amber-400 ring-4 ring-amber-200/60 rounded-2xl p-6 text-center shadow-md overflow-hidden";
+        fotoEl.className = "w-20 h-20 rounded-full bg-amber-100 text-amber-800 border-2 border-amber-400 ring-2 ring-amber-200 overflow-hidden flex items-center justify-center font-bold text-2xl shadow-xs";
+        badgeEl.className = "absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold flex items-center gap-1.5 bg-amber-100 text-amber-900 border border-amber-300 shadow-xs";
+        badgeEl.innerHTML = `<span>${medalIcon}</span><span>Juara #${rank}</span>`;
+      } else {
+        cardEl.className = "relative bg-white border-2 border-emerald-500 rounded-2xl p-6 text-center shadow-sm overflow-hidden";
+        fotoEl.className = "w-20 h-20 rounded-full bg-emerald-100 text-emerald-800 border-2 border-emerald-500 overflow-hidden flex items-center justify-center font-bold text-2xl shadow-xs";
+        badgeEl.className = "absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200";
+        badgeEl.innerHTML = rank > 0 ? `<span>Peringkat #${rank}</span>` : "";
+      }
+      if (rank <= 0) badgeEl.classList.add("hidden");
+
+      if (window.anime) {
+        anime({ targets: { val: 0 }, val: res.nilaiAuto, round: 1, duration: 900, update: anim => document.getElementById("hasilSkorAngka").innerText = anim.animations[0].currentValue });
+      } else document.getElementById("hasilSkorAngka").innerText = res.nilaiAuto;
+
+      document.getElementById("hasilPembahasanList").innerHTML = (res.detail || []).map(d => `
+        <div class="bg-white border border-emerald-100 rounded-xl p-4 text-sm">
+          <div class="flex justify-between items-center mb-1">
+            <span class="font-bold">Soal #${d.no} (${d.tipe})</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded ${d.tipe === 'ISIAN' ? 'bg-amber-100 text-amber-800' : d.benar ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+              ${d.tipe === 'ISIAN' ? 'Menunggu Koreksi' : d.benar ? 'Benar' : 'Kurang Tepat'}
+            </span>
+          </div>
+          <div class="text-slate-700 mb-2">${formatTextRTL(d.teks)}</div>
+          ${d.penjelasan ? `<div class="p-2.5 bg-emerald-50/50 rounded-lg text-xs text-slate-600"><b>Pembahasan:</b> ${d.penjelasan}</div>` : ''}
+        </div>`).join("");
+    }
+
+    async function lihatHasilUjian(idUjian) {
+      showLoading("Memuat hasil ujian...");
+      try {
+        const res = await apiCall("getHasilUjianSiswa", { nisn: currentUser.nisn, idUjian });
+        hideLoading();
+        if (res.status !== "success") return showToast(res.message, "error");
+        stopCBTTimer();
+        showView("viewCBT");
+        tampilkanHasilCBT(res, { ID_Ujian: idUjian, Judul: res.judul, Mapel: res.mapel });
+      } catch (err) {
+        hideLoading();
+        showToast("Gagal memuat hasil ujian.", "error");
+      }
+    }
+
+    async function kirimJawabanUjian(isAuto = false) {
+      stopCBTTimer();
+      showLoading(isAuto ? "Waktu habis! Mengirim jawaban otomatis..." : "Mengirim jawaban ke server (Auto-Retry aktif)...");
+      try {
+        const res = await apiCall("submitUjian", {
+          nisn: currentUser.nisn, nama: currentUser.nama, kelas: currentUser.kelas, idUjian: cbtInfo.ID_Ujian, jawaban: cbtJawaban
+        }, 3);
+        hideLoading();
+        if (res.status === "success") {
+          localStorage.removeItem("cbt_" + currentUser.nisn + "_" + cbtInfo.ID_Ujian);
+          localStorage.removeItem("cbt_end_" + currentUser.nisn + "_" + cbtInfo.ID_Ujian);
+          tampilkanHasilCBT(res, cbtInfo);
+        } else showToast(res.message, "error");
+      } catch (err) {
+        hideLoading();
+        showToast("Koneksi gagal. Silakan klik Selesai & Kirim ulang.", "error");
+      }
     }
     function konfirmasiSelesaiUjian() {
       askConfirm("Yakin ingin mengirim semua jawaban sekarang?", () => kirimJawabanUjian(false));
