@@ -9,6 +9,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <script type="module">
     import { animate } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
     window.motionAnimate = animate;
@@ -60,11 +61,11 @@
     <img id="zoomImg" src="" class="max-h-[90vh] max-w-full rounded-lg shadow-2xl" />
   </div>
 
-  <!-- MODAL CROPPER LKS -->
+  <!-- MODAL CROPPER LKS / PDF -->
   <div id="cropModal" class="hidden fixed inset-0 bg-slate-900/75 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-3xl w-full p-4 flex flex-col max-h-[90vh]">
       <div class="flex justify-between items-center pb-3 border-b">
-        <h3 class="font-bold text-slate-800">Potong Gambar dari Foto LKS</h3>
+        <h3 class="font-bold text-slate-800">Potong Gambar dari Halaman LKS / PDF</h3>
         <button onclick="closeCropModal()" class="text-slate-400 hover:text-slate-600 font-bold">✕</button>
       </div>
       <div class="flex-1 overflow-hidden my-3 bg-slate-100 rounded-xl flex items-center justify-center max-h-[60vh]">
@@ -333,7 +334,7 @@
       <div class="bg-white text-slate-600 border-b border-emerald-100">
         <div class="max-w-6xl mx-auto px-4 flex gap-2 overflow-x-auto py-2 text-xs sm:text-sm">
           <button onclick="switchGuruTab('BERANDA')" id="gTabBeranda" class="px-3.5 py-1.5 rounded-xl font-semibold bg-emerald-700 text-white whitespace-nowrap">🏠 Beranda</button>
-          <button onclick="switchGuruTab('BUAT')" id="gTabBuat" class="px-3.5 py-1.5 rounded-xl font-semibold hover:bg-emerald-50 whitespace-nowrap">📷 Scan LKS & Buat Soal</button>
+          <button onclick="switchGuruTab('BUAT')" id="gTabBuat" class="px-3.5 py-1.5 rounded-xl font-semibold hover:bg-emerald-50 whitespace-nowrap">📷 Scan LKS/PDF & Buat Soal</button>
           <button onclick="switchGuruTab('BANK')" id="gTabBank" class="px-3.5 py-1.5 rounded-xl font-semibold hover:bg-emerald-50 whitespace-nowrap">📚 Bank Soal</button>
           <button onclick="switchGuruTab('MATERI')" id="gTabMateri" class="px-3.5 py-1.5 rounded-xl font-semibold hover:bg-emerald-50 whitespace-nowrap">📖 Materi</button>
           <button onclick="switchGuruTab('NILAI')" id="gTabNilai" class="px-3.5 py-1.5 rounded-xl font-semibold hover:bg-emerald-50 whitespace-nowrap">📊 Rekap & Koreksi</button>
@@ -349,10 +350,10 @@
           <div>
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold mb-2">Assalamu'alaikum, Ustadz/Ustadzah</span>
             <h3 id="guruHeroNama" class="text-xl sm:text-2xl font-bold">Selamat Datang di Ruang Guru</h3>
-            <p class="text-xs sm:text-sm text-emerald-100 mt-1">Kelola bahan ajar, pindai LKS otomatis dengan AI, dan pantau capaian belajar siswa kelas 1–6.</p>
+            <p class="text-xs sm:text-sm text-emerald-100 mt-1">Kelola bahan ajar, pindai LKS/PDF multi-halaman otomatis, dan pantau capaian belajar siswa.</p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
-            <button onclick="batalEditUjian(); switchGuruTab('BUAT')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm shadow-xs transition">📷 Scan Foto LKS</button>
+            <button onclick="batalEditUjian(); switchGuruTab('BUAT')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm shadow-xs transition">📷 Scan LKS / PDF</button>
             <button onclick="switchGuruTab('MATERI')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition">+ Tambah Materi</button>
           </div>
         </div>
@@ -369,9 +370,9 @@
             <p class="text-xs text-teal-700 font-medium mt-1">Klik untuk tambah →</p>
           </div>
           <div onclick="switchGuruTab('NILAI')" class="guru-kpi cursor-pointer bg-white border-t-4 border-t-amber-500 border border-amber-200 rounded-2xl p-4 hover:shadow-md transition">
-            <div class="flex justify-between items-start"><p class="text-xs font-semibold text-slate-500">Perlu Koreksi Esai</p><span class="p-1.5 rounded-lg bg-amber-50 text-amber-700 text-sm">✍️</span></div>
+            <div class="flex justify-between items-start"><p class="text-xs font-semibold text-slate-500">Perlu Koreksi / Izin</p><span class="p-1.5 rounded-lg bg-amber-50 text-amber-700 text-sm">✍️</span></div>
             <p id="kpiGuruKoreksi" class="text-2xl font-extrabold text-amber-600 mt-2">0</p>
-            <p class="text-xs text-amber-700 font-medium mt-1">Klik untuk menilai →</p>
+            <p class="text-xs text-amber-700 font-medium mt-1">Klik untuk tindak lanjut →</p>
           </div>
           <div onclick="switchGuruTab('PERINGKAT')" class="guru-kpi cursor-pointer bg-white border-t-4 border-t-slate-700 border border-slate-200 rounded-2xl p-4 hover:shadow-md transition">
             <div class="flex justify-between items-start"><p class="text-xs font-semibold text-slate-500">Ujian Diselesaikan</p><span class="p-1.5 rounded-lg bg-slate-100 text-slate-700 text-sm">🏆</span></div>
@@ -396,7 +397,7 @@
         </div>
       </div>
 
-      <!-- TAB 1: SCAN LKS & BUAT / EDIT SOAL -->
+      <!-- TAB 1: SCAN LKS/PDF & BUAT / EDIT SOAL -->
       <div id="guruPanelBuat" class="hidden space-y-5">
         <div id="editModeBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
           <div class="text-sm text-amber-900 font-semibold">✏️ Mode Edit Aktif: Anda sedang mengubah/menambah soal pada ujian yang sudah ada.</div>
@@ -405,7 +406,7 @@
 
         <div class="bg-white border border-emerald-100 rounded-2xl p-5 space-y-4 shadow-xs">
           <h3 class="font-bold text-slate-900">1. Identitas Ujian / Latihan</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas</label>
               <select id="buatKelas" onchange="updateDropdownMapel('buatKelas','buatMapel')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
@@ -418,7 +419,14 @@
               <select id="buatMapel" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Judul Ujian</label>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Evaluasi</label>
+              <select id="buatJenis" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <option value="UJIAN">Ujian Resmi (Ulang Perlu Izin Guru)</option>
+                <option value="LATIHAN">Latihan Mandiri (Bebas Diulang)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Judul Ujian / Latihan</label>
               <input id="buatJudul" type="text" placeholder="Contoh: PH Bab 1 Wudhu" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
           </div>
@@ -447,13 +455,13 @@
         <div class="bg-white border border-emerald-100 rounded-2xl p-5 space-y-4 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="font-bold text-slate-900">2. Scan Foto LKS atau Tambah Manual</h3>
-              <p class="text-xs text-slate-500">Mendukung PG, Isian, Menjodohkan, Listening (MP3), serta gambar soal.</p>
+              <h3 class="font-bold text-slate-900">2. Scan Foto LKS / File PDF atau Tambah Manual</h3>
+              <p class="text-xs text-slate-500">Mendukung Foto (JPG/PNG) dan Dokumen PDF multi-halaman.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <label class="cursor-pointer px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold">
-                📷 Scan Foto LKS
-                <input type="file" accept="image/*" class="hidden" onchange="handleScanLKS(event)" />
+                📷 Scan Foto / PDF
+                <input type="file" accept="image/*,application/pdf" class="hidden" onchange="handleScanLKS(event)" />
               </label>
               <button onclick="tambahSoalManual()" class="px-4 py-2 rounded-xl border border-emerald-300 text-emerald-800 bg-emerald-50 text-sm font-semibold hover:bg-emerald-100">+ Soal Manual</button>
             </div>
@@ -502,7 +510,7 @@
         </div>
       </div>
 
-      <!-- TAB 4: REKAP NILAI & KOREKSI ESAI -->
+      <!-- TAB 4: REKAP NILAI, KOREKSI ESAI & IZIN ULANG -->
       <div id="guruPanelNilai" class="hidden space-y-5">
         <div class="bg-white border border-emerald-100 rounded-2xl p-5 shadow-xs">
           <h3 class="font-bold text-slate-900 mb-1">Grafik Rata-Rata Nilai per Mata Pelajaran</h3>
@@ -511,7 +519,7 @@
         </div>
 
         <div class="bg-white border border-emerald-100 rounded-2xl p-5 shadow-xs">
-          <h3 class="font-bold text-slate-900 mb-3">Rekap Nilai & Koreksi Esai</h3>
+          <h3 class="font-bold text-slate-900 mb-3">Rekap Nilai, Koreksi Esai & Persetujuan Ulang</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
               <thead class="bg-emerald-50/70 text-emerald-900 text-xs uppercase">
@@ -763,7 +771,7 @@
     let guruData = null;
     let draftSoal = [];
     let editingUjianId = null;
-    let lastLksBase64 = "";
+    let lksPageImages = [];
     let cropperInstance = null;
     let activeCropIdx = null;
     let activeKoreksiRekapId = null;
@@ -771,7 +779,7 @@
     let adminEditCtx = null;
     let activeAdminTab = "BERANDA";
 
-    // ================= HELPER UI & KOMPRESI =================
+    // ================= HELPER UI & FOTO DRIVE =================
     function showLoading(text = "Memproses data...") {
       document.getElementById("loadingText").innerText = text;
       document.getElementById("loadingOverlay").classList.remove("hidden");
@@ -808,13 +816,25 @@
       const safe = String(txt || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       return isArabic(safe) ? `<div class="arabic-text">${safe}</div>` : `<div>${safe}</div>`;
     }
+    function fixDriveUrl(url) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      const match = s.match(/id=([a-zA-Z0-9_-]+)/) || s.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (match && (s.includes("drive.google.com") || s.includes("googleusercontent.com"))) {
+        return "https://lh3.googleusercontent.com/d/" + match[1] + "=s800";
+      }
+      return s;
+    }
     function zoomImage(url) {
-      document.getElementById("zoomImg").src = url;
+      document.getElementById("zoomImg").src = fixDriveUrl(url);
       document.getElementById("zoomModal").classList.remove("hidden");
     }
     function renderAvatarHTML(fotoUrl, nama) {
-      if (fotoUrl) return `<img src="${fotoUrl}" alt="${nama}" class="w-full h-full object-cover" />`;
+      const fixed = fixDriveUrl(fotoUrl);
       const inisial = String(nama || "S").trim().charAt(0).toUpperCase();
+      if (fixed) {
+        return `<img src="${fixed}" alt="${nama}" class="w-full h-full object-cover" onerror="this.outerHTML='<span>${inisial}</span>'" />`;
+      }
       return `<span>${inisial}</span>`;
     }
     function previewLabelFoto(input, labelId) {
@@ -966,6 +986,10 @@
       if (res.status !== "success") return showToast(res.message, "error");
 
       siswaData = res;
+      if (res.foto !== undefined) {
+        currentUser.foto = res.foto;
+        localStorage.setItem("lms_mi_user", JSON.stringify(currentUser));
+      }
       document.getElementById("siswaAvatarHeader").innerHTML = renderAvatarHTML(currentUser.foto, currentUser.nama);
       document.getElementById("siswaNama").innerText = currentUser.nama;
       document.getElementById("siswaKelas").innerText = "Kelas " + currentUser.kelas + " MI";
@@ -996,18 +1020,47 @@
       if (window.motionAnimate) window.motionAnimate(".siswa-card", { opacity: [0, 1], y: [10, 0] }, { duration: 0.35 });
 
       const uList = document.getElementById("siswaUjianList");
-      uList.innerHTML = res.ujianList.length === 0 ? `<p class="text-sm text-slate-500">Belum ada ujian aktif untuk kelas ini.</p>` : res.ujianList.map(u => `
-        <div class="bg-white border border-emerald-100 rounded-2xl p-4 flex items-center justify-between gap-3">
-          <div>
-            <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md">${u.Mapel}</span>
-            <h4 class="font-bold text-slate-900 mt-1">${u.Judul_Ujian}</h4>
-            <p class="text-xs text-slate-500">${u.Jumlah_Soal} Soal ${u.Butuh_Token ? '• Pakai Token' : ''}</p>
-          </div>
-          ${u.Sudah_Dikerjakan
-            ? `<div class="text-right"><span class="text-xs text-slate-500 block">Nilai</span><span class="font-extrabold text-lg text-emerald-700">${u.Hasil.Skor_Akhir}</span></div>`
-            : `<button onclick="mulaiUjian('${u.ID_Ujian}', ${u.Butuh_Token})" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">Kerjakan</button>`
+      uList.innerHTML = res.ujianList.length === 0 ? `<p class="text-sm text-slate-500">Belum ada ujian aktif untuk kelas ini.</p>` : res.ujianList.map(u => {
+        const isLatihan = u.Jenis === "LATIHAN";
+        const izin = u.Hasil ? u.Hasil.Izin_Ulang : "";
+        let actionBtn = "";
+        if (!u.Sudah_Dikerjakan) {
+          actionBtn = `<button onclick="mulaiUjian('${u.ID_Ujian}', ${u.Butuh_Token})" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">Kerjakan</button>`;
+        } else {
+          const skorBadge = `<div class="text-right"><span class="text-[11px] text-slate-500 block">Nilai</span><span class="font-extrabold text-lg text-emerald-700">${u.Hasil.Skor_Akhir}</span></div>`;
+          if (isLatihan) {
+            actionBtn = `<div class="flex items-center gap-2">${skorBadge}<button onclick="mulaiUjian('${u.ID_Ujian}', ${u.Butuh_Token})" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold">🔄 Ulang</button></div>`;
+          } else if (izin === "DISETUJUI") {
+            actionBtn = `<div class="flex items-center gap-2">${skorBadge}<button onclick="mulaiUjian('${u.ID_Ujian}', ${u.Butuh_Token})" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">🔄 Ulang (Diizinkan)</button></div>`;
+          } else if (izin === "DIMINTA") {
+            actionBtn = `<div class="flex items-center gap-2">${skorBadge}<span class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-500 text-[11px] font-semibold">⏳ Menunggu Izin</span></div>`;
+          } else {
+            actionBtn = `<div class="flex items-center gap-2">${skorBadge}<button onclick="mintaIzinUlang('${u.ID_Ujian}')" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold">🙋 Minta Ulang</button></div>`;
           }
-        </div>`).join("");
+        }
+        return `
+          <div class="bg-white border border-emerald-100 rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md">${u.Mapel}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${isLatihan ? 'bg-amber-50 text-amber-800' : 'bg-slate-100 text-slate-700'}">${isLatihan ? 'LATIHAN' : 'UJIAN'}</span>
+              </div>
+              <h4 class="font-bold text-slate-900 mt-1">${u.Judul_Ujian}</h4>
+              <p class="text-xs text-slate-500">${u.Jumlah_Soal} Soal ${u.Butuh_Token ? '• Pakai Token' : ''}</p>
+            </div>
+            ${actionBtn}
+          </div>`;
+      }).join("");
+    }
+
+    async function mintaIzinUlang(idUjian) {
+      askConfirm("Kirim permintaan izin ke Guru untuk mengulang ujian ini?", async () => {
+        showLoading("Mengirim permintaan izin...");
+        const res = await apiCall("requestUlangUjian", { nisn: currentUser.nisn, idUjian });
+        hideLoading();
+        showToast(res.message, res.status === "success" ? "success" : "error");
+        if (res.status === "success") await loadSiswaDashboard();
+      });
     }
 
     function bukaDaftarMateri(mapel) {
@@ -1189,7 +1242,8 @@
               <span class="text-xs text-slate-500">Diputar: <b id="playCountLbl">${played}</b> / 2 kali</span>
             </div>`;
         } else {
-          mBox.innerHTML = `<img src="${s.mediaUrl}" onclick="zoomImage('${s.mediaUrl}')" class="max-h-64 rounded-xl border cursor-zoom-in" title="Klik untuk perbesar" />`;
+          const imgSrc = fixDriveUrl(s.mediaUrl);
+          mBox.innerHTML = `<img src="${imgSrc}" onclick="zoomImage('${imgSrc}')" class="max-h-64 rounded-xl border cursor-zoom-in" title="Klik untuk perbesar" />`;
         }
       } else mBox.innerHTML = "";
 
@@ -1239,7 +1293,6 @@
       localStorage.setItem("cbt_" + currentUser.nisn + "_" + cbtInfo.ID_Ujian, JSON.stringify(cbtJawaban));
     }
     function pilihJawabanCBT(val) { cbtJawaban[cbtIndex] = val; autoSaveCBT(); renderSoalCBT(); }
-    // Khusus soal ISIAN: tidak me-render ulang textarea agar kursor tetap stabil
     function ketikJawabanCBT(val) { cbtJawaban[cbtIndex] = val; autoSaveCBT(); renderPetaSoal(); }
     function pilihJodohCBT(pIdx, val) {
       if (!cbtJawaban[cbtIndex]) cbtJawaban[cbtIndex] = {};
@@ -1304,7 +1357,7 @@
     }
     async function tutupHasilCBT() { await loadSiswaDashboard(); }
 
-    // ================= DASHBOARD GURU =================
+    // ================= DASHBOARD GURU + SCAN PDF MULTI-HALAMAN =================
     function switchGuruTab(tab) {
       ["BERANDA", "BUAT", "BANK", "MATERI", "NILAI", "PERINGKAT"].forEach(t => {
         const cap = t.charAt(0) + t.slice(1).toLowerCase();
@@ -1329,10 +1382,10 @@
       document.getElementById("guruHeroNama").innerText = "Selamat Datang, " + currentUser.nama;
       showView("viewGuru");
 
-      const perluKoreksi = res.nilaiList.filter(n => String(n.Status_Koreksi).includes("Menunggu")).length;
+      const perluTindakan = res.nilaiList.filter(n => String(n.Status_Koreksi).includes("Menunggu") || n.Izin_Ulang === "DIMINTA").length;
       document.getElementById("kpiGuruUjian").innerText = res.ujianList.length;
       document.getElementById("kpiGuruMateri").innerText = res.materiList.length;
-      document.getElementById("kpiGuruKoreksi").innerText = perluKoreksi;
+      document.getElementById("kpiGuruKoreksi").innerText = perluTindakan;
       document.getElementById("kpiGuruSubmit").innerText = res.nilaiList.length;
 
       if (window.motionAnimate) window.motionAnimate(".guru-kpi", { opacity: [0, 1], y: [12, 0] }, { duration: 0.35 });
@@ -1366,15 +1419,58 @@
     async function handleScanLKS(e) {
       const file = e.target.files[0];
       if (!file) return;
-      if (!file.type.startsWith("image/")) return showToast("Hanya file gambar (JPG/PNG) yang diizinkan.", "error");
+
+      if (file.type === "application/pdf") {
+        if (!window.pdfjsLib) return showToast("Library PDF belum siap, coba beberapa detik lagi.", "error");
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+        showLoading("Membaca dokumen PDF...");
+        try {
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+          const total = pdf.numPages;
+          let totalAdded = 0;
+
+          for (let p = 1; p <= total; p++) {
+            showLoading(`Memindai PDF halaman ${p} dari ${total}...`);
+            const page = await pdf.getPage(p);
+            const viewport = page.getViewport({ scale: 1.7 });
+            const canvas = document.createElement("canvas");
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+
+            const imgBase64 = canvas.toDataURL("image/jpeg", 0.84);
+            const pageIdx = lksPageImages.push(imgBase64) - 1;
+
+            const res = await apiCall("scanLKS", { base64: imgBase64, mimeType: "image/jpeg" });
+            if (res.status === "success" && Array.isArray(res.soal)) {
+              draftSoal = [...draftSoal, ...res.soal.map(s => ({ ...s, mediaUrl: "", bobot: 10, _srcPageIdx: pageIdx }))];
+              totalAdded += res.soal.length;
+              renderDraftSoal();
+            }
+          }
+          hideLoading();
+          showToast(`Selesai! ${totalAdded} soal diekstrak dari ${total} halaman PDF.`);
+        } catch (err) {
+          hideLoading();
+          showToast("Gagal memproses PDF: " + err.message, "error");
+        }
+        e.target.value = "";
+        return;
+      }
+
+      if (!file.type.startsWith("image/")) return showToast("Hanya file gambar atau PDF yang diizinkan.", "error");
 
       showLoading("Mengompres & memindai soal LKS...");
-      lastLksBase64 = await compressImageFile(file, 1400, 0.85);
-      const res = await apiCall("scanLKS", { base64: lastLksBase64, mimeType: "image/jpeg" });
+      const imgBase64 = await compressImageFile(file, 1400, 0.85);
+      const pageIdx = lksPageImages.push(imgBase64) - 1;
+      const res = await apiCall("scanLKS", { base64: imgBase64, mimeType: "image/jpeg" });
       hideLoading();
+      e.target.value = "";
       if (res.status !== "success") return showToast(res.message, "error");
 
-      draftSoal = [...draftSoal, ...res.soal.map(s => ({ ...s, mediaUrl: "", bobot: 10 }))];
+      draftSoal = [...draftSoal, ...res.soal.map(s => ({ ...s, mediaUrl: "", bobot: 10, _srcPageIdx: pageIdx }))];
       renderDraftSoal();
       showToast(res.soal.length + " soal berhasil diekstrak dari LKS!");
     }
@@ -1406,14 +1502,14 @@
           <textarea oninput="draftSoal[${idx}].teks = this.value" rows="2" placeholder="Tulis pertanyaan soal..." class="w-full p-2.5 rounded-xl border text-sm bg-white">${s.teks}</textarea>
 
           <div class="flex flex-wrap items-center gap-2">
-            ${lastLksBase64 ? `<button onclick="openCropModal(${idx})" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-semibold">✂️ Potong Gambar dari LKS</button>` : ''}
+            ${(s._srcPageIdx !== undefined && lksPageImages[s._srcPageIdx]) || lksPageImages.length > 0 ? `<button onclick="openCropModal(${idx})" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-semibold">✂️ Potong Gambar dari LKS/PDF</button>` : ''}
             ${s.tipe === 'LISTENING'
               ? `<label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-200 text-slate-800 text-xs font-semibold">🎵 Unggah Audio MP3 <input type="file" accept="audio/mp3,audio/mpeg" class="hidden" onchange="uploadMediaManual(event, ${idx})" /></label>`
               : `<label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-200 text-slate-800 text-xs font-semibold">🖼️ Unggah Gambar Manual <input type="file" accept="image/*" class="hidden" onchange="uploadMediaManual(event, ${idx})" /></label>`
             }
             ${s.mediaUrl ? `<span class="text-xs text-emerald-700 font-semibold">✓ Media terpasang</span>` : ''}
           </div>
-          ${s.mediaUrl && s.tipe !== 'LISTENING' ? `<img src="${s.mediaUrl}" class="max-h-32 rounded-lg border" />` : ''}
+          ${s.mediaUrl && s.tipe !== 'LISTENING' ? `<img src="${fixDriveUrl(s.mediaUrl)}" class="max-h-32 rounded-lg border" />` : ''}
 
           ${(s.tipe === 'PG' || s.tipe === 'LISTENING') ? `
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1474,8 +1570,9 @@
 
     function openCropModal(idx) {
       activeCropIdx = idx;
+      const pIdx = draftSoal[idx]._srcPageIdx !== undefined ? draftSoal[idx]._srcPageIdx : lksPageImages.length - 1;
       const img = document.getElementById("cropImageTarget");
-      img.src = lastLksBase64;
+      img.src = lksPageImages[pIdx];
       document.getElementById("cropModal").classList.remove("hidden");
       if (cropperInstance) cropperInstance.destroy();
       cropperInstance = new Cropper(img, { viewMode: 1 });
@@ -1502,6 +1599,7 @@
       document.getElementById("buatKelas").value = String(u.Kelas);
       updateDropdownMapel("buatKelas", "buatMapel");
       document.getElementById("buatMapel").value = u.Mapel;
+      document.getElementById("buatJenis").value = u.Jenis || "UJIAN";
       document.getElementById("buatJudul").value = u.Judul_Ujian;
       document.getElementById("buatBerbagi").value = u.Status_Berbagi || "PRIBADI";
       document.getElementById("buatStatus").value = u.Status_Ujian || "AKTIF";
@@ -1529,6 +1627,7 @@
       draftSoal = [];
       document.getElementById("buatJudul").value = "";
       document.getElementById("buatToken").value = "";
+      document.getElementById("buatJenis").value = "UJIAN";
       document.getElementById("editModeBanner").classList.add("hidden");
       document.getElementById("btnSimpanUjian").innerText = "Simpan ke Bank Soal";
       renderDraftSoal();
@@ -1537,6 +1636,7 @@
     async function simpanSemuaSoal() {
       const kelas = document.getElementById("buatKelas").value;
       const mapel = document.getElementById("buatMapel").value;
+      const jenis = document.getElementById("buatJenis").value;
       const judul = document.getElementById("buatJudul").value.trim();
       const statusBerbagi = document.getElementById("buatBerbagi").value;
       const statusUjian = document.getElementById("buatStatus").value;
@@ -1550,7 +1650,7 @@
       showLoading(editingUjianId ? "Menyimpan perubahan ujian..." : "Menyimpan ke Bank Soal...");
       const action = editingUjianId ? "updateUjian" : "saveUjian";
       const res = await apiCall(action, {
-        idUjian: editingUjianId, nip: currentUser.nip, kelas, mapel, judul, statusBerbagi, statusUjian, token, soalList: draftSoal
+        idUjian: editingUjianId, nip: currentUser.nip, kelas, mapel, jenis, judul, statusBerbagi, statusUjian, token, soalList: draftSoal
       });
       hideLoading();
       if (res.status === "success") {
@@ -1566,8 +1666,9 @@
       box.innerHTML = guruData.ujianList.length === 0 ? `<p class="text-sm text-slate-500">Belum ada bank soal.</p>` : guruData.ujianList.map(u => `
         <div class="p-4 rounded-xl border border-emerald-100 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800">Kelas ${u.Kelas} • ${u.Mapel}</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded ${u.Jenis==='LATIHAN'?'bg-amber-100 text-amber-800':'bg-slate-100 text-slate-700'}">${u.Jenis || 'UJIAN'}</span>
               <span class="text-xs font-bold px-2 py-0.5 rounded ${u.Status_Ujian==='AKTIF'?'bg-emerald-700 text-white':'bg-slate-200 text-slate-700'}">${u.Status_Ujian}</span>
               ${!u.Is_Mine ? `<span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Dibagikan oleh ${u.Pembuat_NIP}</span>` : ''}
             </div>
@@ -1650,11 +1751,24 @@
           <td class="p-3">${n.Judul_Ujian}</td>
           <td class="p-3">${n.Skor_Otomatis}</td>
           <td class="p-3 font-bold text-emerald-700">${n.Skor_Akhir}</td>
-          <td class="p-3 text-xs">${n.Status_Koreksi}</td>
-          <td class="p-3">
-            ${String(n.Status_Koreksi).includes("Menunggu") ? `<button onclick="bukaKoreksiModal('${n.ID_Rekap}')" class="px-3 py-1 rounded-lg bg-amber-500 text-white text-xs font-semibold">Koreksi Esai</button>` : '-'}
+          <td class="p-3 text-xs">
+            ${n.Status_Koreksi}
+            ${n.Izin_Ulang === 'DIMINTA' ? `<span class="block mt-1 text-[11px] font-bold text-amber-700">Minta Izin Ulang</span>` : ''}
+            ${n.Izin_Ulang === 'DISETUJUI' ? `<span class="block mt-1 text-[11px] font-bold text-emerald-700">✓ Diizinkan Ulang</span>` : ''}
+          </td>
+          <td class="p-3 flex flex-wrap gap-1.5">
+            ${String(n.Status_Koreksi).includes("Menunggu") ? `<button onclick="bukaKoreksiModal('${n.ID_Rekap}')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-xs font-semibold">Koreksi Esai</button>` : ''}
+            ${n.Izin_Ulang === "DIMINTA" ? `<button onclick="setujuiUlang('${n.ID_Rekap}')" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-semibold">✓ Izinkan Ulang</button>` : ''}
           </td>
         </tr>`).join("");
+    }
+
+    async function setujuiUlang(idRekap) {
+      showLoading("Menyetujui izin ulang...");
+      const res = await apiCall("approveUlangUjian", { idRekap });
+      hideLoading();
+      showToast(res.message, res.status === "success" ? "success" : "error");
+      if (res.status === "success") { await loadGuruDashboard(); switchGuruTab("NILAI"); }
     }
 
     async function bukaKoreksiModal(idRekap) {
@@ -1776,7 +1890,6 @@
           </td>
         </tr>`).join("");
 
-      // Render Master Mapel dalam 6 Card Kelas 1–6
       document.getElementById("admMapelList").innerHTML = [1, 2, 3, 4, 5, 6].map(k => {
         const items = res.mapel.filter(m => String(m.Kelas) === String(k));
         return `
@@ -1868,6 +1981,7 @@
           const compressed = await compressImageFile(fileEl.files[0], 400, 0.8);
           const up = await apiCall("uploadMedia", { base64: compressed, mimeType: "image/jpeg", fileName: "siswa_" + adminEditCtx.id + ".jpg" });
           if (up.status === "success") fotoUrl = up.url;
+          else showToast(up.message, "error");
         }
         res = await apiCall("updateSiswa", {
           nisn: adminEditCtx.id, nama: document.getElementById("edNama").value, kelas: document.getElementById("edKelas").value, pin: document.getElementById("edPin").value, fotoUrl
