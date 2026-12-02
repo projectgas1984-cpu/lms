@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LMS Madrasah Ibtidaiyah (MI)</title>
+  <title>LMS Madrasah Ibtidaiyah (MI) — Kelas 1–6</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
@@ -111,8 +111,8 @@
   <section id="viewLogin" class="flex-1 flex items-center justify-center p-4">
     <div class="bg-white border border-emerald-100 rounded-2xl shadow-sm max-w-md w-full overflow-hidden">
       <div class="madrasah-pattern p-6 text-center text-white">
-        <span class="inline-block px-3 py-1 bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold rounded-full mb-2">KELAS AN-NASHR</span>
-        <h1 class="text-2xl font-bold">MI NURUL HUDA MALANG</h1>
+        <span class="inline-block px-3 py-1 bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold rounded-full mb-2">Kurikulum Merdeka KMA 450/2024</span>
+        <h1 class="text-2xl font-bold">LMS Madrasah Ibtidaiyah</h1>
         <p class="text-xs text-emerald-100 mt-1">Portal Belajar Mandiri & CBT Kelas 1–6</p>
       </div>
 
@@ -154,19 +154,20 @@
   <!-- ========================================================= -->
   <section id="viewSiswa" class="hidden flex-1 flex flex-col">
     <header class="bg-emerald-800 text-white sticky top-0 z-30 shadow-xs">
-      <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-        <div class="flex items-center gap-3">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
           <div id="siswaAvatarHeader" class="w-10 h-10 rounded-full bg-emerald-700 border border-emerald-400/50 overflow-hidden flex items-center justify-center font-bold text-sm shrink-0"></div>
-          <div>
-            <h2 id="siswaNama" class="font-bold text-base">Nama Siswa</h2>
+          <div class="min-w-0">
+            <h2 id="siswaNama" class="font-bold text-base truncate">Nama Siswa</h2>
             <p id="siswaKelas" class="text-xs text-emerald-200">Kelas</p>
           </div>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
           <div class="flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/40 px-3 py-1 rounded-full">
             <span>⭐</span>
             <span id="siswaBintang" class="font-bold text-amber-200 text-sm">0</span>
           </div>
+          <button onclick="loadSiswaDashboard()" class="text-xs font-semibold bg-emerald-700 hover:bg-emerald-600 px-3 py-1.5 rounded-lg transition">🔄 Refresh Data</button>
           <button onclick="logout()" class="text-xs font-semibold text-emerald-100 hover:text-white bg-emerald-900/50 px-3 py-1.5 rounded-lg">Keluar</button>
         </div>
       </div>
@@ -288,6 +289,7 @@
             <span id="cbtStatusSimpan" class="text-xs text-slate-400">Tersimpan otomatis</span>
           </div>
 
+          <div id="cbtBacaanBox" class="hidden mb-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-slate-800 text-sm leading-relaxed max-h-60 overflow-y-auto"></div>
           <div id="cbtTeksSoal" class="text-slate-800 text-base mb-4 leading-relaxed"></div>
           <div id="cbtMediaBox" class="mb-4"></div>
           <div id="cbtOpsiBox" class="space-y-2.5"></div>
@@ -908,9 +910,16 @@
       if (savedUser) {
         try {
           currentUser = JSON.parse(savedUser);
-          if (currentUser.role === "ADMIN") { await loadAdminDashboard(); return; }
+          document.getElementById("viewLogin").classList.add("hidden");
+          showLoading("Memulihkan sesi...");
+
+          if (currentUser.role === "ADMIN") {
+            await loadAdminDashboard();
+            return;
+          }
           const sys = await apiCall("getSystemStatus").catch(() => ({ maintenance: false }));
           if (sys && sys.maintenance) {
+            hideLoading();
             document.getElementById("maintenanceMsg").innerText = sys.pesan;
             showView("viewMaintenance");
             return;
@@ -918,7 +927,12 @@
           if (currentUser.role === "GURU") { await loadGuruDashboard(); return; }
           if (currentUser.role === "SISWA") { await loadSiswaDashboard(); return; }
         } catch (e) {
-          localStorage.removeItem("lms_mi_user");
+          hideLoading();
+          if (currentUser && currentUser.role === "SISWA") showView("viewSiswa");
+          else if (currentUser && currentUser.role === "GURU") showView("viewGuru");
+          else showView("viewLogin");
+          showToast("Koneksi lambat. Klik Refresh Data untuk memuat ulang.", "warn");
+          return;
         }
       }
       apiCall("getSystemStatus").then(sys => {
@@ -1195,7 +1209,7 @@
       document.getElementById("detailModal").classList.remove("hidden");
     }
 
-    // ================= CBT UJIAN SISWA + TIMER =================
+    // ================= CBT UJIAN SISWA + TIMER + BACAAN =================
     function stopCBTTimer() {
       if (cbtTimerInterval) {
         clearInterval(cbtTimerInterval);
@@ -1338,6 +1352,16 @@
       const s = cbtSoalList[cbtIndex];
       document.getElementById("cbtNomorLabel").innerText = "Soal No. " + (cbtIndex + 1);
       document.getElementById("cbtTipeBadge").innerText = s.tipe;
+
+      const bBox = document.getElementById("cbtBacaanBox");
+      if (s.bacaan && s.bacaan.trim() !== "") {
+        bBox.innerHTML = `<p class="text-[11px] font-bold uppercase tracking-wide text-amber-800 mb-1.5">📖 Teks Bacaan / Wacana</p>${formatTextRTL(s.bacaan)}`;
+        bBox.classList.remove("hidden");
+      } else {
+        bBox.innerHTML = "";
+        bBox.classList.add("hidden");
+      }
+
       document.getElementById("cbtTeksSoal").innerHTML = formatTextRTL(s.teks);
 
       const mBox = document.getElementById("cbtMediaBox");
@@ -1560,7 +1584,7 @@
 
             const res = await apiCall("scanLKS", { base64: imgBase64, mimeType: "image/jpeg" });
             if (res.status === "success" && Array.isArray(res.soal)) {
-              draftSoal = [...draftSoal, ...res.soal.map(s => ({ ...s, mediaUrl: "", bobot: 10, _srcPageIdx: pageIdx }))];
+              draftSoal = [...draftSoal, ...res.soal.map(s => ({ ...s, bacaan: s.bacaan || "", mediaUrl: "", bobot: 10, _srcPageIdx: pageIdx }))];
               totalAdded += res.soal.length;
               renderDraftSoal();
             }
@@ -1585,13 +1609,13 @@
       e.target.value = "";
       if (res.status !== "success") return showToast(res.message, "error");
 
-      draftSoal = [...draftSoal, ...res.soal.map(s => ({ ...s, mediaUrl: "", bobot: 10, _srcPageIdx: pageIdx }))];
+      draftSoal = [...draftSoal, ...res.soal.map(s => ({ ...s, bacaan: s.bacaan || "", mediaUrl: "", bobot: 10, _srcPageIdx: pageIdx }))];
       renderDraftSoal();
       showToast(res.soal.length + " soal berhasil diekstrak dari LKS!");
     }
 
     function tambahSoalManual() {
-      draftSoal.push({ tipe: "PG", teks: "", opsi: ["", "", "", ""], kunci: "A", mediaUrl: "", penjelasan: "", bobot: 10 });
+      draftSoal.push({ tipe: "PG", bacaan: "", teks: "", opsi: ["", "", "", ""], kunci: "A", mediaUrl: "", penjelasan: "", bobot: 10 });
       renderDraftSoal();
     }
 
@@ -1612,6 +1636,14 @@
               </select>
             </div>
             <button onclick="draftSoal.splice(${idx},1); renderDraftSoal();" class="text-xs text-rose-600 font-semibold">Hapus</button>
+          </div>
+
+          <div class="bg-amber-50/50 border border-amber-200/80 rounded-xl p-2.5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="text-[11px] font-bold text-amber-900">📖 Teks Bacaan / Wacana Bersama (Opsional)</label>
+              ${s.bacaan ? `<button onclick="terapkanBacaan(${idx})" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-200 hover:bg-amber-300 text-amber-950">📋 Terapkan ke Soal Berikutnya</button>` : ''}
+            </div>
+            <textarea oninput="draftSoal[${idx}].bacaan = this.value" rows="2" placeholder="Isi jika soal ini memakai teks bacaan bersama dengan soal lain..." class="w-full p-2 rounded-lg border border-amber-200 text-xs bg-white">${s.bacaan || ''}</textarea>
           </div>
 
           <textarea oninput="draftSoal[${idx}].teks = this.value" rows="2" placeholder="Tulis pertanyaan soal..." class="w-full p-2.5 rounded-xl border text-sm bg-white">${s.teks}</textarea>
@@ -1659,6 +1691,23 @@
       else if (tipe === "MENJODOHKAN") { draftSoal[idx].opsi = [{ kiri: "", kanan: "" }, { kiri: "", kanan: "" }]; }
       else draftSoal[idx].opsi = [];
       renderDraftSoal();
+    }
+
+    function terapkanBacaan(idx) {
+      const bacaanSumber = draftSoal[idx].bacaan || "";
+      if (!bacaanSumber.trim()) return showToast("Teks bacaan pada soal ini masih kosong.", "warn");
+      const defaultSampai = Math.min(idx + 3, draftSoal.length);
+      const input = prompt(`Salin bacaan Soal #${idx + 1} sampai soal nomor berapa? (Total soal: ${draftSoal.length})`, defaultSampai);
+      if (input === null) return;
+      const sampai = Number(input);
+      if (isNaN(sampai) || sampai <= idx + 1 || sampai > draftSoal.length) {
+        return showToast("Nomor soal tujuan tidak valid.", "error");
+      }
+      for (let i = idx + 1; i < sampai; i++) {
+        draftSoal[i].bacaan = bacaanSumber;
+      }
+      renderDraftSoal();
+      showToast(`Bacaan diterapkan ke Soal #${idx + 1} s/d #${sampai}.`);
     }
 
     async function uploadMediaManual(e, idx) {
@@ -1723,6 +1772,7 @@
 
       draftSoal = u.Soal_List.map(s => ({
         tipe: s.Tipe_Soal,
+        bacaan: s.Bacaan || "",
         teks: s.Teks_Soal,
         mediaUrl: s.Media_URL || "",
         opsi: JSON.parse(s.Opsi_JSON || "[]"),
