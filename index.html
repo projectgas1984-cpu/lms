@@ -111,9 +111,9 @@
   <section id="viewLogin" class="flex-1 flex items-center justify-center p-4">
     <div class="bg-white border border-emerald-100 rounded-2xl shadow-sm max-w-md w-full overflow-hidden">
       <div class="madrasah-pattern p-6 text-center text-white">
-        <span class="inline-block px-3 py-1 bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold rounded-full mb-2">KELAS 3 AN-NASHR</span>
-        <h1 class="text-2xl font-bold">LMS MI NURUL HUDA MALANG</h1>
-        <p class="text-xs text-emerald-100 mt-1">Portal Belajar Mandiri & CBT</p>
+        <span class="inline-block px-3 py-1 bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold rounded-full mb-2">Kurikulum Merdeka KMA 450/2024</span>
+        <h1 class="text-2xl font-bold">LMS Madrasah Ibtidaiyah</h1>
+        <p class="text-xs text-emerald-100 mt-1">Portal Belajar Mandiri & CBT Kelas 1–6</p>
       </div>
 
       <div class="p-6 sm:p-7">
@@ -315,7 +315,7 @@
       </div>
     </div>
 
-    <!-- HASIL NILAI & PERINGKAT -->
+    <!-- HASIL NILAI, PERINGKAT & REVIEW JAWABAN -->
     <div id="cbtHasilBox" class="hidden max-w-3xl mx-auto w-full p-4 space-y-4">
       <div id="hasilCard" class="relative bg-white border-2 border-emerald-500 rounded-2xl p-6 text-center shadow-sm overflow-hidden">
         <!-- Lencana Peringkat / Juara di Pojok Kanan Atas -->
@@ -330,7 +330,7 @@
         </div>
 
         <div class="border-t border-slate-100 pt-4">
-          <p class="text-sm text-slate-500">Nilai Otomatis Anda</p>
+          <p class="text-sm text-slate-500">Nilai Akhir Anda</p>
           <div id="hasilSkorAngka" class="text-5xl font-extrabold text-emerald-700 my-2">0</div>
           <p id="hasilStatus" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 inline-block"></p>
         </div>
@@ -339,6 +339,9 @@
           <button onclick="tutupHasilCBT()" class="px-6 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold">Kembali ke Beranda</button>
         </div>
       </div>
+
+      <!-- Ringkasan & Daftar Review Jawaban -->
+      <div id="hasilReviewSummary" class="flex flex-wrap items-center justify-between gap-2 bg-white border border-emerald-100 rounded-xl px-4 py-3 text-sm"></div>
       <div id="hasilPembahasanList" class="space-y-3"></div>
     </div>
   </section>
@@ -1225,7 +1228,7 @@
       document.getElementById("detailModal").classList.remove("hidden");
     }
 
-    // ================= CBT UJIAN SISWA + TIMER + BACAAN =================
+    // ================= CBT UJIAN SISWA + TIMER + REVIEW JAWABAN =================
     function stopCBTTimer() {
       if (cbtTimerInterval) {
         clearInterval(cbtTimerInterval);
@@ -1479,6 +1482,55 @@
       askConfirm("Yakin ingin mengirim semua jawaban sekarang?", () => kirimJawabanUjian(false));
     }
 
+    function renderReviewJawabanHTML(d, statusKoreksi) {
+      if (d.tipe === "MENJODOHKAN") {
+        let obj = {};
+        try { obj = typeof d.jawabanSiswa === "string" ? JSON.parse(d.jawabanSiswa || "{}") : (d.jawabanSiswa || {}); } catch (e) {}
+        const pairs = Array.isArray(d.opsi) ? d.opsi : [];
+        if (pairs.length === 0) {
+          return `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs"><b>Jawaban Kamu:</b> ${d.jawabanSiswa || "-"}</div>`;
+        }
+        return `<div class="space-y-1.5 mb-2">` + pairs.map((p, pIdx) => {
+          const jwb = String(obj[pIdx] || "-");
+          const ok = jwb.trim() === String(p.kanan || "").trim();
+          return `
+            <div class="p-2 rounded-lg border text-xs flex flex-wrap items-center justify-between gap-2 ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+              <span><b>${p.kiri}</b> → ${jwb}</span>
+              <span class="font-bold">${ok ? '✓ Cocok' : '✕ Seharusnya: ' + p.kanan}</span>
+            </div>`;
+        }).join("") + `</div>`;
+      }
+
+      if (d.tipe === "ISIAN") {
+        const sudah = String(statusKoreksi || "").toLowerCase() === "selesai";
+        return `
+          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs mb-2">
+            <span class="font-bold text-slate-600 block mb-0.5">Jawaban Kamu:</span>
+            <div class="text-slate-900">${formatTextRTL(d.jawabanSiswa || "-")}</div>
+            <span class="inline-block mt-1.5 text-[11px] font-semibold ${sudah ? 'text-emerald-700' : 'text-amber-700'}">
+              ${sudah ? '✓ Sudah dikoreksi oleh Guru' : '⏳ Menunggu koreksi Guru'}
+            </span>
+          </div>`;
+      }
+
+      const jwbTeks = d.jawabanSiswaTeks || d.jawabanSiswa || "-";
+      const boxCls = d.benar ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-rose-50 border-rose-200 text-rose-900";
+      let html = `
+        <div class="p-2.5 rounded-lg border text-xs mb-2 ${boxCls}">
+          <span class="font-bold block mb-0.5">${d.benar ? '✓ Jawaban Kamu (Benar):' : '✕ Jawaban Kamu:'}</span>
+          <div>${formatTextRTL(jwbTeks)}</div>
+        </div>`;
+
+      if (!d.benar && d.kunciTeks) {
+        html += `
+          <div class="p-2.5 rounded-lg border border-emerald-200 bg-emerald-50/70 text-emerald-900 text-xs mb-2">
+            <span class="font-bold block mb-0.5">🔑 Kunci Jawaban Benar:</span>
+            <div>${formatTextRTL(d.kunciTeks)}</div>
+          </div>`;
+      }
+      return html;
+    }
+
     function tampilkanHasilCBT(res, info) {
       document.getElementById("cbtJudul").innerText = info.Judul;
       document.getElementById("cbtMapel").innerText = info.Mapel;
@@ -1514,21 +1566,48 @@
         anime({ targets: { val: 0 }, val: res.nilaiAuto, round: 1, duration: 900, update: anim => document.getElementById("hasilSkorAngka").innerText = anim.animations[0].currentValue });
       } else document.getElementById("hasilSkorAngka").innerText = res.nilaiAuto;
 
-      document.getElementById("hasilPembahasanList").innerHTML = (res.detail || []).map(d => `
-        <div class="bg-white border border-emerald-100 rounded-xl p-4 text-sm">
-          <div class="flex justify-between items-center mb-1">
-            <span class="font-bold">Soal #${d.no} (${d.tipe})</span>
-            <span class="text-xs font-bold px-2 py-0.5 rounded ${d.tipe === 'ISIAN' ? 'bg-amber-100 text-amber-800' : d.benar ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
-              ${d.tipe === 'ISIAN' ? 'Menunggu Koreksi' : d.benar ? 'Benar' : 'Kurang Tepat'}
-            </span>
-          </div>
-          <div class="text-slate-700 mb-2">${formatTextRTL(d.teks)}</div>
-          ${d.penjelasan ? `<div class="p-2.5 bg-emerald-50/50 rounded-lg text-xs text-slate-600"><b>Pembahasan:</b> ${d.penjelasan}</div>` : ''}
-        </div>`).join("");
+      const list = res.detail || [];
+      const jmlBenar = list.filter(d => d.tipe !== "ISIAN" && d.benar).length;
+      const jmlSalah = list.filter(d => d.tipe !== "ISIAN" && !d.benar).length;
+      const jmlIsian = list.filter(d => d.tipe === "ISIAN").length;
+
+      document.getElementById("hasilReviewSummary").innerHTML = `
+        <span class="font-bold text-slate-900">📋 Review Jawaban (${list.length} Soal)</span>
+        <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">✓ Benar: ${jmlBenar}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800">✕ Kurang Tepat: ${jmlSalah}</span>
+          ${jmlIsian > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">✍️ Isian: ${jmlIsian}</span>` : ''}
+        </div>`;
+
+      document.getElementById("hasilPembahasanList").innerHTML = list.length === 0
+        ? `<div class="bg-white border border-slate-200 rounded-xl p-4 text-sm text-slate-500 text-center">Detail jawaban belum tersedia untuk ujian ini.</div>`
+        : list.map(d => {
+            const isIsian = d.tipe === "ISIAN";
+            const sudahKoreksi = String(res.statusKoreksi || "").toLowerCase() === "selesai";
+            const badgeCls = isIsian
+              ? (sudahKoreksi ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800")
+              : (d.benar ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700");
+            const badgeTxt = isIsian
+              ? (sudahKoreksi ? "Sudah Dikoreksi" : "Menunggu Koreksi")
+              : (d.benar ? "✓ Benar" : "✕ Kurang Tepat");
+
+            return `
+              <div class="bg-white border border-emerald-100 rounded-xl p-4 text-sm shadow-xs">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-bold text-slate-900">Soal #${d.no} <span class="text-xs font-semibold text-slate-500">(${d.tipe})</span></span>
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${badgeCls}">${badgeTxt}</span>
+                </div>
+                ${d.bacaan ? `<div class="mb-2 p-2.5 rounded-lg bg-amber-50/70 border border-amber-200 text-xs text-slate-700 max-h-32 overflow-y-auto"><b>📖 Bacaan:</b> ${formatTextRTL(d.bacaan)}</div>` : ''}
+                <div class="text-slate-800 mb-3">${formatTextRTL(d.teks)}</div>
+                ${d.mediaUrl && d.tipe !== "LISTENING" ? `<img src="${fixDriveUrl(d.mediaUrl)}" onclick="zoomImage('${fixDriveUrl(d.mediaUrl)}')" class="max-h-40 rounded-lg border mb-3 cursor-zoom-in" />` : ''}
+                ${renderReviewJawabanHTML(d, res.statusKoreksi)}
+                ${d.penjelasan ? `<div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-600"><b>💡 Pembahasan:</b> ${d.penjelasan}</div>` : ''}
+              </div>`;
+          }).join("");
     }
 
     async function lihatHasilUjian(idUjian) {
-      showLoading("Memuat hasil ujian...");
+      showLoading("Memuat hasil & review jawaban...");
       try {
         const res = await apiCall("getHasilUjianSiswa", { nisn: currentUser.nisn, idUjian });
         hideLoading();
