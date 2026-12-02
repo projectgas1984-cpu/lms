@@ -154,9 +154,12 @@
   <section id="viewSiswa" class="hidden flex-1 flex flex-col">
     <header class="bg-emerald-800 text-white sticky top-0 z-30 shadow-xs">
       <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-        <div>
-          <h2 id="siswaNama" class="font-bold text-base">Nama Siswa</h2>
-          <p id="siswaKelas" class="text-xs text-emerald-200">Kelas</p>
+        <div class="flex items-center gap-3">
+          <div id="siswaAvatarHeader" class="w-10 h-10 rounded-full bg-emerald-700 border border-emerald-400/50 overflow-hidden flex items-center justify-center font-bold text-sm shrink-0"></div>
+          <div>
+            <h2 id="siswaNama" class="font-bold text-base">Nama Siswa</h2>
+            <p id="siswaKelas" class="text-xs text-emerald-200">Kelas</p>
+          </div>
         </div>
         <div class="flex items-center gap-3">
           <div class="flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/40 px-3 py-1 rounded-full">
@@ -271,15 +274,27 @@
         </div>
       </div>
 
-      <div class="bg-white border border-emerald-100 rounded-2xl p-4 h-fit shadow-xs">
-        <h3 class="font-bold text-slate-900 text-sm mb-3">Peta Soal</h3>
-        <div id="cbtPetaGrid" class="grid grid-cols-5 gap-2 mb-4"></div>
-        <div class="space-y-1 text-xs text-slate-500 border-t pt-3 mb-4">
-          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Sudah dijawab</div>
-          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu</div>
-          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Belum dijawab</div>
+      <!-- SIDEBAR KANAN CBT: IDENTITAS PESERTA + PETA SOAL -->
+      <div class="space-y-4">
+        <div class="bg-white border border-emerald-100 rounded-2xl p-4 shadow-xs flex items-center gap-3">
+          <div id="cbtPesertaFoto" class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 overflow-hidden flex items-center justify-center font-bold text-base shrink-0"></div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide">Peserta Ujian</p>
+            <p id="cbtPesertaNama" class="font-bold text-slate-900 text-sm truncate">Nama Siswa</p>
+            <p id="cbtPesertaMeta" class="text-xs text-slate-500">NISN • Kelas</p>
+          </div>
         </div>
-        <button onclick="konfirmasiSelesaiUjian()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm">Selesai & Kirim Jawaban</button>
+
+        <div class="bg-white border border-emerald-100 rounded-2xl p-4 h-fit shadow-xs">
+          <h3 class="font-bold text-slate-900 text-sm mb-3">Peta Soal</h3>
+          <div id="cbtPetaGrid" class="grid grid-cols-5 gap-2 mb-4"></div>
+          <div class="space-y-1 text-xs text-slate-500 border-t pt-3 mb-4">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Sudah dijawab</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Belum dijawab</div>
+          </div>
+          <button onclick="konfirmasiSelesaiUjian()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm">Selesai & Kirim Jawaban</button>
+        </div>
       </div>
     </div>
 
@@ -301,7 +316,7 @@
   <!-- ========================================================= -->
   <section id="viewGuru" class="hidden flex-1 flex flex-col">
     <header class="bg-emerald-900 text-white sticky top-0 z-30 shadow-sm">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-200 font-bold">MI</div>
           <div>
@@ -309,7 +324,10 @@
             <p class="text-xs text-emerald-200">Ruang Kerja Pendidik Madrasah Ibtidaiyah</p>
           </div>
         </div>
-        <button onclick="logout()" class="text-xs font-semibold bg-white/10 hover:bg-rose-600 px-3 py-1.5 rounded-lg transition">Keluar</button>
+        <div class="flex items-center gap-2">
+          <button onclick="loadGuruDashboard()" class="text-xs font-semibold bg-emerald-700 hover:bg-emerald-600 px-3 py-1.5 rounded-lg transition">🔄 Refresh Data</button>
+          <button onclick="logout()" class="text-xs font-semibold bg-white/10 hover:bg-rose-600 px-3 py-1.5 rounded-lg transition">Keluar</button>
+        </div>
       </div>
 
       <div class="bg-white text-slate-600 border-b border-emerald-100">
@@ -380,7 +398,6 @@
 
       <!-- TAB 1: SCAN LKS & BUAT / EDIT SOAL -->
       <div id="guruPanelBuat" class="hidden space-y-5">
-        <!-- Banner Mode Edit -->
         <div id="editModeBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
           <div class="text-sm text-amber-900 font-semibold">✏️ Mode Edit Aktif: Anda sedang mengubah/menambah soal pada ujian yang sudah ada.</div>
           <button onclick="batalEditUjian()" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-semibold text-amber-900">Batal Edit (Buat Baru)</button>
@@ -544,7 +561,7 @@
   <!-- ========================================================= -->
   <section id="viewAdmin" class="hidden flex-1 flex flex-col">
     <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-sm">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-bold">OP</div>
           <div>
@@ -552,7 +569,10 @@
             <p class="text-xs text-slate-400">Pusat Kendali Akun, Kurikulum & Sistem</p>
           </div>
         </div>
-        <button onclick="logout()" class="text-xs font-semibold bg-white/10 hover:bg-rose-600 px-3 py-1.5 rounded-lg transition">Keluar</button>
+        <div class="flex items-center gap-2">
+          <button onclick="loadAdminDashboard(activeAdminTab)" class="text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 rounded-lg transition">🔄 Refresh Data</button>
+          <button onclick="logout()" class="text-xs font-semibold bg-white/10 hover:bg-rose-600 px-3 py-1.5 rounded-lg transition">Keluar</button>
+        </div>
       </div>
       <div class="bg-white text-slate-600 border-b border-slate-200">
         <div class="max-w-6xl mx-auto px-4 flex gap-2 overflow-x-auto py-2 text-xs sm:text-sm">
@@ -620,7 +640,7 @@
             </button>
             <button onclick="switchAdminTab('SISWA')" class="w-full text-left p-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 transition">
               <p class="text-sm font-bold text-amber-900">🔑 Reset & Edit Data Siswa</p>
-              <p class="text-xs text-amber-700">Ubah nama/kelas/PIN siswa yang bermasalah</p>
+              <p class="text-xs text-amber-700">Ubah nama/kelas/PIN/foto siswa</p>
             </button>
             <button onclick="switchAdminTab('GURU')" class="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
               <p class="text-sm font-bold text-slate-900">👨‍🏫 Tambah & Edit Guru</p>
@@ -634,7 +654,7 @@
       <div id="adminPanelSiswa" class="hidden space-y-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
           <h3 class="font-bold text-slate-900">Tambah Siswa Baru</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-6 gap-2 items-center">
             <input id="admNisn" type="text" placeholder="NISN" class="px-3 py-2 rounded-xl border text-sm" />
             <input id="admNamaSiswa" type="text" placeholder="Nama Lengkap" class="px-3 py-2 rounded-xl border text-sm" />
             <select id="admKelasSiswa" class="px-3 py-2 rounded-xl border text-sm">
@@ -642,13 +662,17 @@
               <option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="6">Kelas 6</option>
             </select>
             <input id="admPinSiswa" type="text" value="1234" placeholder="PIN Awal" class="px-3 py-2 rounded-xl border text-sm" />
+            <label class="cursor-pointer px-3 py-2 rounded-xl border border-dashed border-slate-300 text-xs font-semibold text-slate-600 text-center hover:bg-slate-50">
+              <span id="admFotoLabel">📷 Foto (Opsional)</span>
+              <input id="admFotoSiswa" type="file" accept="image/*" class="hidden" onchange="previewLabelFoto(this, 'admFotoLabel')" />
+            </label>
             <button onclick="adminTambahSiswa()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-semibold">+ Tambah</button>
           </div>
         </div>
         <div class="bg-white border border-slate-200 rounded-2xl p-5 overflow-x-auto shadow-xs">
           <table class="w-full text-sm text-left">
             <thead class="bg-slate-50 text-xs uppercase text-slate-600">
-              <tr><th class="p-3">NISN</th><th class="p-3">Nama</th><th class="p-3">Kelas</th><th class="p-3">Status</th><th class="p-3">Aksi</th></tr>
+              <tr><th class="p-3">Foto</th><th class="p-3">NISN</th><th class="p-3">Nama</th><th class="p-3">Kelas</th><th class="p-3">Status</th><th class="p-3">Aksi</th></tr>
             </thead>
             <tbody id="admSiswaBody" class="divide-y divide-slate-100"></tbody>
           </table>
@@ -679,7 +703,7 @@
         </div>
       </div>
 
-      <!-- Admin Master Mapel -->
+      <!-- Admin Master Mapel (6 CARD KELAS 1-6) -->
       <div id="adminPanelMapel" class="hidden space-y-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
           <div class="flex flex-wrap justify-between items-center gap-2">
@@ -695,9 +719,7 @@
             <button onclick="adminTambahMapel()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-semibold">+ Tambah Mapel</button>
           </div>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-          <div id="admMapelList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-sm"></div>
-        </div>
+        <div id="admMapelList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm"></div>
       </div>
 
       <!-- Admin Maintenance -->
@@ -747,8 +769,9 @@
     let activeKoreksiRekapId = null;
     let adminCacheData = null;
     let adminEditCtx = null;
+    let activeAdminTab = "BERANDA";
 
-    // ================= HELPER UI & TUNE-UP KOMPRESI =================
+    // ================= HELPER UI & KOMPRESI =================
     function showLoading(text = "Memproses data...") {
       document.getElementById("loadingText").innerText = text;
       document.getElementById("loadingOverlay").classList.remove("hidden");
@@ -789,8 +812,16 @@
       document.getElementById("zoomImg").src = url;
       document.getElementById("zoomModal").classList.remove("hidden");
     }
+    function renderAvatarHTML(fotoUrl, nama) {
+      if (fotoUrl) return `<img src="${fotoUrl}" alt="${nama}" class="w-full h-full object-cover" />`;
+      const inisial = String(nama || "S").trim().charAt(0).toUpperCase();
+      return `<span>${inisial}</span>`;
+    }
+    function previewLabelFoto(input, labelId) {
+      const lbl = document.getElementById(labelId);
+      lbl.innerText = input.files && input.files[0] ? "✓ " + input.files[0].name.slice(0, 12) : "📷 Foto (Opsional)";
+    }
 
-    // Kompresi gambar di sisi browser agar upload ke GAS sangat cepat
     function compressImageFile(file, maxDim = 1280, quality = 0.82) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -829,9 +860,25 @@
       }
     }
 
-    // ================= INISIALISASI & LOGIN =================
-    window.addEventListener("DOMContentLoaded", () => {
-      // Cek status maintenance di latar belakang tanpa memblokir tampilan login
+    // ================= INISIALISASI & SESSION PERSISTENCE =================
+    window.addEventListener("DOMContentLoaded", async () => {
+      const savedUser = localStorage.getItem("lms_mi_user");
+      if (savedUser) {
+        try {
+          currentUser = JSON.parse(savedUser);
+          if (currentUser.role === "ADMIN") { await loadAdminDashboard(); return; }
+          const sys = await apiCall("getSystemStatus").catch(() => ({ maintenance: false }));
+          if (sys && sys.maintenance) {
+            document.getElementById("maintenanceMsg").innerText = sys.pesan;
+            showView("viewMaintenance");
+            return;
+          }
+          if (currentUser.role === "GURU") { await loadGuruDashboard(); return; }
+          if (currentUser.role === "SISWA") { await loadSiswaDashboard(); return; }
+        } catch (e) {
+          localStorage.removeItem("lms_mi_user");
+        }
+      }
       apiCall("getSystemStatus").then(sys => {
         if (sys && sys.maintenance) {
           document.getElementById("maintenanceMsg").innerText = sys.pesan;
@@ -867,6 +914,7 @@
           showView("viewMaintenance");
         } else if (res.status === "success") {
           currentUser = res.user;
+          localStorage.setItem("lms_mi_user", JSON.stringify(currentUser));
           await loadSiswaDashboard();
         } else showToast(res.message, "error");
       } catch (err) { showToast("Gagal terhubung ke server.", "error"); }
@@ -887,6 +935,7 @@
           showView("viewMaintenance");
         } else if (res.status === "success") {
           currentUser = res.user;
+          localStorage.setItem("lms_mi_user", JSON.stringify(currentUser));
           if (currentUser.role === "ADMIN") await loadAdminDashboard();
           else await loadGuruDashboard();
         } else showToast(res.message, "error");
@@ -894,7 +943,11 @@
       hideLoading();
     }
 
-    function logout() { currentUser = null; showView("viewLogin"); }
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem("lms_mi_user");
+      showView("viewLogin");
+    }
 
     // ================= DASHBOARD SISWA =================
     function switchSiswaTab(tab) {
@@ -913,6 +966,7 @@
       if (res.status !== "success") return showToast(res.message, "error");
 
       siswaData = res;
+      document.getElementById("siswaAvatarHeader").innerHTML = renderAvatarHTML(currentUser.foto, currentUser.nama);
       document.getElementById("siswaNama").innerText = currentUser.nama;
       document.getElementById("siswaKelas").innerText = "Kelas " + currentUser.kelas + " MI";
       document.getElementById("siswaBintang").innerText = res.bintang;
@@ -1108,6 +1162,10 @@
 
       document.getElementById("cbtJudul").innerText = cbtInfo.Judul;
       document.getElementById("cbtMapel").innerText = cbtInfo.Mapel;
+      document.getElementById("cbtPesertaFoto").innerHTML = renderAvatarHTML(currentUser.foto, currentUser.nama);
+      document.getElementById("cbtPesertaNama").innerText = currentUser.nama;
+      document.getElementById("cbtPesertaMeta").innerText = "NISN: " + currentUser.nisn + " • Kelas " + currentUser.kelas;
+
       document.getElementById("cbtArena").classList.remove("hidden");
       document.getElementById("cbtHasilBox").classList.add("hidden");
       showView("viewCBT");
@@ -1149,7 +1207,7 @@
             </button>`;
         }).join("");
       } else if (s.tipe === "ISIAN") {
-        oBox.innerHTML = `<textarea oninput="pilihJawabanCBT(this.value)" rows="4" placeholder="Tulis jawaban kamu di sini..." class="w-full p-3 rounded-xl border border-slate-300 text-sm">${currentAns || ""}</textarea>`;
+        oBox.innerHTML = `<textarea id="cbtIsianInput" oninput="ketikJawabanCBT(this.value)" rows="4" placeholder="Tulis jawaban kamu di sini..." class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">${currentAns || ""}</textarea>`;
       } else if (s.tipe === "MENJODOHKAN") {
         const ansObj = currentAns || {};
         oBox.innerHTML = (s.opsi || []).map((pair, pIdx) => `
@@ -1181,6 +1239,8 @@
       localStorage.setItem("cbt_" + currentUser.nisn + "_" + cbtInfo.ID_Ujian, JSON.stringify(cbtJawaban));
     }
     function pilihJawabanCBT(val) { cbtJawaban[cbtIndex] = val; autoSaveCBT(); renderSoalCBT(); }
+    // Khusus soal ISIAN: tidak me-render ulang textarea agar kursor tetap stabil
+    function ketikJawabanCBT(val) { cbtJawaban[cbtIndex] = val; autoSaveCBT(); renderPetaSoal(); }
     function pilihJodohCBT(pIdx, val) {
       if (!cbtJawaban[cbtIndex]) cbtJawaban[cbtIndex] = {};
       cbtJawaban[cbtIndex][pIdx] = val; autoSaveCBT(); renderPetaSoal();
@@ -1196,7 +1256,7 @@
       grid.innerHTML = cbtSoalList.map((_, i) => {
         const isCurrent = i === cbtIndex;
         const isRagu = cbtRagu[i];
-        const hasAns = cbtJawaban[i] !== undefined && cbtJawaban[i] !== "" && (typeof cbtJawaban[i] !== "object" || Object.keys(cbtJawaban[i]).length > 0);
+        const hasAns = cbtJawaban[i] !== undefined && String(cbtJawaban[i]).trim() !== "" && (typeof cbtJawaban[i] !== "object" || Object.keys(cbtJawaban[i]).length > 0);
         let cls = "bg-slate-100 text-slate-700";
         if (isRagu) cls = "bg-amber-400 text-slate-900";
         else if (hasAns) cls = "bg-emerald-600 text-white";
@@ -1435,7 +1495,6 @@
       else showToast(res.message, "error");
     }
 
-    // Edit Ujian di Bank Soal
     function editUjian(idUjian) {
       const u = guruData.ujianList.find(x => x.ID_Ujian === idUjian);
       if (!u) return;
@@ -1647,8 +1706,9 @@
       });
     }
 
-    // ================= DASHBOARD ADMIN + EDIT MASTER DATA =================
+    // ================= DASHBOARD ADMIN + FOTO SISWA + CARD MAPEL =================
     function switchAdminTab(tab) {
+      activeAdminTab = tab;
       ["BERANDA", "SISWA", "GURU", "MAPEL", "MAINT"].forEach(t => {
         const cap = t.charAt(0) + t.slice(1).toLowerCase();
         document.getElementById("adminPanel" + cap).classList.toggle("hidden", t !== tab);
@@ -1658,7 +1718,7 @@
       });
     }
 
-    async function loadAdminDashboard() {
+    async function loadAdminDashboard(targetTab = "BERANDA") {
       showLoading("Memuat beranda admin...");
       const res = await apiCall("getAdminData");
       hideLoading();
@@ -1695,6 +1755,7 @@
 
       document.getElementById("admSiswaBody").innerHTML = res.siswa.map(s => `
         <tr>
+          <td class="p-3"><div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 overflow-hidden flex items-center justify-center font-bold text-xs">${renderAvatarHTML(s.Foto_URL, s.Nama)}</div></td>
           <td class="p-3">${s.NISN}</td><td class="p-3 font-semibold">${s.Nama}</td><td class="p-3">Kelas ${s.Kelas}</td>
           <td class="p-3"><span class="text-xs font-bold px-2 py-0.5 rounded ${s.Status==='AKTIF'?'bg-emerald-50 text-emerald-700':'bg-rose-50 text-rose-700'}">${s.Status}</span></td>
           <td class="p-3 flex flex-wrap gap-1.5">
@@ -1715,26 +1776,46 @@
           </td>
         </tr>`).join("");
 
-      document.getElementById("admMapelList").innerHTML = res.mapel.map(m => `
-        <div class="p-2.5 rounded-xl border flex justify-between items-center gap-2">
-          <span><b>Kelas ${m.Kelas}</b> — ${m.Nama_Mapel}</span>
-          <div class="flex gap-2 shrink-0">
-            <button onclick="bukaEditMapel('${m.ID_Mapel}')" class="text-xs text-emerald-700 font-semibold">Edit</button>
-            <button onclick="adminHapusMapel('${m.ID_Mapel}')" class="text-xs text-rose-600 font-semibold">Hapus</button>
-          </div>
-        </div>`).join("");
+      // Render Master Mapel dalam 6 Card Kelas 1–6
+      document.getElementById("admMapelList").innerHTML = [1, 2, 3, 4, 5, 6].map(k => {
+        const items = res.mapel.filter(m => String(m.Kelas) === String(k));
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs flex flex-col">
+            <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+              <h4 class="font-bold text-sm">Kelas ${k}</h4>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">${items.length} Mapel</span>
+            </div>
+            <div class="p-3 space-y-2 flex-1">
+              ${items.length === 0 ? `<p class="text-xs text-slate-400 italic py-2 text-center">Belum ada mata pelajaran</p>` : items.map(m => `
+                <div class="p-2 rounded-xl bg-slate-50 border border-slate-100 flex justify-between items-center gap-2">
+                  <span class="font-medium text-slate-800 text-xs sm:text-sm">${m.Nama_Mapel}</span>
+                  <div class="flex gap-2 shrink-0">
+                    <button onclick="bukaEditMapel('${m.ID_Mapel}')" class="text-xs text-emerald-700 font-semibold hover:underline">Edit</button>
+                    <button onclick="adminHapusMapel('${m.ID_Mapel}')" class="text-xs text-rose-600 font-semibold hover:underline">Hapus</button>
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>`;
+      }).join("");
 
       document.getElementById("admMaintToggle").checked = res.system.maintenance;
       document.getElementById("admMaintPesan").value = res.system.pesan;
-      switchAdminTab("BERANDA");
+      switchAdminTab(targetTab);
     }
 
     function bukaEditSiswa(nisn) {
       const s = adminCacheData.siswa.find(x => String(x.NISN) === String(nisn));
       if (!s) return;
-      adminEditCtx = { type: "SISWA", id: nisn };
+      adminEditCtx = { type: "SISWA", id: nisn, existingFoto: s.Foto_URL || "" };
       document.getElementById("admEditTitle").innerText = "Edit Data Siswa (NISN: " + nisn + ")";
       document.getElementById("admEditFields").innerHTML = `
+        <div class="flex items-center gap-3 pb-2">
+          <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 overflow-hidden flex items-center justify-center font-bold">${renderAvatarHTML(s.Foto_URL, s.Nama)}</div>
+          <label class="cursor-pointer px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50">
+            <span id="edFotoLbl">📷 Ganti Foto Siswa</span>
+            <input id="edFotoFile" type="file" accept="image/*" class="hidden" onchange="previewLabelFoto(this, 'edFotoLbl')" />
+          </label>
+        </div>
         <div><label class="text-xs font-semibold">Nama Lengkap</label><input id="edNama" value="${s.Nama}" class="w-full px-3 py-2 rounded-xl border mt-1" /></div>
         <div><label class="text-xs font-semibold">Kelas</label>
           <select id="edKelas" class="w-full px-3 py-2 rounded-xl border mt-1">
@@ -1781,8 +1862,15 @@
       showLoading("Menyimpan perubahan...");
       let res = { status: "error", message: "Tidak valid" };
       if (adminEditCtx.type === "SISWA") {
+        let fotoUrl = adminEditCtx.existingFoto;
+        const fileEl = document.getElementById("edFotoFile");
+        if (fileEl && fileEl.files[0]) {
+          const compressed = await compressImageFile(fileEl.files[0], 400, 0.8);
+          const up = await apiCall("uploadMedia", { base64: compressed, mimeType: "image/jpeg", fileName: "siswa_" + adminEditCtx.id + ".jpg" });
+          if (up.status === "success") fotoUrl = up.url;
+        }
         res = await apiCall("updateSiswa", {
-          nisn: adminEditCtx.id, nama: document.getElementById("edNama").value, kelas: document.getElementById("edKelas").value, pin: document.getElementById("edPin").value
+          nisn: adminEditCtx.id, nama: document.getElementById("edNama").value, kelas: document.getElementById("edKelas").value, pin: document.getElementById("edPin").value, fotoUrl
         });
       } else if (adminEditCtx.type === "GURU") {
         res = await apiCall("updateGuru", {
@@ -1796,32 +1884,41 @@
       hideLoading();
       document.getElementById("adminEditModal").classList.add("hidden");
       showToast(res.message, res.status === "success" ? "success" : "error");
-      if (res.status === "success") {
-        const lastTab = adminEditCtx.type;
-        await loadAdminDashboard();
-        switchAdminTab(lastTab);
-      }
+      if (res.status === "success") await loadAdminDashboard(adminEditCtx.type);
     }
 
     async function adminTambahSiswa() {
       showLoading("Menyimpan siswa...");
+      let fotoUrl = "";
+      const fileEl = document.getElementById("admFotoSiswa");
+      if (fileEl && fileEl.files[0]) {
+        const compressed = await compressImageFile(fileEl.files[0], 400, 0.8);
+        const up = await apiCall("uploadMedia", { base64: compressed, mimeType: "image/jpeg", fileName: "siswa_" + Date.now() + ".jpg" });
+        if (up.status === "success") fotoUrl = up.url;
+      }
       const res = await apiCall("saveSiswa", {
         nisn: document.getElementById("admNisn").value, nama: document.getElementById("admNamaSiswa").value,
-        kelas: document.getElementById("admKelasSiswa").value, pin: document.getElementById("admPinSiswa").value
+        kelas: document.getElementById("admKelasSiswa").value, pin: document.getElementById("admPinSiswa").value, fotoUrl
       });
       hideLoading();
       showToast(res.message, res.status === "success" ? "success" : "error");
-      if (res.status === "success") { await loadAdminDashboard(); switchAdminTab("SISWA"); }
+      if (res.status === "success") {
+        document.getElementById("admNisn").value = "";
+        document.getElementById("admNamaSiswa").value = "";
+        document.getElementById("admFotoSiswa").value = "";
+        document.getElementById("admFotoLabel").innerText = "📷 Foto (Opsional)";
+        await loadAdminDashboard("SISWA");
+      }
     }
     async function adminResetPin(nisn) {
       const pinBaru = prompt("Masukkan PIN baru untuk NISN " + nisn + ":", "1234");
       if (!pinBaru) return;
       const res = await apiCall("resetPinSiswa", { nisn, pinBaru });
-      showToast(res.message); await loadAdminDashboard(); switchAdminTab("SISWA");
+      showToast(res.message); await loadAdminDashboard("SISWA");
     }
     async function adminToggleSiswa(nisn) {
       const res = await apiCall("toggleStatusSiswa", { nisn });
-      showToast(res.message); await loadAdminDashboard(); switchAdminTab("SISWA");
+      showToast(res.message); await loadAdminDashboard("SISWA");
     }
     async function adminTambahGuru() {
       showLoading("Menyimpan guru...");
@@ -1831,39 +1928,39 @@
       });
       hideLoading();
       showToast(res.message, res.status === "success" ? "success" : "error");
-      if (res.status === "success") { await loadAdminDashboard(); switchAdminTab("GURU"); }
+      if (res.status === "success") await loadAdminDashboard("GURU");
     }
     async function adminResetPass(nip) {
       const passBaru = prompt("Masukkan Password baru untuk " + nip + ":", "guru123");
       if (!passBaru) return;
       const res = await apiCall("resetPassGuru", { nip, passBaru });
-      showToast(res.message); await loadAdminDashboard(); switchAdminTab("GURU");
+      showToast(res.message); await loadAdminDashboard("GURU");
     }
     async function adminToggleGuru(nip) {
       const res = await apiCall("toggleStatusGuru", { nip });
-      showToast(res.message); await loadAdminDashboard(); switchAdminTab("GURU");
+      showToast(res.message); await loadAdminDashboard("GURU");
     }
     async function adminTambahMapel() {
       const res = await apiCall("saveMapel", {
         kelas: document.getElementById("admMapelKelas").value, namaMapel: document.getElementById("admMapelNama").value
       });
       showToast(res.message, res.status === "success" ? "success" : "error");
-      if (res.status === "success") { document.getElementById("admMapelNama").value = ""; await loadAdminDashboard(); switchAdminTab("MAPEL"); }
+      if (res.status === "success") { document.getElementById("admMapelNama").value = ""; await loadAdminDashboard("MAPEL"); }
     }
     async function adminHapusMapel(idMapel) {
-      await apiCall("deleteMapel", { idMapel }); await loadAdminDashboard(); switchAdminTab("MAPEL");
+      await apiCall("deleteMapel", { idMapel }); await loadAdminDashboard("MAPEL");
     }
     async function adminPresetMapel() {
       showLoading("Menambahkan mapel standar MI...");
       const res = await apiCall("presetMapelMI");
       hideLoading();
-      showToast(res.message); await loadAdminDashboard(); switchAdminTab("MAPEL");
+      showToast(res.message); await loadAdminDashboard("MAPEL");
     }
     async function adminSimpanMaint() {
       const res = await apiCall("saveMaintenance", {
         maintenance: document.getElementById("admMaintToggle").checked, pesan: document.getElementById("admMaintPesan").value
       });
-      showToast(res.message); await loadAdminDashboard(); switchAdminTab("MAINT");
+      showToast(res.message); await loadAdminDashboard("MAINT");
     }
   </script>
 </body>
