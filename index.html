@@ -253,7 +253,7 @@
     </header>
 
   <div id="cbtArena" class="max-w-5xl mx-auto w-full p-4 grid grid-cols-1 lg:grid-cols-4 gap-4 flex-1 content-start">
-      <!-- KARTU IDENTITAS PESERTA (DI ATAS SOAL) -->
+      <!-- KARTU IDENTITAS PESERTA + TIMER (DI ATAS SOAL) -->
       <div class="lg:col-span-4 bg-white border border-emerald-100 rounded-2xl px-4 py-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <div id="cbtPesertaFoto" class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 overflow-hidden flex items-center justify-center font-bold text-base shrink-0"></div>
@@ -263,7 +263,18 @@
             <p id="cbtPesertaMeta" class="text-xs text-slate-500">NISN • Kelas</p>
           </div>
         </div>
-        <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">● Sedang Mengerjakan</span>
+        <div class="flex items-center gap-2">
+          <div id="cbtTimerBadge" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-extrabold flex items-center gap-1.5">
+            <span>⏱️</span>
+            <span id="cbtTimerText">00:00</span>
+          </div>
+          <span id="cbtNoTimerBadge" class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">● Sedang Mengerjakan</span>
+        </div>
+      </div>
+
+      <!-- BANNER PENGINGAT WAKTU KURANG 5 MENIT -->
+      <div id="cbtWarningBanner" class="hidden lg:col-span-4 bg-rose-50 border border-rose-300 text-rose-800 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between animate-pulse">
+        <span>⚠️ Perhatian! Sisa waktu pengerjaan kurang dari 5 menit. Jawaban akan dikirim otomatis saat waktu habis.</span>
       </div>
 
       <!-- AREA SOAL -->
