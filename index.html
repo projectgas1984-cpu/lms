@@ -1077,21 +1077,27 @@
       }).join("");
 
       if (window.motionAnimate) window.motionAnimate(".siswa-card", { opacity: [0, 1], y: [10, 0] }, { duration: 0.35 });
-
       const uList = document.getElementById("siswaUjianList");
       if (res.ujianList.length === 0) {
         uList.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Belum ada ujian aktif untuk kelas ini.</p>`;
       } else {
         const groupedSiswa = {};
         res.ujianList.forEach(u => {
-          const m = u.Mapel || "Umum";
-          if (!groupedSiswa[m]) groupedSiswa[m] = [];
-          groupedSiswa[m].push(u);
+          const rawMapel = String(u.Mapel || u.mapel || "Umum").trim() || "Umum";
+          const normKey = rawMapel.toLowerCase();
+          if (!groupedSiswa[normKey]) {
+            groupedSiswa[normKey] = { label: rawMapel, items: [] };
+          }
+          groupedSiswa[normKey].items.push(u);
         });
-        const mapelKeys = Object.keys(groupedSiswa).sort();
 
-        uList.innerHTML = mapelKeys.map(mapel => {
-          const items = groupedSiswa[mapel];
+        const mapelKeys = Object.keys(groupedSiswa).sort((a, b) =>
+          groupedSiswa[a].label.localeCompare(groupedSiswa[b].label)
+        );
+
+        uList.innerHTML = mapelKeys.map(key => {
+          const mapel = groupedSiswa[key].label;
+          const items = groupedSiswa[key].items;
           const doneCount = items.filter(x => x.Sudah_Dikerjakan).length;
           return `
             <div class="bg-white border border-emerald-100 rounded-2xl overflow-hidden shadow-xs flex flex-col">
@@ -1138,6 +1144,7 @@
             </div>`;
         }).join("");
       }
+
     }
 
     async function mintaIzinUlang(idUjian) {
