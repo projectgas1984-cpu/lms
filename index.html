@@ -93,9 +93,53 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
+  <!-- MODAL GENERATOR SOAL AI DARI KISI-KISI -->
+  <div id="aiGenModal" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-xl border border-emerald-100 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center pb-2 border-b">
+        <h3 class="font-bold text-slate-900">✨ Buat Soal Otomatis dari Kisi-Kisi</h3>
+        <button onclick="document.getElementById('aiGenModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah Soal</label>
+          <input id="aiJumlah" type="number" min="1" max="25" value="5" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Tipe Soal</label>
+          <select id="aiTipe" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            <option value="PG">Pilihan Ganda (PG)</option>
+            <option value="ISIAN">Isian / Esai</option>
+            <option value="MENJODOHKAN">Menjodohkan</option>
+            <option value="CAMPURAN">Campuran (PG + Isian)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Tingkat Kesulitan</label>
+          <select id="aiLevel" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            <option value="Mudah (LOTS)">Mudah</option>
+            <option value="Sedang" selected>Sedang</option>
+            <option value="Sulit (HOTS / Penalaran)">Sulit (HOTS)</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Opsi A: Isi / Tempel Kisi-Kisi Manual</label>
+        <textarea id="aiKisiText" rows="4" placeholder="Contoh:&#10;1. Siswa dapat menentukan syarat wajib salat jamak&#10;2. Siswa dapat membedakan jamak taqdim dan ta'khir" class="w-full p-3 rounded-xl border border-slate-300 text-sm"></textarea>
+      </div>
+      <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300">
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Opsi B: Atau Upload File Kisi-Kisi (Foto / PDF)</label>
+        <input id="aiKisiFile" type="file" accept="image/*,application/pdf" class="text-xs text-slate-600 w-full" />
+        <p class="text-[11px] text-slate-400 mt-1">Jika file diupload, AI akan membaca kisi-kisi dari file tersebut.</p>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t">
+        <button onclick="document.getElementById('aiGenModal').classList.add('hidden')" class="px-4 py-2 text-sm rounded-xl border">Batal</button>
+        <button onclick="prosesGenerateSoalAI()" class="px-5 py-2 text-sm rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold">✨ Generate Soal</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 1. LAYAR MAINTENANCE -->
-  <!-- ========================================================= -->
   <section id="viewMaintenance" class="hidden flex-1 flex flex-col items-center justify-center p-6 text-center">
     <div class="bg-white p-8 rounded-2xl border border-amber-200 max-w-md w-full shadow-sm">
       <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto text-2xl">🛠️</div>
@@ -105,9 +149,7 @@
     </div>
   </section>
 
-  <!-- ========================================================= -->
   <!-- 2. LAYAR LOGIN -->
-  <!-- ========================================================= -->
   <section id="viewLogin" class="flex-1 flex items-center justify-center p-4">
     <div class="bg-white border border-emerald-100 rounded-2xl shadow-sm max-w-md w-full overflow-hidden">
       <div class="madrasah-pattern p-6 text-center text-white">
@@ -115,13 +157,11 @@
         <h1 class="text-2xl font-bold">LMS Madrasah Ibtidaiyah</h1>
         <p class="text-xs text-emerald-100 mt-1">Portal Belajar Mandiri & CBT Kelas 1–6</p>
       </div>
-
       <div class="p-6 sm:p-7">
         <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-6">
           <button id="tabBtnSiswa" onclick="switchLoginTab('SISWA')" class="py-2 text-sm font-semibold rounded-lg bg-white text-emerald-700 shadow-xs">Siswa</button>
           <button id="tabBtnGuru" onclick="switchLoginTab('GURU')" class="py-2 text-sm font-semibold rounded-lg text-slate-500">Guru / Admin</button>
         </div>
-
         <form id="formLoginSiswa" onsubmit="handleLoginSiswa(event)" class="space-y-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">NISN Siswa</label>
@@ -133,7 +173,6 @@
           </div>
           <button type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm transition">Masuk sebagai Siswa</button>
         </form>
-
         <form id="formLoginGuru" onsubmit="handleLoginGuru(event)" class="hidden space-y-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Username / NIP</label>
@@ -149,9 +188,7 @@
     </div>
   </section>
 
-  <!-- ========================================================= -->
   <!-- 3. DASHBOARD SISWA -->
-  <!-- ========================================================= -->
   <section id="viewSiswa" class="hidden flex-1 flex flex-col">
     <header class="bg-emerald-800 text-white sticky top-0 z-30 shadow-xs">
       <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
@@ -185,7 +222,6 @@
           <h3 class="font-bold text-slate-900 mb-3">Progres Mata Pelajaran</h3>
           <div id="siswaMapelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
-
         <div id="siswaMateriBox" class="hidden bg-white border border-emerald-100 rounded-2xl p-5 shadow-xs">
           <div class="flex items-center justify-between mb-4">
             <h3 id="materiBoxTitle" class="font-bold text-slate-900 text-lg">Daftar Materi</h3>
@@ -193,7 +229,6 @@
           </div>
           <div id="siswaMateriList" class="space-y-3"></div>
         </div>
-
         <div id="siswaBacaBox" class="hidden bg-white border border-emerald-100 rounded-2xl p-5 space-y-4 shadow-xs">
           <div class="flex justify-between items-start">
             <div>
@@ -206,7 +241,6 @@
           <div id="bacaMedia"></div>
           <button id="btnTandaiSelesai" onclick="tandaiMateriSelesai()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm">✓ Tandai Sudah Selesai (+5 Bintang)</button>
         </div>
-
         <div>
           <h3 class="font-bold text-slate-900 mb-3">Ujian & Latihan Soal (Per Mata Pelajaran)</h3>
           <div id="siswaUjianList" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
@@ -241,9 +275,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
   <!-- 4. LAYAR CBT UJIAN SISWA -->
-  <!-- ========================================================= -->
   <section id="viewCBT" class="hidden flex-1 flex flex-col">
     <header class="bg-emerald-900 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30">
       <div>
@@ -254,7 +286,6 @@
     </header>
 
     <div id="cbtArena" class="max-w-5xl mx-auto w-full p-4 grid grid-cols-1 lg:grid-cols-4 gap-4 flex-1 content-start">
-      <!-- KARTU IDENTITAS PESERTA + TIMER (DI ATAS SOAL) -->
       <div class="lg:col-span-4 bg-white border border-emerald-100 rounded-2xl px-4 py-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <div id="cbtPesertaFoto" class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 overflow-hidden flex items-center justify-center font-bold text-base shrink-0"></div>
@@ -266,19 +297,16 @@
         </div>
         <div class="flex items-center gap-2">
           <div id="cbtTimerBadge" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-extrabold flex items-center gap-1.5">
-            <span>⏱️</span>
-            <span id="cbtTimerText">00:00</span>
+            <span>⏱️</span><span id="cbtTimerText">00:00</span>
           </div>
           <span id="cbtNoTimerBadge" class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">● Sedang Mengerjakan</span>
         </div>
       </div>
 
-      <!-- BANNER PENGINGAT WAKTU KURANG 5 MENIT -->
       <div id="cbtWarningBanner" class="hidden lg:col-span-4 bg-rose-50 border border-rose-300 text-rose-800 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between animate-pulse">
         <span>⚠️ Perhatian! Sisa waktu pengerjaan kurang dari 5 menit. Jawaban akan dikirim otomatis saat waktu habis.</span>
       </div>
 
-      <!-- AREA SOAL -->
       <div class="lg:col-span-3 bg-white border border-emerald-100 rounded-2xl p-5 flex flex-col justify-between shadow-xs">
         <div>
           <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
@@ -288,13 +316,11 @@
             </div>
             <span id="cbtStatusSimpan" class="text-xs text-slate-400">Tersimpan otomatis</span>
           </div>
-
           <div id="cbtBacaanBox" class="hidden mb-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-slate-800 text-sm leading-relaxed max-h-60 overflow-y-auto"></div>
           <div id="cbtTeksSoal" class="text-slate-800 text-base mb-4 leading-relaxed"></div>
           <div id="cbtMediaBox" class="mb-4"></div>
           <div id="cbtOpsiBox" class="space-y-2.5"></div>
         </div>
-
         <div class="flex flex-wrap items-center justify-between gap-2 pt-5 mt-6 border-t border-slate-100">
           <button id="btnPrevSoal" onclick="pindahSoal(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">← Sebelumnya</button>
           <button id="btnRagu" onclick="toggleRagu()" class="px-4 py-2.5 rounded-xl bg-amber-100 text-amber-800 text-sm font-semibold hover:bg-amber-200">⚑ Ragu-ragu</button>
@@ -302,7 +328,6 @@
         </div>
       </div>
 
-      <!-- SIDEBAR KANAN CBT: PETA SOAL -->
       <div class="bg-white border border-emerald-100 rounded-2xl p-4 h-fit lg:sticky lg:top-20 shadow-xs">
         <h3 class="font-bold text-slate-900 text-sm mb-3">Peta Soal</h3>
         <div id="cbtPetaGrid" class="grid grid-cols-5 gap-2 mb-4"></div>
@@ -315,37 +340,30 @@
       </div>
     </div>
 
-    <!-- HASIL NILAI, PERINGKAT & REVIEW JAWABAN -->
     <div id="cbtHasilBox" class="hidden max-w-3xl mx-auto w-full p-4 space-y-4">
       <div id="hasilCard" class="relative bg-white border-2 border-emerald-500 rounded-2xl p-6 text-center shadow-sm overflow-hidden">
         <div id="hasilRankBadge" class="hidden absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold flex items-center gap-1.5 shadow-xs"></div>
-
         <div class="flex flex-col items-center mt-2 mb-4">
           <div id="hasilFoto" class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-800 border-2 border-emerald-500 overflow-hidden flex items-center justify-center font-bold text-2xl shadow-xs"></div>
           <h3 id="hasilNama" class="font-bold text-slate-900 text-lg mt-3">Nama Siswa</h3>
           <p id="hasilMeta" class="text-xs text-slate-500">NISN • Kelas</p>
           <p id="hasilUjianInfo" class="text-xs font-semibold text-emerald-700 mt-1"></p>
         </div>
-
         <div class="border-t border-slate-100 pt-4">
           <p class="text-sm text-slate-500">Nilai Akhir Anda</p>
           <div id="hasilSkorAngka" class="text-5xl font-extrabold text-emerald-700 my-2">0</div>
           <p id="hasilStatus" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 inline-block"></p>
         </div>
-
         <div class="mt-5">
           <button onclick="tutupHasilCBT()" class="px-6 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold">Kembali ke Beranda</button>
         </div>
       </div>
-
       <div id="hasilReviewSummary" class="flex flex-wrap items-center justify-between gap-2 bg-white border border-emerald-100 rounded-xl px-4 py-3 text-sm"></div>
       <div id="hasilPembahasanList" class="space-y-3"></div>
     </div>
   </section>
 
-  <!-- ========================================================= -->
   <!-- 5. DASHBOARD GURU -->
-  <!-- ========================================================= -->
   <section id="viewGuru" class="hidden flex-1 flex flex-col">
     <header class="bg-emerald-900 text-white sticky top-0 z-30 shadow-sm">
       <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
@@ -361,7 +379,6 @@
           <button onclick="logout()" class="text-xs font-semibold bg-white/10 hover:bg-rose-600 px-3 py-1.5 rounded-lg transition">Keluar</button>
         </div>
       </div>
-
       <div class="bg-white text-slate-600 border-b border-emerald-100">
         <div class="max-w-6xl mx-auto px-4 flex gap-2 overflow-x-auto py-2 text-xs sm:text-sm">
           <button onclick="switchGuruTab('BERANDA')" id="gTabBeranda" class="px-3.5 py-1.5 rounded-xl font-semibold bg-emerald-700 text-white whitespace-nowrap">🏠 Beranda</button>
@@ -375,16 +392,15 @@
     </header>
 
     <main class="max-w-6xl mx-auto w-full p-4 space-y-6 flex-1">
-      <!-- TAB 0: BERANDA INTERAKTIF GURU -->
       <div id="guruPanelBeranda" class="space-y-6">
         <div class="madrasah-pattern rounded-2xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
           <div>
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold mb-2">Assalamu'alaikum, Ustadz/Ustadzah</span>
             <h3 id="guruHeroNama" class="text-xl sm:text-2xl font-bold">Selamat Datang di Ruang Guru</h3>
-            <p class="text-xs sm:text-sm text-emerald-100 mt-1">Kelola bahan ajar, pindai LKS/PDF multi-halaman otomatis, dan pantau capaian belajar siswa.</p>
+            <p class="text-xs sm:text-sm text-emerald-100 mt-1">Kelola bahan ajar, pindai LKS/PDF atau buat soal AI dari kisi-kisi, dan pantau capaian belajar siswa.</p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
-            <button onclick="batalEditUjian(); switchGuruTab('BUAT')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm shadow-xs transition">📷 Scan LKS / PDF</button>
+            <button onclick="batalEditUjian(); switchGuruTab('BUAT')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm shadow-xs transition">📷 Scan / Buat Soal AI</button>
             <button onclick="switchGuruTab('MATERI')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition">+ Tambah Materi</button>
           </div>
         </div>
@@ -428,7 +444,6 @@
         </div>
       </div>
 
-      <!-- TAB 1: SCAN LKS/PDF & BUAT / EDIT SOAL -->
       <div id="guruPanelBuat" class="hidden space-y-5">
         <div id="editModeBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
           <div class="text-sm text-amber-900 font-semibold">✏️ Mode Edit Aktif: Anda sedang mengubah/menambah soal pada ujian yang sudah ada.</div>
@@ -491,14 +506,15 @@
         <div class="bg-white border border-emerald-100 rounded-2xl p-5 space-y-4 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="font-bold text-slate-900">2. Scan Foto LKS / File PDF atau Tambah Manual</h3>
-              <p class="text-xs text-slate-500">Mendukung Foto (JPG/PNG) dan Dokumen PDF multi-halaman.</p>
+              <h3 class="font-bold text-slate-900">2. Scan LKS/PDF, Buat Soal AI, atau Tambah Manual</h3>
+              <p class="text-xs text-slate-500">Mendukung Foto (JPG/PNG), PDF multi-halaman, dan Generator AI dari Kisi-Kisi.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <label class="cursor-pointer px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold">
                 📷 Scan Foto / PDF
                 <input type="file" accept="image/*,application/pdf" class="hidden" onchange="handleScanLKS(event)" />
               </label>
+              <button onclick="openAIGeneratorModal()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold">✨ Buat Soal AI (Kisi-Kisi)</button>
               <button onclick="tambahSoalManual()" class="px-4 py-2 rounded-xl border border-emerald-300 text-emerald-800 bg-emerald-50 text-sm font-semibold hover:bg-emerald-100">+ Soal Manual</button>
             </div>
           </div>
@@ -511,7 +527,6 @@
         </div>
       </div>
 
-      <!-- TAB 2: BANK SOAL SAYA (CARD PER MATA PELAJARAN) -->
       <div id="guruPanelBank" class="hidden space-y-4">
         <div class="bg-white border border-emerald-100 rounded-2xl p-5 shadow-xs space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -526,7 +541,6 @@
         </div>
       </div>
 
-      <!-- TAB 3: KELOLA MATERI -->
       <div id="guruPanelMateri" class="hidden space-y-5">
         <div class="bg-white border border-emerald-100 rounded-2xl p-5 space-y-4 shadow-xs">
           <h3 class="font-bold text-slate-900">Tambah Bahan Ajar Baru</h3>
@@ -546,21 +560,18 @@
           <input id="matLink" type="text" placeholder="Link YouTube atau Google Drive (jika tipe Video/PDF)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
           <button onclick="simpanMateriBaru()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold">Simpan Materi</button>
         </div>
-
         <div class="bg-white border border-emerald-100 rounded-2xl p-5 shadow-xs">
           <h3 class="font-bold text-slate-900 mb-3">Daftar Materi Tersimpan</h3>
           <div id="guruMateriList" class="space-y-2 text-sm"></div>
         </div>
       </div>
 
-      <!-- TAB 4: REKAP NILAI, KOREKSI ESAI & IZIN ULANG -->
       <div id="guruPanelNilai" class="hidden space-y-5">
         <div class="bg-white border border-emerald-100 rounded-2xl p-5 shadow-xs">
           <h3 class="font-bold text-slate-900 mb-1">Grafik Rata-Rata Nilai per Mata Pelajaran</h3>
           <p class="text-xs text-slate-500 mb-4">Visualisasi ringkas pencapaian siswa</p>
           <div class="h-64"><canvas id="guruNilaiChart"></canvas></div>
         </div>
-
         <div class="bg-white border border-emerald-100 rounded-2xl p-5 shadow-xs">
           <h3 class="font-bold text-slate-900 mb-3">Rekap Nilai, Koreksi Esai & Persetujuan Ulang</h3>
           <div class="overflow-x-auto">
@@ -574,7 +585,6 @@
         </div>
       </div>
 
-      <!-- TAB 5: PERINGKAT SISWA -->
       <div id="guruPanelPeringkat" class="hidden bg-white border border-emerald-100 rounded-2xl p-5 shadow-xs">
         <h3 class="font-bold text-slate-900 text-lg mb-4">Peringkat Nilai Tertinggi Siswa</h3>
         <div class="overflow-x-auto">
@@ -607,9 +617,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
   <!-- 6. DASHBOARD ADMIN -->
-  <!-- ========================================================= -->
   <section id="viewAdmin" class="hidden flex-1 flex flex-col">
     <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-sm">
       <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
@@ -637,7 +645,6 @@
     </header>
 
     <main class="max-w-6xl mx-auto w-full p-4 space-y-6 flex-1">
-      <!-- TAB 0: BERANDA ADMIN -->
       <div id="adminPanelBeranda" class="space-y-6">
         <div class="admin-pattern rounded-2xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
           <div>
@@ -653,7 +660,6 @@
             <button onclick="switchAdminTab('MAINT')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition">🛠️ Atur Maintenance</button>
           </div>
         </div>
-
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div onclick="switchAdminTab('SISWA')" class="admin-kpi cursor-pointer bg-white border-t-4 border-t-emerald-600 border border-slate-200 rounded-2xl p-4 hover:shadow-md transition">
             <p class="text-xs font-semibold text-slate-500">Total Siswa Terdaftar</p>
@@ -676,7 +682,6 @@
             <p class="text-xs text-slate-500 font-medium mt-1">Klik untuk ubah →</p>
           </div>
         </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
             <h4 class="font-bold text-slate-900">Sebaran Siswa per Tingkat Kelas (1–6)</h4>
@@ -701,7 +706,6 @@
         </div>
       </div>
 
-      <!-- Admin Siswa -->
       <div id="adminPanelSiswa" class="hidden space-y-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
           <h3 class="font-bold text-slate-900">Tambah Siswa Baru</h3>
@@ -730,7 +734,6 @@
         </div>
       </div>
 
-      <!-- Admin Guru -->
       <div id="adminPanelGuru" class="hidden space-y-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
           <h3 class="font-bold text-slate-900">Tambah Akun Guru / Admin</h3>
@@ -754,7 +757,6 @@
         </div>
       </div>
 
-      <!-- Admin Master Mapel (6 CARD KELAS 1-6) -->
       <div id="adminPanelMapel" class="hidden space-y-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
           <div class="flex flex-wrap justify-between items-center gap-2">
@@ -773,7 +775,6 @@
         <div id="admMapelList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm"></div>
       </div>
 
-      <!-- Admin Maintenance -->
       <div id="adminPanelMaint" class="hidden bg-white border border-slate-200 rounded-2xl p-5 space-y-4 max-w-xl shadow-xs">
         <h3 class="font-bold text-slate-900">Pengaturan Mode Maintenance</h3>
         <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl bg-amber-50 border border-amber-200">
@@ -789,118 +790,53 @@
     </main>
   </section>
 
-  <!-- ========================================================= -->
   <!-- LOGIKA JAVASCRIPT -->
-  <!-- ========================================================= -->
   <script>
-    // GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
     const GAS_URL = "https://script.google.com/macros/s/AKfycbwl0y01w04iCREejVjdNPjZL_LJ7TDDVh57xhPv94iRk_jIQhgHEsvUda6vPC3k7mXU/exec";
 
-    let currentUser = null;
-    let confirmCallback = null;
-    let siswaData = null;
-    let activeMateriId = null;
-    let activeMateriMapel = null;
+    let currentUser = null, confirmCallback = null, siswaData = null, activeMateriId = null, activeMateriMapel = null;
+    let cbtInfo = null, cbtSoalList = [], cbtIndex = 0, cbtJawaban = {}, cbtRagu = {}, cbtPlayCount = {};
+    let cbtTimerInterval = null, cbtTimeLeft = 0, cbtWarned5Min = false;
+    let guruData = null, draftSoal = [], editingUjianId = null, lksPageImages = [], cropperInstance = null, activeCropIdx = null;
+    let activeKoreksiRekapId = null, adminCacheData = null, adminEditCtx = null, activeAdminTab = "BERANDA";
 
-    // State CBT
-    let cbtInfo = null;
-    let cbtSoalList = [];
-    let cbtIndex = 0;
-    let cbtJawaban = {};
-    let cbtRagu = {};
-    let cbtPlayCount = {};
-    let cbtTimerInterval = null;
-    let cbtTimeLeft = 0;
-    let cbtWarned5Min = false;
-
-    // State Guru & Admin
-    let guruData = null;
-    let draftSoal = [];
-    let editingUjianId = null;
-    let lksPageImages = [];
-    let cropperInstance = null;
-    let activeCropIdx = null;
-    let activeKoreksiRekapId = null;
-    let adminCacheData = null;
-    let adminEditCtx = null;
-    let activeAdminTab = "BERANDA";
-
-    // ================= HELPER UI & FOTO DRIVE =================
-    function showLoading(text = "Memproses data...") {
-      document.getElementById("loadingText").innerText = text;
-      document.getElementById("loadingOverlay").classList.remove("hidden");
-    }
-    function hideLoading() {
-      document.getElementById("loadingOverlay").classList.add("hidden");
-    }
+    function showLoading(t = "Memproses data...") { document.getElementById("loadingText").innerText = t; document.getElementById("loadingOverlay").classList.remove("hidden"); }
+    function hideLoading() { document.getElementById("loadingOverlay").classList.add("hidden"); }
     function showToast(msg, type = "success") {
       const box = document.getElementById("toastBox");
       box.innerText = msg;
-      box.className = "fixed top-4 right-4 z-50 max-w-sm px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white " +
-        (type === "error" ? "bg-rose-600" : type === "warn" ? "bg-amber-600" : "bg-emerald-700");
+      box.className = "fixed top-4 right-4 z-50 max-w-sm px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white " + (type === "error" ? "bg-rose-600" : type === "warn" ? "bg-amber-600" : "bg-emerald-700");
       box.classList.remove("hidden");
       setTimeout(() => box.classList.add("hidden"), 3500);
     }
-    function askConfirm(msg, cb) {
-      document.getElementById("confirmMessage").innerText = msg;
-      confirmCallback = cb;
-      document.getElementById("confirmModal").classList.remove("hidden");
-    }
-    function closeConfirm(ok) {
-      document.getElementById("confirmModal").classList.add("hidden");
-      if (ok && confirmCallback) confirmCallback();
-      confirmCallback = null;
-    }
-    function showView(id) {
-      ["viewMaintenance", "viewLogin", "viewSiswa", "viewCBT", "viewGuru", "viewAdmin"].forEach(v => {
-        document.getElementById(v).classList.add("hidden");
-      });
-      document.getElementById(id).classList.remove("hidden");
-    }
+    function askConfirm(msg, cb) { document.getElementById("confirmMessage").innerText = msg; confirmCallback = cb; document.getElementById("confirmModal").classList.remove("hidden"); }
+    function closeConfirm(ok) { document.getElementById("confirmModal").classList.add("hidden"); if (ok && confirmCallback) confirmCallback(); confirmCallback = null; }
+    function showView(id) { ["viewMaintenance", "viewLogin", "viewSiswa", "viewCBT", "viewGuru", "viewAdmin"].forEach(v => document.getElementById(v).classList.add("hidden")); document.getElementById(id).classList.remove("hidden"); }
     function isArabic(txt) { return /[\u0600-\u06FF]/.test(String(txt || "")); }
-    function formatTextRTL(txt) {
-      const safe = String(txt || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      return isArabic(safe) ? `<div class="arabic-text">${safe}</div>` : `<div>${safe}</div>`;
-    }
+    function formatTextRTL(txt) { const safe = String(txt || "").replace(/</g, "&lt;").replace(/>/g, "&gt;"); return isArabic(safe) ? `<div class="arabic-text">${safe}</div>` : `<div>${safe}</div>`; }
     function fixDriveUrl(url) {
       const s = String(url || "").trim();
       if (!s) return "";
       const match = s.match(/id=([a-zA-Z0-9_-]+)/) || s.match(/\/d\/([a-zA-Z0-9_-]+)/);
-      if (match && (s.includes("drive.google.com") || s.includes("googleusercontent.com"))) {
-        return "https://lh3.googleusercontent.com/d/" + match[1] + "=s800";
-      }
+      if (match && (s.includes("drive.google.com") || s.includes("googleusercontent.com"))) return "https://lh3.googleusercontent.com/d/" + match[1] + "=s800";
       return s;
     }
-    function zoomImage(url) {
-      document.getElementById("zoomImg").src = fixDriveUrl(url);
-      document.getElementById("zoomModal").classList.remove("hidden");
-    }
+    function zoomImage(url) { document.getElementById("zoomImg").src = fixDriveUrl(url); document.getElementById("zoomModal").classList.remove("hidden"); }
     function renderAvatarHTML(fotoUrl, nama) {
       const fixed = fixDriveUrl(fotoUrl);
       const inisial = String(nama || "S").trim().charAt(0).toUpperCase();
-      if (fixed) {
-        return `<img src="${fixed}" alt="${nama}" class="w-full h-full object-cover" onerror="this.outerHTML='<span>${inisial}</span>'" />`;
-      }
-      return `<span>${inisial}</span>`;
+      return fixed ? `<img src="${fixed}" alt="${nama}" class="w-full h-full object-cover" onerror="this.outerHTML='<span>${inisial}</span>'" />` : `<span>${inisial}</span>`;
     }
-    function previewLabelFoto(input, labelId) {
-      const lbl = document.getElementById(labelId);
-      lbl.innerText = input.files && input.files[0] ? "✓ " + input.files[0].name.slice(0, 12) : "📷 Foto (Opsional)";
-    }
-
+    function previewLabelFoto(input, labelId) { document.getElementById(labelId).innerText = input.files && input.files[0] ? "✓ " + input.files[0].name.slice(0, 12) : "📷 Foto (Opsional)"; }
     function compressImageFile(file, maxDim = 1280, quality = 0.82) {
-      return new Promise((resolve) => {
+      return new Promise(resolve => {
         const reader = new FileReader();
-        reader.onload = (e) => {
+        reader.onload = e => {
           const img = new Image();
           img.onload = () => {
             let w = img.width, h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
-              else { w = Math.round(w * (maxDim / h)); h = maxDim; }
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = w; canvas.height = h;
+            if (w > maxDim || h > maxDim) { if (w > h) { h = Math.round(h * (maxDim / w)); w = maxDim; } else { w = Math.round(w * (maxDim / h)); h = maxDim; } }
+            const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
             canvas.getContext("2d").drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
@@ -909,15 +845,10 @@
         reader.readAsDataURL(file);
       });
     }
-
     async function apiCall(action, payload = {}, retries = 1) {
       for (let i = 0; i < retries; i++) {
         try {
-          const res = await fetch(GAS_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action, ...payload })
-          });
+          const res = await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action, ...payload }) });
           return await res.json();
         } catch (err) {
           if (i === retries - 1) throw err;
@@ -926,7 +857,6 @@
       }
     }
 
-    // ================= INISIALISASI & SESSION PERSISTENCE =================
     window.addEventListener("DOMContentLoaded", async () => {
       const savedUser = localStorage.getItem("lms_mi_user");
       if (savedUser) {
@@ -934,18 +864,9 @@
           currentUser = JSON.parse(savedUser);
           document.getElementById("viewLogin").classList.add("hidden");
           showLoading("Memulihkan sesi...");
-
-          if (currentUser.role === "ADMIN") {
-            await loadAdminDashboard();
-            return;
-          }
+          if (currentUser.role === "ADMIN") { await loadAdminDashboard(); return; }
           const sys = await apiCall("getSystemStatus").catch(() => ({ maintenance: false }));
-          if (sys && sys.maintenance) {
-            hideLoading();
-            document.getElementById("maintenanceMsg").innerText = sys.pesan;
-            showView("viewMaintenance");
-            return;
-          }
+          if (sys && sys.maintenance) { hideLoading(); document.getElementById("maintenanceMsg").innerText = sys.pesan; showView("viewMaintenance"); return; }
           if (currentUser.role === "GURU") { await loadGuruDashboard(); return; }
           if (currentUser.role === "SISWA") { await loadSiswaDashboard(); return; }
         } catch (e) {
@@ -957,19 +878,10 @@
           return;
         }
       }
-      apiCall("getSystemStatus").then(sys => {
-        if (sys && sys.maintenance) {
-          document.getElementById("maintenanceMsg").innerText = sys.pesan;
-          showView("viewMaintenance");
-        }
-      }).catch(() => {});
+      apiCall("getSystemStatus").then(sys => { if (sys && sys.maintenance) { document.getElementById("maintenanceMsg").innerText = sys.pesan; showView("viewMaintenance"); } }).catch(() => {});
     });
 
-    function openAdminBypass() {
-      showView("viewLogin");
-      switchLoginTab("GURU");
-    }
-
+    function openAdminBypass() { showView("viewLogin"); switchLoginTab("GURU"); }
     function switchLoginTab(tab) {
       const isS = tab === "SISWA";
       document.getElementById("formLoginSiswa").classList.toggle("hidden", !isS);
@@ -977,58 +889,36 @@
       document.getElementById("tabBtnSiswa").className = isS ? "py-2 text-sm font-semibold rounded-lg bg-white text-emerald-700 shadow-xs" : "py-2 text-sm font-semibold rounded-lg text-slate-500";
       document.getElementById("tabBtnGuru").className = !isS ? "py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-xs" : "py-2 text-sm font-semibold rounded-lg text-slate-500";
     }
-
     async function handleLoginSiswa(e) {
       e.preventDefault();
-      const nisn = document.getElementById("loginNisn").value.trim();
-      const pin = document.getElementById("loginPin").value.trim();
+      const nisn = document.getElementById("loginNisn").value.trim(), pin = document.getElementById("loginPin").value.trim();
       if (!nisn || !pin) return showToast("NISN dan PIN wajib diisi.", "error");
-
       showLoading("Memeriksa akun siswa...");
       try {
         const res = await apiCall("loginSiswa", { nisn, pin });
-        if (res.status === "maintenance") {
-          document.getElementById("maintenanceMsg").innerText = res.message;
-          showView("viewMaintenance");
-        } else if (res.status === "success") {
-          currentUser = res.user;
-          localStorage.setItem("lms_mi_user", JSON.stringify(currentUser));
-          await loadSiswaDashboard();
-        } else showToast(res.message, "error");
+        if (res.status === "maintenance") { document.getElementById("maintenanceMsg").innerText = res.message; showView("viewMaintenance"); }
+        else if (res.status === "success") { currentUser = res.user; localStorage.setItem("lms_mi_user", JSON.stringify(currentUser)); await loadSiswaDashboard(); }
+        else showToast(res.message, "error");
       } catch (err) { showToast("Gagal terhubung ke server.", "error"); }
       hideLoading();
     }
-
     async function handleLoginGuru(e) {
       e.preventDefault();
-      const username = document.getElementById("loginUser").value.trim();
-      const password = document.getElementById("loginPass").value.trim();
+      const username = document.getElementById("loginUser").value.trim(), password = document.getElementById("loginPass").value.trim();
       if (!username || !password) return showToast("Username dan Password wajib diisi.", "error");
-
       showLoading("Memeriksa akun...");
       try {
         const res = await apiCall("loginGuru", { username, password });
-        if (res.status === "maintenance") {
-          document.getElementById("maintenanceMsg").innerText = res.message;
-          showView("viewMaintenance");
-        } else if (res.status === "success") {
-          currentUser = res.user;
-          localStorage.setItem("lms_mi_user", JSON.stringify(currentUser));
-          if (currentUser.role === "ADMIN") await loadAdminDashboard();
-          else await loadGuruDashboard();
+        if (res.status === "maintenance") { document.getElementById("maintenanceMsg").innerText = res.message; showView("viewMaintenance"); }
+        else if (res.status === "success") {
+          currentUser = res.user; localStorage.setItem("lms_mi_user", JSON.stringify(currentUser));
+          if (currentUser.role === "ADMIN") await loadAdminDashboard(); else await loadGuruDashboard();
         } else showToast(res.message, "error");
       } catch (err) { showToast("Gagal terhubung ke server.", "error"); }
       hideLoading();
     }
+    function logout() { stopCBTTimer(); currentUser = null; localStorage.removeItem("lms_mi_user"); showView("viewLogin"); }
 
-    function logout() {
-      stopCBTTimer();
-      currentUser = null;
-      localStorage.removeItem("lms_mi_user");
-      showView("viewLogin");
-    }
-
-    // ================= DASHBOARD SISWA =================
     function switchSiswaTab(tab) {
       const isB = tab === "BELAJAR";
       document.getElementById("siswaPanelBelajar").classList.toggle("hidden", !isB);
@@ -1045,10 +935,7 @@
       if (res.status !== "success") return showToast(res.message, "error");
 
       siswaData = res;
-      if (res.foto !== undefined) {
-        currentUser.foto = res.foto;
-        localStorage.setItem("lms_mi_user", JSON.stringify(currentUser));
-      }
+      if (res.foto !== undefined) { currentUser.foto = res.foto; localStorage.setItem("lms_mi_user", JSON.stringify(currentUser)); }
       document.getElementById("siswaAvatarHeader").innerHTML = renderAvatarHTML(currentUser.foto, currentUser.nama);
       document.getElementById("siswaNama").innerText = currentUser.nama;
       document.getElementById("siswaKelas").innerText = "Kelas " + currentUser.kelas + " MI";
@@ -1069,14 +956,12 @@
               <h4 class="font-bold text-slate-900 ${isSmallKid ? 'text-lg' : 'text-base'}">${mapel}</h4>
               <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">${pct}%</span>
             </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-              <div class="bg-emerald-600 h-full rounded-full transition-all duration-500" style="width:${pct}%"></div>
-            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden"><div class="bg-emerald-600 h-full rounded-full transition-all duration-500" style="width:${pct}%"></div></div>
             <p class="text-xs text-slate-500 mt-2">${done} dari ${mats.length} materi selesai</p>
           </div>`;
       }).join("");
-
       if (window.motionAnimate) window.motionAnimate(".siswa-card", { opacity: [0, 1], y: [10, 0] }, { duration: 0.35 });
+
       const uList = document.getElementById("siswaUjianList");
       if (res.ujianList.length === 0) {
         uList.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Belum ada ujian aktif untuk kelas ini.</p>`;
@@ -1085,47 +970,32 @@
         res.ujianList.forEach(u => {
           const rawMapel = String(u.Mapel || u.mapel || "Umum").trim() || "Umum";
           const normKey = rawMapel.toLowerCase();
-          if (!groupedSiswa[normKey]) {
-            groupedSiswa[normKey] = { label: rawMapel, items: [] };
-          }
+          if (!groupedSiswa[normKey]) groupedSiswa[normKey] = { label: rawMapel, items: [] };
           groupedSiswa[normKey].items.push(u);
         });
-
-        const mapelKeys = Object.keys(groupedSiswa).sort((a, b) =>
-          groupedSiswa[a].label.localeCompare(groupedSiswa[b].label)
-        );
-
+        const mapelKeys = Object.keys(groupedSiswa).sort((a, b) => groupedSiswa[a].label.localeCompare(groupedSiswa[b].label));
         uList.innerHTML = mapelKeys.map(key => {
-          const mapel = groupedSiswa[key].label;
-          const items = groupedSiswa[key].items;
+          const mapel = groupedSiswa[key].label, items = groupedSiswa[key].items;
           const doneCount = items.filter(x => x.Sudah_Dikerjakan).length;
           return `
             <div class="bg-white border border-emerald-100 rounded-2xl overflow-hidden shadow-xs flex flex-col">
               <div class="bg-emerald-800 text-white px-4 py-3 flex items-center justify-between gap-2">
                 <h4 class="font-bold text-sm sm:text-base flex items-center gap-2"><span>📘</span><span>${mapel}</span></h4>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-50">${doneCount}/${items.length} Selesai</span>
-                </div>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-50 shrink-0">${doneCount}/${items.length} Selesai</span>
               </div>
               <div class="p-3.5 space-y-3 flex-1">
                 ${items.map(u => {
-                  const isLatihan = u.Jenis === "LATIHAN";
-                  const izin = u.Hasil ? u.Hasil.Izin_Ulang : "";
+                  const isLatihan = u.Jenis === "LATIHAN", izin = u.Hasil ? u.Hasil.Izin_Ulang : "";
                   let actionBtn = "";
                   if (!u.Sudah_Dikerjakan) {
                     actionBtn = `<button onclick="mulaiUjian('${u.ID_Ujian}', ${u.Butuh_Token})" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">Kerjakan</button>`;
                   } else {
                     const skorBadge = `<div class="text-right"><span class="text-[10px] text-slate-500 block leading-none">Nilai</span><span class="font-extrabold text-base text-emerald-700">${u.Hasil.Skor_Akhir}</span></div>`;
                     const btnHasil = `<button onclick="lihatHasilUjian('${u.ID_Ujian}')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold">📊 Lihat Hasil</button>`;
-                    if (isLatihan) {
-                      actionBtn = `<div class="flex flex-wrap items-center justify-end gap-2">${skorBadge}${btnHasil}<button onclick="mulaiUjian('${u.ID_Ujian}', ${u.Butuh_Token})" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold">🔄 Ulang</button></div>`;
-                    } else if (izin === "DISETUJUI") {
-                      actionBtn = `<div class="flex flex-wrap items-center justify-end gap-2">${skorBadge}${btnHasil}<button onclick="mulaiUjian('${u.ID_Ujian}', ${u.Butuh_Token})" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">🔄 Ulang (Diizinkan)</button></div>`;
-                    } else if (izin === "DIMINTA") {
-                      actionBtn = `<div class="flex flex-wrap items-center justify-end gap-2">${skorBadge}${btnHasil}<span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-500 text-[11px] font-semibold">⏳ Menunggu Izin</span></div>`;
-                    } else {
-                      actionBtn = `<div class="flex flex-wrap items-center justify-end gap-2">${skorBadge}${btnHasil}<button onclick="mintaIzinUlang('${u.ID_Ujian}')" class="px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold">🙋 Minta Ulang</button></div>`;
-                    }
+                    if (isLatihan) actionBtn = `<div class="flex flex-wrap items-center justify-end gap-2">${skorBadge}${btnHasil}<button onclick="mulaiUjian('${u.ID_Ujian}', ${u.Butuh_Token})" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold">🔄 Ulang</button></div>`;
+                    else if (izin === "DISETUJUI") actionBtn = `<div class="flex flex-wrap items-center justify-end gap-2">${skorBadge}${btnHasil}<button onclick="mulaiUjian('${u.ID_Ujian}', ${u.Butuh_Token})" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">🔄 Ulang (Diizinkan)</button></div>`;
+                    else if (izin === "DIMINTA") actionBtn = `<div class="flex flex-wrap items-center justify-end gap-2">${skorBadge}${btnHasil}<span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-500 text-[11px] font-semibold">⏳ Menunggu Izin</span></div>`;
+                    else actionBtn = `<div class="flex flex-wrap items-center justify-end gap-2">${skorBadge}${btnHasil}<button onclick="mintaIzinUlang('${u.ID_Ujian}')" class="px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold">🙋 Minta Ulang</button></div>`;
                   }
                   return `
                     <div class="p-3 rounded-xl border ${u.Sudah_Dikerjakan ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200 bg-slate-50/40'} flex flex-wrap items-center justify-between gap-3">
@@ -1144,7 +1014,6 @@
             </div>`;
         }).join("");
       }
-
     }
 
     async function mintaIzinUlang(idUjian) {
@@ -1162,18 +1031,13 @@
       document.getElementById("materiBoxTitle").innerText = "Materi: " + mapel;
       document.getElementById("siswaMateriBox").classList.remove("hidden");
       document.getElementById("siswaBacaBox").classList.add("hidden");
-
-      const list = document.getElementById("siswaMateriList");
-      list.innerHTML = mats.length === 0 ? `<p class="text-sm text-slate-500">Belum ada materi untuk mapel ini.</p>` : mats.map(m => {
+      document.getElementById("siswaMateriList").innerHTML = mats.length === 0 ? `<p class="text-sm text-slate-500">Belum ada materi untuk mapel ini.</p>` : mats.map(m => {
         const isDone = siswaData.selesaiIds.includes(String(m.ID_Materi));
         return `
           <div onclick="bacaMateri('${m.ID_Materi}')" class="cursor-pointer flex items-center justify-between p-3 rounded-xl border ${isDone ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 hover:bg-slate-50'}">
             <div class="flex items-center gap-3">
               <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${isDone ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'}">${isDone ? '✓' : m.Urutan_Bab}</span>
-              <div>
-                <p class="font-semibold text-slate-800 text-sm">${m.Judul}</p>
-                <p class="text-xs text-slate-500">Tipe: ${m.Tipe_Konten}</p>
-              </div>
+              <div><p class="font-semibold text-slate-800 text-sm">${m.Judul}</p><p class="text-xs text-slate-500">Tipe: ${m.Tipe_Konten}</p></div>
             </div>
             <span class="text-xs font-semibold text-emerald-700">Buka →</span>
           </div>`;
@@ -1183,30 +1047,23 @@
     function bacaMateri(idMateri) {
       const m = siswaData.materi.find(x => String(x.ID_Materi) === String(idMateri));
       if (!m) return;
-      activeMateriId = m.ID_Materi;
-      activeMateriMapel = m.Mapel;
-
+      activeMateriId = m.ID_Materi; activeMateriMapel = m.Mapel;
       document.getElementById("bacaMapel").innerText = m.Mapel;
       document.getElementById("bacaJudul").innerText = m.Judul;
       document.getElementById("bacaKonten").innerHTML = formatTextRTL(m.Isi_Teks);
-
       let mediaHtml = "";
       if (m.Link_Media) {
         if (m.Tipe_Konten === "VIDEO_YT") {
           const ytId = m.Link_Media.includes("v=") ? m.Link_Media.split("v=")[1].split("&")[0] : m.Link_Media.split("/").pop();
           mediaHtml = `<iframe class="w-full h-64 rounded-xl" src="https://www.youtube.com/embed/${ytId}" allowfullscreen></iframe>`;
-        } else {
-          mediaHtml = `<a href="${m.Link_Media}" target="_blank" class="inline-block px-4 py-2 rounded-lg bg-slate-100 text-sm font-semibold text-emerald-700 underline">Buka Lampiran PDF / Media</a>`;
-        }
+        } else mediaHtml = `<a href="${m.Link_Media}" target="_blank" class="inline-block px-4 py-2 rounded-lg bg-slate-100 text-sm font-semibold text-emerald-700 underline">Buka Lampiran PDF / Media</a>`;
       }
       document.getElementById("bacaMedia").innerHTML = mediaHtml;
-
       const isDone = siswaData.selesaiIds.includes(String(m.ID_Materi));
       const btn = document.getElementById("btnTandaiSelesai");
       btn.disabled = isDone;
       btn.innerText = isDone ? "✓ Materi Sudah Diselesaikan" : "✓ Tandai Sudah Selesai (+5 Bintang)";
       btn.className = isDone ? "px-6 py-3 rounded-xl bg-slate-200 text-slate-500 font-semibold text-sm cursor-not-allowed" : "px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm";
-
       document.getElementById("siswaBacaBox").classList.remove("hidden");
     }
 
@@ -1216,28 +1073,19 @@
       hideLoading();
       if (res.status === "success") {
         showToast(res.message);
-        if (res.addedStars > 0 && window.anime) {
-          anime({
-            targets: { val: Number(document.getElementById("siswaBintang").innerText) },
-            val: res.totalBintang, round: 1, duration: 800,
-            update: anim => document.getElementById("siswaBintang").innerText = anim.animations[0].currentValue
-          });
-        }
+        if (res.addedStars > 0 && window.anime) anime({ targets: { val: Number(document.getElementById("siswaBintang").innerText) }, val: res.totalBintang, round: 1, duration: 800, update: anim => document.getElementById("siswaBintang").innerText = anim.animations[0].currentValue });
         await loadSiswaDashboard();
         bukaDaftarMateri(activeMateriMapel);
       } else showToast(res.message, "error");
     }
 
-    // ================= LEADERBOARD & DETAIL =================
     async function loadLeaderboard(tbodyId) {
       showLoading("Memuat peringkat siswa...");
       const res = await apiCall("getLeaderboard", {});
       hideLoading();
       if (res.status !== "success") return showToast(res.message, "error");
-
       window._leaderboardCache = res.leaderboard;
-      const tbody = document.getElementById(tbodyId);
-      tbody.innerHTML = res.leaderboard.length === 0
+      document.getElementById(tbodyId).innerHTML = res.leaderboard.length === 0
         ? `<tr><td colspan="6" class="p-4 text-center text-slate-500">Belum ada siswa yang menyelesaikan latihan.</td></tr>`
         : res.leaderboard.map((item, idx) => `
           <tr>
@@ -1249,206 +1097,110 @@
             <td class="p-3"><button onclick="bukaDetailLeaderboard('${item.nisn}')" class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold">Detail</button></td>
           </tr>`).join("");
     }
-
     function bukaDetailLeaderboard(nisn) {
       const item = (window._leaderboardCache || []).find(x => String(x.nisn) === String(nisn));
       if (!item) return;
       document.getElementById("detailModalTitle").innerText = "Riwayat Latihan: " + item.nama;
       document.getElementById("detailModalBody").innerHTML = item.riwayat.map(r => `
         <div class="p-3 rounded-xl border border-slate-200 flex justify-between items-center">
-          <div>
-            <span class="text-xs font-semibold text-emerald-700">${r.mapel}</span>
-            <p class="font-bold text-slate-900">${r.judul}</p>
-            <p class="text-xs text-slate-400">${r.waktu} • ${r.status}</p>
-          </div>
+          <div><span class="text-xs font-semibold text-emerald-700">${r.mapel}</span><p class="font-bold text-slate-900">${r.judul}</p><p class="text-xs text-slate-400">${r.waktu} • ${r.status}</p></div>
           <span class="text-lg font-extrabold text-slate-900">${r.skor}</span>
         </div>`).join("");
       document.getElementById("detailModal").classList.remove("hidden");
     }
 
-    // ================= CBT UJIAN SISWA + TIMER + REVIEW JAWABAN =================
-    function stopCBTTimer() {
-      if (cbtTimerInterval) {
-        clearInterval(cbtTimerInterval);
-        cbtTimerInterval = null;
-      }
-    }
-
+    function stopCBTTimer() { if (cbtTimerInterval) { clearInterval(cbtTimerInterval); cbtTimerInterval = null; } }
     function playWarningBeep() {
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.35);
+        const ctx = new (window.AudioContext || window.webkitAudioContext)(), osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(880, ctx.currentTime); gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.35);
       } catch (e) {}
     }
-
     function formatTimer(sec) {
-      const s = Math.max(0, sec);
-      const hrs = Math.floor(s / 3600);
-      const mins = Math.floor((s % 3600) / 60);
-      const secs = s % 60;
-      const pad = n => String(n).padStart(2, "0");
+      const s = Math.max(0, sec), hrs = Math.floor(s / 3600), mins = Math.floor((s % 3600) / 60), secs = s % 60, pad = n => String(n).padStart(2, "0");
       return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
     }
-
     function startCBTTimer() {
       stopCBTTimer();
-      const badge = document.getElementById("cbtTimerBadge");
-      const noTimerBadge = document.getElementById("cbtNoTimerBadge");
-      const warnBanner = document.getElementById("cbtWarningBanner");
-      const textEl = document.getElementById("cbtTimerText");
-
+      const badge = document.getElementById("cbtTimerBadge"), noTimerBadge = document.getElementById("cbtNoTimerBadge"), warnBanner = document.getElementById("cbtWarningBanner"), textEl = document.getElementById("cbtTimerText");
       warnBanner.classList.add("hidden");
-
-      if (!cbtInfo || !cbtInfo.Durasi || cbtInfo.Durasi <= 0) {
-        badge.classList.add("hidden");
-        noTimerBadge.classList.remove("hidden");
-        return;
-      }
-
-      badge.classList.remove("hidden");
-      noTimerBadge.classList.add("hidden");
-
+      if (!cbtInfo || !cbtInfo.Durasi || cbtInfo.Durasi <= 0) { badge.classList.add("hidden"); noTimerBadge.classList.remove("hidden"); return; }
+      badge.classList.remove("hidden"); noTimerBadge.classList.add("hidden");
       const storageKey = "cbt_end_" + currentUser.nisn + "_" + cbtInfo.ID_Ujian;
       let endTime = Number(localStorage.getItem(storageKey));
-      if (!endTime || isNaN(endTime)) {
-        endTime = Date.now() + cbtInfo.Durasi * 60 * 1000;
-        localStorage.setItem(storageKey, String(endTime));
-      }
-
+      if (!endTime || isNaN(endTime)) { endTime = Date.now() + cbtInfo.Durasi * 60 * 1000; localStorage.setItem(storageKey, String(endTime)); }
       const tick = () => {
         cbtTimeLeft = Math.ceil((endTime - Date.now()) / 1000);
         textEl.innerText = formatTimer(cbtTimeLeft);
-
         if (cbtTimeLeft <= 300 && cbtTimeLeft > 0) {
           badge.className = "px-3.5 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-700 text-sm font-extrabold flex items-center gap-1.5 animate-pulse";
           warnBanner.classList.remove("hidden");
-          if (!cbtWarned5Min) {
-            cbtWarned5Min = true;
-            showToast("⚠️ Sisa waktu kurang dari 5 menit!", "warn");
-            playWarningBeep();
-          }
+          if (!cbtWarned5Min) { cbtWarned5Min = true; showToast("⚠️ Sisa waktu kurang dari 5 menit!", "warn"); playWarningBeep(); }
         } else if (cbtTimeLeft > 300) {
           badge.className = "px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-extrabold flex items-center gap-1.5";
         }
-
-        if (cbtTimeLeft <= 0) {
-          stopCBTTimer();
-          document.getElementById("confirmModal").classList.add("hidden");
-          showToast("⏱️ Waktu habis! Jawaban dikirim otomatis.", "warn");
-          kirimJawabanUjian(true);
-        }
+        if (cbtTimeLeft <= 0) { stopCBTTimer(); document.getElementById("confirmModal").classList.add("hidden"); showToast("⏱️ Waktu habis! Jawaban dikirim otomatis.", "warn"); kirimJawabanUjian(true); }
       };
-
-      tick();
-      cbtTimerInterval = setInterval(tick, 1000);
+      tick(); cbtTimerInterval = setInterval(tick, 1000);
     }
 
     async function mulaiUjian(idUjian, butuhToken) {
       let token = "";
-      if (butuhToken) {
-        token = prompt("Masukkan Token Ujian dari Guru:");
-        if (token === null) return;
-      }
-
+      if (butuhToken) { token = prompt("Masukkan Token Ujian dari Guru:"); if (token === null) return; }
       showLoading("Menyiapkan soal CBT...");
       const res = await apiCall("getSoalUjian", { idUjian, nisn: currentUser.nisn, token });
       hideLoading();
       if (res.status !== "success") return showToast(res.message, "error");
-
-      cbtInfo = res.info;
-      cbtIndex = 0;
-      cbtPlayCount = {};
-      cbtWarned5Min = false;
-
+      cbtInfo = res.info; cbtIndex = 0; cbtPlayCount = {}; cbtWarned5Min = false;
       cbtSoalList = res.soal.map(s => {
         if (s.tipe === "PG" || s.tipe === "LISTENING") {
-          const letters = ["A", "B", "C", "D"];
-          const mapped = (s.opsi || []).map((txt, i) => ({ key: letters[i], text: txt }));
-          for (let i = mapped.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [mapped[i], mapped[j]] = [mapped[j], mapped[i]];
-          }
+          const letters = ["A", "B", "C", "D"], mapped = (s.opsi || []).map((txt, i) => ({ key: letters[i], text: txt }));
+          for (let i = mapped.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [mapped[i], mapped[j]] = [mapped[j], mapped[i]]; }
           return { ...s, shuffledOpsi: mapped };
         } else if (s.tipe === "MENJODOHKAN") {
           const kananList = (s.opsi || []).map(p => p.kanan);
-          for (let i = kananList.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [kananList[i], kananList[j]] = [kananList[j], kananList[i]];
-          }
+          for (let i = kananList.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [kananList[i], kananList[j]] = [kananList[j], kananList[i]]; }
           return { ...s, shuffledKanan: kananList };
         }
         return s;
       });
-
       const saved = localStorage.getItem("cbt_" + currentUser.nisn + "_" + idUjian);
-      cbtJawaban = saved ? JSON.parse(saved) : {};
-      cbtRagu = {};
-
+      cbtJawaban = saved ? JSON.parse(saved) : {}; cbtRagu = {};
       document.getElementById("cbtJudul").innerText = cbtInfo.Judul;
       document.getElementById("cbtMapel").innerText = cbtInfo.Mapel;
       document.getElementById("cbtPesertaFoto").innerHTML = renderAvatarHTML(currentUser.foto, currentUser.nama);
       document.getElementById("cbtPesertaNama").innerText = currentUser.nama;
       document.getElementById("cbtPesertaMeta").innerText = "NISN: " + currentUser.nisn + " • Kelas " + currentUser.kelas;
-
       document.getElementById("cbtArena").classList.remove("hidden");
       document.getElementById("cbtHasilBox").classList.add("hidden");
-      showView("viewCBT");
-      renderSoalCBT();
-      startCBTTimer();
+      showView("viewCBT"); renderSoalCBT(); startCBTTimer();
     }
 
     function renderSoalCBT() {
       const s = cbtSoalList[cbtIndex];
       document.getElementById("cbtNomorLabel").innerText = "Soal No. " + (cbtIndex + 1);
       document.getElementById("cbtTipeBadge").innerText = s.tipe;
-
       const bBox = document.getElementById("cbtBacaanBox");
-      if (s.bacaan && s.bacaan.trim() !== "") {
-        bBox.innerHTML = `<p class="text-[11px] font-bold uppercase tracking-wide text-amber-800 mb-1.5">📖 Teks Bacaan / Wacana</p>${formatTextRTL(s.bacaan)}`;
-        bBox.classList.remove("hidden");
-      } else {
-        bBox.innerHTML = "";
-        bBox.classList.add("hidden");
-      }
-
+      if (s.bacaan && s.bacaan.trim() !== "") { bBox.innerHTML = `<p class="text-[11px] font-bold uppercase tracking-wide text-amber-800 mb-1.5">📖 Teks Bacaan / Wacana</p>${formatTextRTL(s.bacaan)}`; bBox.classList.remove("hidden"); }
+      else { bBox.innerHTML = ""; bBox.classList.add("hidden"); }
       document.getElementById("cbtTeksSoal").innerHTML = formatTextRTL(s.teks);
-
       const mBox = document.getElementById("cbtMediaBox");
       if (s.mediaUrl) {
         if (s.tipe === "LISTENING") {
           const played = cbtPlayCount[cbtIndex] || 0;
-          mBox.innerHTML = `
-            <div class="p-3 bg-slate-50 border rounded-xl flex items-center justify-between gap-3">
-              <audio id="cbtAudioPlayer" src="${s.mediaUrl}" onplay="catatPutarAudio(${cbtIndex})"></audio>
-              <button onclick="putarAudioCBT(${cbtIndex})" class="px-4 py-2 rounded-lg bg-emerald-700 text-white text-xs font-semibold">▶ Putar Audio</button>
-              <span class="text-xs text-slate-500">Diputar: <b id="playCountLbl">${played}</b> / 2 kali</span>
-            </div>`;
+          mBox.innerHTML = `<div class="p-3 bg-slate-50 border rounded-xl flex items-center justify-between gap-3"><audio id="cbtAudioPlayer" src="${s.mediaUrl}" onplay="catatPutarAudio(${cbtIndex})"></audio><button onclick="putarAudioCBT(${cbtIndex})" class="px-4 py-2 rounded-lg bg-emerald-700 text-white text-xs font-semibold">▶ Putar Audio</button><span class="text-xs text-slate-500">Diputar: <b id="playCountLbl">${played}</b> / 2 kali</span></div>`;
         } else {
           const imgSrc = fixDriveUrl(s.mediaUrl);
           mBox.innerHTML = `<img src="${imgSrc}" onclick="zoomImage('${imgSrc}')" class="max-h-64 rounded-xl border cursor-zoom-in" title="Klik untuk perbesar" />`;
         }
       } else mBox.innerHTML = "";
-
-      const oBox = document.getElementById("cbtOpsiBox");
-      const currentAns = cbtJawaban[cbtIndex];
-
+      const oBox = document.getElementById("cbtOpsiBox"), currentAns = cbtJawaban[cbtIndex];
       if (s.tipe === "PG" || s.tipe === "LISTENING") {
         const displayLabels = ["A", "B", "C", "D"];
         oBox.innerHTML = (s.shuffledOpsi || []).map((opt, i) => {
           const selected = currentAns === opt.key;
-          return `
-            <button onclick="pilihJawabanCBT('${opt.key}')" class="w-full text-left p-3.5 rounded-xl border flex items-start gap-3 transition ${selected ? 'border-emerald-600 bg-emerald-50 ring-1 ring-emerald-600' : 'border-slate-200 hover:bg-slate-50'}">
-              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${selected ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-700'}">${displayLabels[i] || i+1}</span>
-              <div class="flex-1 text-sm">${formatTextRTL(opt.text)}</div>
-            </button>`;
+          return `<button onclick="pilihJawabanCBT('${opt.key}')" class="w-full text-left p-3.5 rounded-xl border flex items-start gap-3 transition ${selected ? 'border-emerald-600 bg-emerald-50 ring-1 ring-emerald-600' : 'border-slate-200 hover:bg-slate-50'}"><span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${selected ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-700'}">${displayLabels[i] || i+1}</span><div class="flex-1 text-sm">${formatTextRTL(opt.text)}</div></button>`;
         }).join("");
       } else if (s.tipe === "ISIAN") {
         oBox.innerHTML = `<textarea id="cbtIsianInput" oninput="ketikJawabanCBT(this.value)" rows="4" placeholder="Tulis jawaban kamu di sini..." class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">${currentAns || ""}</textarea>`;
@@ -1463,109 +1215,50 @@
             </select>
           </div>`).join("");
       }
-
       document.getElementById("btnPrevSoal").disabled = cbtIndex === 0;
       document.getElementById("btnNextSoal").innerText = cbtIndex === cbtSoalList.length - 1 ? "Cek Peta Soal" : "Selanjutnya →";
       renderPetaSoal();
     }
 
-    function putarAudioCBT(idx) {
-      const count = cbtPlayCount[idx] || 0;
-      if (count >= 2) return showToast("Batas pemutaran audio (2 kali) sudah habis.", "warn");
-      document.getElementById("cbtAudioPlayer").play();
-    }
-    function catatPutarAudio(idx) {
-      cbtPlayCount[idx] = (cbtPlayCount[idx] || 0) + 1;
-      const lbl = document.getElementById("playCountLbl");
-      if (lbl) lbl.innerText = cbtPlayCount[idx];
-    }
-    function autoSaveCBT() {
-      localStorage.setItem("cbt_" + currentUser.nisn + "_" + cbtInfo.ID_Ujian, JSON.stringify(cbtJawaban));
-    }
+    function putarAudioCBT(idx) { if ((cbtPlayCount[idx] || 0) >= 2) return showToast("Batas pemutaran audio (2 kali) sudah habis.", "warn"); document.getElementById("cbtAudioPlayer").play(); }
+    function catatPutarAudio(idx) { cbtPlayCount[idx] = (cbtPlayCount[idx] || 0) + 1; const lbl = document.getElementById("playCountLbl"); if (lbl) lbl.innerText = cbtPlayCount[idx]; }
+    function autoSaveCBT() { localStorage.setItem("cbt_" + currentUser.nisn + "_" + cbtInfo.ID_Ujian, JSON.stringify(cbtJawaban)); }
     function pilihJawabanCBT(val) { cbtJawaban[cbtIndex] = val; autoSaveCBT(); renderSoalCBT(); }
     function ketikJawabanCBT(val) { cbtJawaban[cbtIndex] = val; autoSaveCBT(); renderPetaSoal(); }
-    function pilihJodohCBT(pIdx, val) {
-      if (!cbtJawaban[cbtIndex]) cbtJawaban[cbtIndex] = {};
-      cbtJawaban[cbtIndex][pIdx] = val; autoSaveCBT(); renderPetaSoal();
-    }
+    function pilihJodohCBT(pIdx, val) { if (!cbtJawaban[cbtIndex]) cbtJawaban[cbtIndex] = {}; cbtJawaban[cbtIndex][pIdx] = val; autoSaveCBT(); renderPetaSoal(); }
     function toggleRagu() { cbtRagu[cbtIndex] = !cbtRagu[cbtIndex]; renderPetaSoal(); }
-    function pindahSoal(delta) {
-      const next = cbtIndex + delta;
-      if (next >= 0 && next < cbtSoalList.length) { cbtIndex = next; renderSoalCBT(); }
-    }
+    function pindahSoal(delta) { const next = cbtIndex + delta; if (next >= 0 && next < cbtSoalList.length) { cbtIndex = next; renderSoalCBT(); } }
     function lompatSoal(idx) { cbtIndex = idx; renderSoalCBT(); }
     function renderPetaSoal() {
-      const grid = document.getElementById("cbtPetaGrid");
-      grid.innerHTML = cbtSoalList.map((_, i) => {
-        const isCurrent = i === cbtIndex;
-        const isRagu = cbtRagu[i];
-        const hasAns = cbtJawaban[i] !== undefined && String(cbtJawaban[i]).trim() !== "" && (typeof cbtJawaban[i] !== "object" || Object.keys(cbtJawaban[i]).length > 0);
-        let cls = "bg-slate-100 text-slate-700";
-        if (isRagu) cls = "bg-amber-400 text-slate-900";
-        else if (hasAns) cls = "bg-emerald-600 text-white";
+      document.getElementById("cbtPetaGrid").innerHTML = cbtSoalList.map((_, i) => {
+        const isCurrent = i === cbtIndex, isRagu = cbtRagu[i], hasAns = cbtJawaban[i] !== undefined && String(cbtJawaban[i]).trim() !== "" && (typeof cbtJawaban[i] !== "object" || Object.keys(cbtJawaban[i]).length > 0);
+        let cls = isRagu ? "bg-amber-400 text-slate-900" : hasAns ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700";
         return `<button onclick="lompatSoal(${i})" class="h-9 rounded-lg text-xs font-bold ${cls} ${isCurrent ? 'ring-2 ring-slate-900' : ''}">${i + 1}</button>`;
       }).join("");
     }
     function confirmKeluarCBT() {
-      if (!document.getElementById("cbtHasilBox").classList.contains("hidden")) {
-        tutupHasilCBT();
-        return;
-      }
-      askConfirm("Keluar dari layar ujian? Waktu tetap berjalan dan jawaban sementara tersimpan.", () => {
-        stopCBTTimer();
-        showView("viewSiswa");
-      });
+      if (!document.getElementById("cbtHasilBox").classList.contains("hidden")) { tutupHasilCBT(); return; }
+      askConfirm("Keluar dari layar ujian? Waktu tetap berjalan dan jawaban sementara tersimpan.", () => { stopCBTTimer(); showView("viewSiswa"); });
     }
-    function konfirmasiSelesaiUjian() {
-      askConfirm("Yakin ingin mengirim semua jawaban sekarang?", () => kirimJawabanUjian(false));
-    }
+    function konfirmasiSelesaiUjian() { askConfirm("Yakin ingin mengirim semua jawaban sekarang?", () => kirimJawabanUjian(false)); }
 
     function renderReviewJawabanHTML(d, statusKoreksi) {
       if (d.tipe === "MENJODOHKAN") {
-        let obj = {};
-        try { obj = typeof d.jawabanSiswa === "string" ? JSON.parse(d.jawabanSiswa || "{}") : (d.jawabanSiswa || {}); } catch (e) {}
+        let obj = {}; try { obj = typeof d.jawabanSiswa === "string" ? JSON.parse(d.jawabanSiswa || "{}") : (d.jawabanSiswa || {}); } catch (e) {}
         const pairs = Array.isArray(d.opsi) ? d.opsi : [];
-        if (pairs.length === 0) {
-          return `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs"><b>Jawaban Kamu:</b> ${d.jawabanSiswa || "-"}</div>`;
-        }
+        if (pairs.length === 0) return `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs"><b>Jawaban Kamu:</b> ${d.jawabanSiswa || "-"}</div>`;
         return `<div class="space-y-1.5 mb-2">` + pairs.map((p, pIdx) => {
-          const jwb = String(obj[pIdx] || "-");
-          const ok = jwb.trim() === String(p.kanan || "").trim();
-          return `
-            <div class="p-2 rounded-lg border text-xs flex flex-wrap items-center justify-between gap-2 ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
-              <span><b>${p.kiri}</b> → ${jwb}</span>
-              <span class="font-bold">${ok ? '✓ Cocok' : '✕ Seharusnya: ' + p.kanan}</span>
-            </div>`;
+          const jwb = String(obj[pIdx] || "-"), ok = jwb.trim() === String(p.kanan || "").trim();
+          return `<div class="p-2 rounded-lg border text-xs flex flex-wrap items-center justify-between gap-2 ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}"><span><b>${p.kiri}</b> → ${jwb}</span><span class="font-bold">${ok ? '✓ Cocok' : '✕ Seharusnya: ' + p.kanan}</span></div>`;
         }).join("") + `</div>`;
       }
-
       if (d.tipe === "ISIAN") {
         const sudah = String(statusKoreksi || "").toLowerCase() === "selesai";
-        return `
-          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs mb-2">
-            <span class="font-bold text-slate-600 block mb-0.5">Jawaban Kamu:</span>
-            <div class="text-slate-900">${formatTextRTL(d.jawabanSiswa || "-")}</div>
-            <span class="inline-block mt-1.5 text-[11px] font-semibold ${sudah ? 'text-emerald-700' : 'text-amber-700'}">
-              ${sudah ? '✓ Sudah dikoreksi oleh Guru' : '⏳ Menunggu koreksi Guru'}
-            </span>
-          </div>`;
+        return `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs mb-2"><span class="font-bold text-slate-600 block mb-0.5">Jawaban Kamu:</span><div class="text-slate-900">${formatTextRTL(d.jawabanSiswa || "-")}</div><span class="inline-block mt-1.5 text-[11px] font-semibold ${sudah ? 'text-emerald-700' : 'text-amber-700'}">${sudah ? '✓ Sudah dikoreksi oleh Guru' : '⏳ Menunggu koreksi Guru'}</span></div>`;
       }
-
-      const jwbTeks = d.jawabanSiswaTeks || d.jawabanSiswa || "-";
-      const boxCls = d.benar ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-rose-50 border-rose-200 text-rose-900";
-      let html = `
-        <div class="p-2.5 rounded-lg border text-xs mb-2 ${boxCls}">
-          <span class="font-bold block mb-0.5">${d.benar ? '✓ Jawaban Kamu (Benar):' : '✕ Jawaban Kamu:'}</span>
-          <div>${formatTextRTL(jwbTeks)}</div>
-        </div>`;
-
-      if (!d.benar && d.kunciTeks) {
-        html += `
-          <div class="p-2.5 rounded-lg border border-emerald-200 bg-emerald-50/70 text-emerald-900 text-xs mb-2">
-            <span class="font-bold block mb-0.5">🔑 Kunci Jawaban Benar:</span>
-            <div>${formatTextRTL(d.kunciTeks)}</div>
-          </div>`;
-      }
+      const jwbTeks = d.jawabanSiswaTeks || d.jawabanSiswa || "-", boxCls = d.benar ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-rose-50 border-rose-200 text-rose-900";
+      let html = `<div class="p-2.5 rounded-lg border text-xs mb-2 ${boxCls}"><span class="font-bold block mb-0.5">${d.benar ? '✓ Jawaban Kamu (Benar):' : '✕ Jawaban Kamu:'}</span><div>${formatTextRTL(jwbTeks)}</div></div>`;
+      if (!d.benar && d.kunciTeks) html += `<div class="p-2.5 rounded-lg border border-emerald-200 bg-emerald-50/70 text-emerald-900 text-xs mb-2"><span class="font-bold block mb-0.5">🔑 Kunci Jawaban Benar:</span><div>${formatTextRTL(d.kunciTeks)}</div></div>`;
       return html;
     }
 
@@ -1575,17 +1268,12 @@
       document.getElementById("cbtArena").classList.add("hidden");
       document.getElementById("cbtHasilBox").classList.remove("hidden");
       document.getElementById("hasilStatus").innerText = res.statusKoreksi;
-
       document.getElementById("hasilFoto").innerHTML = renderAvatarHTML(currentUser.foto, currentUser.nama);
       document.getElementById("hasilNama").innerText = currentUser.nama;
       document.getElementById("hasilMeta").innerText = "NISN: " + currentUser.nisn + " • Kelas " + currentUser.kelas;
       document.getElementById("hasilUjianInfo").innerText = info.Mapel + " — " + info.Judul;
 
-      const rank = Number(res.peringkat || 0);
-      const cardEl = document.getElementById("hasilCard");
-      const fotoEl = document.getElementById("hasilFoto");
-      const badgeEl = document.getElementById("hasilRankBadge");
-
+      const rank = Number(res.peringkat || 0), cardEl = document.getElementById("hasilCard"), fotoEl = document.getElementById("hasilFoto"), badgeEl = document.getElementById("hasilRankBadge");
       if (rank >= 1 && rank <= 3) {
         const medalIcon = rank === 1 ? "🏆" : rank === 2 ? "🥈" : "🥉";
         cardEl.className = "relative bg-gradient-to-b from-amber-50/70 to-white border-2 border-amber-400 ring-4 ring-amber-200/60 rounded-2xl p-6 text-center shadow-md overflow-hidden";
@@ -1599,42 +1287,20 @@
         badgeEl.innerHTML = rank > 0 ? `<span>Peringkat #${rank}</span>` : "";
       }
       if (rank <= 0) badgeEl.classList.add("hidden");
+      if (window.anime) anime({ targets: { val: 0 }, val: res.nilaiAuto, round: 1, duration: 900, update: anim => document.getElementById("hasilSkorAngka").innerText = anim.animations[0].currentValue });
+      else document.getElementById("hasilSkorAngka").innerText = res.nilaiAuto;
 
-      if (window.anime) {
-        anime({ targets: { val: 0 }, val: res.nilaiAuto, round: 1, duration: 900, update: anim => document.getElementById("hasilSkorAngka").innerText = anim.animations[0].currentValue });
-      } else document.getElementById("hasilSkorAngka").innerText = res.nilaiAuto;
-
-      const list = res.detail || [];
-      const jmlBenar = list.filter(d => d.tipe !== "ISIAN" && d.benar).length;
-      const jmlSalah = list.filter(d => d.tipe !== "ISIAN" && !d.benar).length;
-      const jmlIsian = list.filter(d => d.tipe === "ISIAN").length;
-
-      document.getElementById("hasilReviewSummary").innerHTML = `
-        <span class="font-bold text-slate-900">📋 Review Jawaban (${list.length} Soal)</span>
-        <div class="flex flex-wrap gap-2 text-xs font-bold">
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">✓ Benar: ${jmlBenar}</span>
-          <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800">✕ Kurang Tepat: ${jmlSalah}</span>
-          ${jmlIsian > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">✍️ Isian: ${jmlIsian}</span>` : ''}
-        </div>`;
-
+      const list = res.detail || [], jmlBenar = list.filter(d => d.tipe !== "ISIAN" && d.benar).length, jmlSalah = list.filter(d => d.tipe !== "ISIAN" && !d.benar).length, jmlIsian = list.filter(d => d.tipe === "ISIAN").length;
+      document.getElementById("hasilReviewSummary").innerHTML = `<span class="font-bold text-slate-900">📋 Review Jawaban (${list.length} Soal)</span><div class="flex flex-wrap gap-2 text-xs font-bold"><span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">✓ Benar: ${jmlBenar}</span><span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800">✕ Kurang Tepat: ${jmlSalah}</span>${jmlIsian > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">✍️ Isian: ${jmlIsian}</span>` : ''}</div>`;
       document.getElementById("hasilPembahasanList").innerHTML = list.length === 0
         ? `<div class="bg-white border border-slate-200 rounded-xl p-4 text-sm text-slate-500 text-center">Detail jawaban belum tersedia untuk ujian ini.</div>`
         : list.map(d => {
-            const isIsian = d.tipe === "ISIAN";
-            const sudahKoreksi = String(res.statusKoreksi || "").toLowerCase() === "selesai";
-            const badgeCls = isIsian
-              ? (sudahKoreksi ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800")
-              : (d.benar ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700");
-            const badgeTxt = isIsian
-              ? (sudahKoreksi ? "Sudah Dikoreksi" : "Menunggu Koreksi")
-              : (d.benar ? "✓ Benar" : "✕ Kurang Tepat");
-
+            const isIsian = d.tipe === "ISIAN", sudahKoreksi = String(res.statusKoreksi || "").toLowerCase() === "selesai";
+            const badgeCls = isIsian ? (sudahKoreksi ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800") : (d.benar ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700");
+            const badgeTxt = isIsian ? (sudahKoreksi ? "Sudah Dikoreksi" : "Menunggu Koreksi") : (d.benar ? "✓ Benar" : "✕ Kurang Tepat");
             return `
               <div class="bg-white border border-emerald-100 rounded-xl p-4 text-sm shadow-xs">
-                <div class="flex justify-between items-center mb-2">
-                  <span class="font-bold text-slate-900">Soal #${d.no} <span class="text-xs font-semibold text-slate-500">(${d.tipe})</span></span>
-                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${badgeCls}">${badgeTxt}</span>
-                </div>
+                <div class="flex justify-between items-center mb-2"><span class="font-bold text-slate-900">Soal #${d.no} <span class="text-xs font-semibold text-slate-500">(${d.tipe})</span></span><span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${badgeCls}">${badgeTxt}</span></div>
                 ${d.bacaan ? `<div class="mb-2 p-2.5 rounded-lg bg-amber-50/70 border border-amber-200 text-xs text-slate-700 max-h-32 overflow-y-auto"><b>📖 Bacaan:</b> ${formatTextRTL(d.bacaan)}</div>` : ''}
                 <div class="text-slate-800 mb-3">${formatTextRTL(d.teks)}</div>
                 ${d.mediaUrl && d.tipe !== "LISTENING" ? `<img src="${fixDriveUrl(d.mediaUrl)}" onclick="zoomImage('${fixDriveUrl(d.mediaUrl)}')" class="max-h-40 rounded-lg border mb-3 cursor-zoom-in" />` : ''}
@@ -1650,43 +1316,31 @@
         const res = await apiCall("getHasilUjianSiswa", { nisn: currentUser.nisn, idUjian });
         hideLoading();
         if (res.status !== "success") return showToast(res.message, "error");
-        stopCBTTimer();
-        showView("viewCBT");
+        stopCBTTimer(); showView("viewCBT");
         tampilkanHasilCBT(res, { ID_Ujian: idUjian, Judul: res.judul, Mapel: res.mapel });
-      } catch (err) {
-        hideLoading();
-        showToast("Gagal memuat hasil ujian.", "error");
-      }
+      } catch (err) { hideLoading(); showToast("Gagal memuat hasil ujian.", "error"); }
     }
 
     async function kirimJawabanUjian(isAuto = false) {
       stopCBTTimer();
       showLoading(isAuto ? "Waktu habis! Mengirim jawaban otomatis..." : "Mengirim jawaban ke server (Auto-Retry aktif)...");
       try {
-        const res = await apiCall("submitUjian", {
-          nisn: currentUser.nisn, nama: currentUser.nama, kelas: currentUser.kelas, idUjian: cbtInfo.ID_Ujian, jawaban: cbtJawaban
-        }, 3);
+        const res = await apiCall("submitUjian", { nisn: currentUser.nisn, nama: currentUser.nama, kelas: currentUser.kelas, idUjian: cbtInfo.ID_Ujian, jawaban: cbtJawaban }, 3);
         hideLoading();
         if (res.status === "success") {
           localStorage.removeItem("cbt_" + currentUser.nisn + "_" + cbtInfo.ID_Ujian);
           localStorage.removeItem("cbt_end_" + currentUser.nisn + "_" + cbtInfo.ID_Ujian);
           tampilkanHasilCBT(res, cbtInfo);
         } else showToast(res.message, "error");
-      } catch (err) {
-        hideLoading();
-        showToast("Koneksi gagal. Silakan klik Selesai & Kirim ulang.", "error");
-      }
+      } catch (err) { hideLoading(); showToast("Koneksi gagal. Silakan klik Selesai & Kirim ulang.", "error"); }
     }
     async function tutupHasilCBT() { await loadSiswaDashboard(); }
 
-    // ================= DASHBOARD GURU + SCAN PDF MULTI-HALAMAN =================
     function switchGuruTab(tab) {
       ["BERANDA", "BUAT", "BANK", "MATERI", "NILAI", "PERINGKAT"].forEach(t => {
         const cap = t.charAt(0) + t.slice(1).toLowerCase();
         document.getElementById("guruPanel" + cap).classList.toggle("hidden", t !== tab);
-        document.getElementById("gTab" + cap).className = t === tab
-          ? "px-3.5 py-1.5 rounded-xl font-semibold bg-emerald-700 text-white whitespace-nowrap"
-          : "px-3.5 py-1.5 rounded-xl font-semibold hover:bg-emerald-50 whitespace-nowrap";
+        document.getElementById("gTab" + cap).className = t === tab ? "px-3.5 py-1.5 rounded-xl font-semibold bg-emerald-700 text-white whitespace-nowrap" : "px-3.5 py-1.5 rounded-xl font-semibold hover:bg-emerald-50 whitespace-nowrap";
       });
       if (tab === "PERINGKAT") loadLeaderboard("guruLeaderboardBody");
       if (tab === "NILAI") renderGuruChart("guruNilaiChart", "guruChartInstance");
@@ -1698,114 +1352,102 @@
       const res = await apiCall("getGuruDashboard", { nip: currentUser.nip });
       hideLoading();
       if (res.status !== "success") return showToast(res.message, "error");
-
       guruData = res;
       document.getElementById("guruNama").innerText = currentUser.nama;
       document.getElementById("guruHeroNama").innerText = "Selamat Datang, " + currentUser.nama;
       showView("viewGuru");
-
       const perluTindakan = res.nilaiList.filter(n => String(n.Status_Koreksi).includes("Menunggu") || n.Izin_Ulang === "DIMINTA").length;
       document.getElementById("kpiGuruUjian").innerText = res.ujianList.length;
       document.getElementById("kpiGuruMateri").innerText = res.materiList.length;
       document.getElementById("kpiGuruKoreksi").innerText = perluTindakan;
       document.getElementById("kpiGuruSubmit").innerText = res.nilaiList.length;
-
       if (window.motionAnimate) window.motionAnimate(".guru-kpi", { opacity: [0, 1], y: [12, 0] }, { duration: 0.35 });
-
       const recent = [...res.nilaiList].reverse().slice(0, 5);
       document.getElementById("guruRecentList").innerHTML = recent.length === 0
         ? `<p class="text-xs text-slate-400">Belum ada siswa yang mengumpulkan ujian.</p>`
-        : recent.map(n => `
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex justify-between items-center">
-            <div><p class="font-bold text-slate-800 text-xs">${n.Nama} (Kls ${n.Kelas})</p><p class="text-[11px] text-slate-500">${n.Judul_Ujian}</p></div>
-            <span class="font-extrabold text-sm ${String(n.Status_Koreksi).includes('Menunggu') ? 'text-amber-600' : 'text-emerald-700'}">${n.Skor_Akhir}</span>
-          </div>`).join("");
-
-      updateDropdownMapel("buatKelas", "buatMapel");
-      updateDropdownMapel("matKelas", "matMapel");
-      renderGuruBankSoal();
-      renderGuruMateri();
-      renderGuruNilai();
-      switchGuruTab("BERANDA");
+        : recent.map(n => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex justify-between items-center"><div><p class="font-bold text-slate-800 text-xs">${n.Nama} (Kls ${n.Kelas})</p><p class="text-[11px] text-slate-500">${n.Judul_Ujian}</p></div><span class="font-extrabold text-sm ${String(n.Status_Koreksi).includes('Menunggu') ? 'text-amber-600' : 'text-emerald-700'}">${n.Skor_Akhir}</span></div>`).join("");
+      updateDropdownMapel("buatKelas", "buatMapel"); updateDropdownMapel("matKelas", "matMapel");
+      renderGuruBankSoal(); renderGuruMateri(); renderGuruNilai(); switchGuruTab("BERANDA");
     }
 
     function updateDropdownMapel(kelasSelectId, mapelSelectId) {
-      const k = document.getElementById(kelasSelectId).value;
-      const list = (guruData.mapelMaster || []).filter(m => String(m.Kelas) === String(k));
-      const sel = document.getElementById(mapelSelectId);
-      sel.innerHTML = list.length === 0
-        ? `<option value="Umum">Umum (Belum ada mapel dari Admin)</option>`
-        : list.map(m => `<option value="${m.Nama_Mapel}">${m.Nama_Mapel}</option>`).join("");
+      const k = document.getElementById(kelasSelectId).value, list = (guruData.mapelMaster || []).filter(m => String(m.Kelas) === String(k));
+      document.getElementById(mapelSelectId).innerHTML = list.length === 0 ? `<option value="Umum">Umum (Belum ada mapel dari Admin)</option>` : list.map(m => `<option value="${m.Nama_Mapel}">${m.Nama_Mapel}</option>`).join("");
+    }
+
+    function openAIGeneratorModal() {
+      document.getElementById("aiKisiFile").value = "";
+      document.getElementById("aiGenModal").classList.remove("hidden");
+    }
+
+    async function prosesGenerateSoalAI() {
+      const kelas = document.getElementById("buatKelas").value, mapel = document.getElementById("buatMapel").value;
+      const jumlah = document.getElementById("aiJumlah").value, tipe = document.getElementById("aiTipe").value, level = document.getElementById("aiLevel").value;
+      const kisiKisi = document.getElementById("aiKisiText").value.trim(), file = document.getElementById("aiKisiFile").files[0];
+      if (!kisiKisi && !file) return showToast("Isi kisi-kisi manual atau upload file kisi-kisi terlebih dahulu.", "error");
+      document.getElementById("aiGenModal").classList.add("hidden");
+      showLoading("AI sedang menyusun soal dari kisi-kisi...");
+      try {
+        let base64 = "";
+        if (file) {
+          if (file.type === "application/pdf") {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+            const buf = await file.arrayBuffer(), pdf = await pdfjsLib.getDocument({ data: buf }).promise, page = await pdf.getPage(1), viewport = page.getViewport({ scale: 1.6 });
+            const canvas = document.createElement("canvas"); canvas.width = viewport.width; canvas.height = viewport.height;
+            await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+            base64 = canvas.toDataURL("image/jpeg", 0.85);
+          } else base64 = await compressImageFile(file, 1400, 0.85);
+        }
+        const res = await apiCall("generateSoalAI", { kelas, mapel, jumlah, tipe, level, kisiKisi, base64, mimeType: "image/jpeg" });
+        hideLoading();
+        if (res.status !== "success") return showToast(res.message, "error");
+        draftSoal = [...draftSoal, ...res.soal.map(s => ({ ...s, bacaan: s.bacaan || "", mediaUrl: "", bobot: 10 }))];
+        renderDraftSoal();
+        showToast(res.soal.length + " soal berhasil dibuat AI! Silakan periksa sebelum disimpan.");
+      } catch (err) { hideLoading(); showToast("Gagal membuat soal AI: " + err.message, "error"); }
     }
 
     async function handleScanLKS(e) {
       const file = e.target.files[0];
       if (!file) return;
-
       if (file.type === "application/pdf") {
         if (!window.pdfjsLib) return showToast("Library PDF belum siap, coba beberapa detik lagi.", "error");
         pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
         showLoading("Membaca dokumen PDF...");
         try {
-          const buf = await file.arrayBuffer();
-          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-          const total = pdf.numPages;
+          const buf = await file.arrayBuffer(), pdf = await pdfjsLib.getDocument({ data: buf }).promise, total = pdf.numPages;
           let totalAdded = 0;
-
           for (let p = 1; p <= total; p++) {
             showLoading(`Memindai PDF halaman ${p} dari ${total}...`);
-            const page = await pdf.getPage(p);
-            const viewport = page.getViewport({ scale: 1.7 });
-            const canvas = document.createElement("canvas");
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
+            const page = await pdf.getPage(p), viewport = page.getViewport({ scale: 1.7 }), canvas = document.createElement("canvas");
+            canvas.width = viewport.width; canvas.height = viewport.height;
             await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
-
-            const imgBase64 = canvas.toDataURL("image/jpeg", 0.84);
-            const pageIdx = lksPageImages.push(imgBase64) - 1;
-
+            const imgBase64 = canvas.toDataURL("image/jpeg", 0.84), pageIdx = lksPageImages.push(imgBase64) - 1;
             const res = await apiCall("scanLKS", { base64: imgBase64, mimeType: "image/jpeg" });
             if (res.status === "success" && Array.isArray(res.soal)) {
               draftSoal = [...draftSoal, ...res.soal.map(s => ({ ...s, bacaan: s.bacaan || "", mediaUrl: "", bobot: 10, _srcPageIdx: pageIdx }))];
-              totalAdded += res.soal.length;
-              renderDraftSoal();
+              totalAdded += res.soal.length; renderDraftSoal();
             }
           }
-          hideLoading();
-          showToast(`Selesai! ${totalAdded} soal diekstrak dari ${total} halaman PDF.`);
-        } catch (err) {
-          hideLoading();
-          showToast("Gagal memproses PDF: " + err.message, "error");
-        }
-        e.target.value = "";
-        return;
+          hideLoading(); showToast(`Selesai! ${totalAdded} soal diekstrak dari ${total} halaman PDF.`);
+        } catch (err) { hideLoading(); showToast("Gagal memproses PDF: " + err.message, "error"); }
+        e.target.value = ""; return;
       }
-
       if (!file.type.startsWith("image/")) return showToast("Hanya file gambar atau PDF yang diizinkan.", "error");
-
       showLoading("Mengompres & memindai soal LKS...");
-      const imgBase64 = await compressImageFile(file, 1400, 0.85);
-      const pageIdx = lksPageImages.push(imgBase64) - 1;
+      const imgBase64 = await compressImageFile(file, 1400, 0.85), pageIdx = lksPageImages.push(imgBase64) - 1;
       const res = await apiCall("scanLKS", { base64: imgBase64, mimeType: "image/jpeg" });
-      hideLoading();
-      e.target.value = "";
+      hideLoading(); e.target.value = "";
       if (res.status !== "success") return showToast(res.message, "error");
-
       draftSoal = [...draftSoal, ...res.soal.map(s => ({ ...s, bacaan: s.bacaan || "", mediaUrl: "", bobot: 10, _srcPageIdx: pageIdx }))];
-      renderDraftSoal();
-      showToast(res.soal.length + " soal berhasil diekstrak dari LKS!");
+      renderDraftSoal(); showToast(res.soal.length + " soal berhasil diekstrak dari LKS!");
     }
 
-    function tambahSoalManual() {
-      draftSoal.push({ tipe: "PG", bacaan: "", teks: "", opsi: ["", "", "", ""], kunci: "A", mediaUrl: "", penjelasan: "", bobot: 10 });
-      renderDraftSoal();
-    }
+    function tambahSoalManual() { draftSoal.push({ tipe: "PG", bacaan: "", teks: "", opsi: ["", "", "", ""], kunci: "A", mediaUrl: "", penjelasan: "", bobot: 10 }); renderDraftSoal(); }
 
     function renderDraftSoal() {
       const box = document.getElementById("draftSoalContainer");
       document.getElementById("saveSoalBar").classList.toggle("hidden", draftSoal.length === 0);
-
       box.innerHTML = draftSoal.map((s, idx) => `
         <div class="p-4 rounded-xl border border-emerald-100 bg-emerald-50/20 space-y-3">
           <div class="flex flex-wrap justify-between items-center gap-2">
@@ -1820,222 +1462,123 @@
             </div>
             <button onclick="draftSoal.splice(${idx},1); renderDraftSoal();" class="text-xs text-rose-600 font-semibold">Hapus</button>
           </div>
-
           <div class="bg-amber-50/50 border border-amber-200/80 rounded-xl p-2.5 space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label class="text-[11px] font-bold text-amber-900">📖 Teks Bacaan / Wacana Bersama (Opsional)</label>
               ${s.bacaan ? `<button onclick="terapkanBacaan(${idx})" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-200 hover:bg-amber-300 text-amber-950">📋 Terapkan ke Soal Berikutnya</button>` : ''}
             </div>
-            <textarea oninput="draftSoal[${idx}].bacaan = this.value" rows="2" placeholder="Isi jika soal ini memakai teks bacaan bersama dengan soal lain..." class="w-full p-2 rounded-lg border border-amber-200 text-xs bg-white">${s.bacaan || ''}</textarea>
+            <textarea oninput="draftSoal[${idx}].bacaan = this.value" rows="2" placeholder="Isi jika soal ini memakai teks bacaan bersama..." class="w-full p-2 rounded-lg border border-amber-200 text-xs bg-white">${s.bacaan || ''}</textarea>
           </div>
-
           <textarea oninput="draftSoal[${idx}].teks = this.value" rows="2" placeholder="Tulis pertanyaan soal..." class="w-full p-2.5 rounded-xl border text-sm bg-white">${s.teks}</textarea>
-
           <div class="flex flex-wrap items-center gap-2">
             ${(s._srcPageIdx !== undefined && lksPageImages[s._srcPageIdx]) || lksPageImages.length > 0 ? `<button onclick="openCropModal(${idx})" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-semibold">✂️ Potong Gambar dari LKS/PDF</button>` : ''}
             ${s.tipe === 'LISTENING'
               ? `<label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-200 text-slate-800 text-xs font-semibold">🎵 Unggah Audio MP3 <input type="file" accept="audio/mp3,audio/mpeg" class="hidden" onchange="uploadMediaManual(event, ${idx})" /></label>`
-              : `<label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-200 text-slate-800 text-xs font-semibold">🖼️ Unggah Gambar Manual <input type="file" accept="image/*" class="hidden" onchange="uploadMediaManual(event, ${idx})" /></label>`
-            }
+              : `<label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-200 text-slate-800 text-xs font-semibold">🖼️ Unggah Gambar Manual <input type="file" accept="image/*" class="hidden" onchange="uploadMediaManual(event, ${idx})" /></label>`}
             ${s.mediaUrl ? `<span class="text-xs text-emerald-700 font-semibold">✓ Media terpasang</span>` : ''}
           </div>
           ${s.mediaUrl && s.tipe !== 'LISTENING' ? `<img src="${fixDriveUrl(s.mediaUrl)}" class="max-h-32 rounded-lg border" />` : ''}
-
           ${(s.tipe === 'PG' || s.tipe === 'LISTENING') ? `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${['A','B','C','D'].map((h, oIdx) => `
-                <input type="text" value="${(s.opsi && s.opsi[oIdx]) || ''}" oninput="draftSoal[${idx}].opsi[${oIdx}] = this.value" placeholder="Opsi ${h}" class="px-3 py-2 rounded-lg border text-sm bg-white" />
-              `).join("")}
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-semibold">Kunci Jawaban:</span>
-              <select onchange="draftSoal[${idx}].kunci = this.value" class="px-3 py-1.5 rounded-lg border text-xs font-bold bg-white">
-                ${['A','B','C','D'].map(h => `<option value="${h}" ${s.kunci===h?'selected':''}>${h}</option>`).join("")}
-              </select>
-            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${['A','B','C','D'].map((h, oIdx) => `<input type="text" value="${(s.opsi && s.opsi[oIdx]) || ''}" oninput="draftSoal[${idx}].opsi[${oIdx}] = this.value" placeholder="Opsi ${h}" class="px-3 py-2 rounded-lg border text-sm bg-white" />`).join("")}</div>
+            <div class="flex items-center gap-2"><span class="text-xs font-semibold">Kunci Jawaban:</span><select onchange="draftSoal[${idx}].kunci = this.value" class="px-3 py-1.5 rounded-lg border text-xs font-bold bg-white">${['A','B','C','D'].map(h => `<option value="${h}" ${s.kunci===h?'selected':''}>${h}</option>`).join("")}</select></div>
           ` : s.tipe === 'MENJODOHKAN' ? `
-            <div class="space-y-2">
-              ${(s.opsi || []).map((p, pIdx) => `
-                <div class="grid grid-cols-2 gap-2">
-                  <input type="text" value="${p.kiri}" oninput="draftSoal[${idx}].opsi[${pIdx}].kiri = this.value" placeholder="Sisi Kiri" class="px-2 py-1.5 rounded-lg border text-xs bg-white" />
-                  <input type="text" value="${p.kanan}" oninput="draftSoal[${idx}].opsi[${pIdx}].kanan = this.value" placeholder="Pasangan Kanan" class="px-2 py-1.5 rounded-lg border text-xs bg-white" />
-                </div>`).join("")}
-              <button onclick="draftSoal[${idx}].opsi.push({kiri:'',kanan:''}); renderDraftSoal();" class="text-xs text-emerald-700 font-semibold">+ Tambah Pasangan</button>
-            </div>
+            <div class="space-y-2">${(s.opsi || []).map((p, pIdx) => `<div class="grid grid-cols-2 gap-2"><input type="text" value="${p.kiri}" oninput="draftSoal[${idx}].opsi[${pIdx}].kiri = this.value" placeholder="Sisi Kiri" class="px-2 py-1.5 rounded-lg border text-xs bg-white" /><input type="text" value="${p.kanan}" oninput="draftSoal[${idx}].opsi[${pIdx}].kanan = this.value" placeholder="Pasangan Kanan" class="px-2 py-1.5 rounded-lg border text-xs bg-white" /></div>`).join("")}<button onclick="draftSoal[${idx}].opsi.push({kiri:'',kanan:''}); renderDraftSoal();" class="text-xs text-emerald-700 font-semibold">+ Tambah Pasangan</button></div>
           ` : `<p class="text-xs text-slate-500">Soal Isian/Esai akan dikoreksi manual di menu Rekap Nilai.</p>`}
-
-          <input type="text" value="${s.penjelasan || ''}" oninput="draftSoal[${idx}].penjelasan = this.value" placeholder="Penjelasan / Pembahasan Jawaban (Opsional, boleh dikosongkan)" class="w-full px-3 py-2 rounded-lg border border-dashed text-xs bg-white" />
+          <input type="text" value="${s.penjelasan || ''}" oninput="draftSoal[${idx}].penjelasan = this.value" placeholder="Penjelasan / Pembahasan Jawaban (Opsional)" class="w-full px-3 py-2 rounded-lg border border-dashed text-xs bg-white" />
         </div>`).join("");
     }
 
     function ubahTipeDraft(idx, tipe) {
       draftSoal[idx].tipe = tipe;
       if (tipe === "PG" || tipe === "LISTENING") { draftSoal[idx].opsi = ["", "", "", ""]; draftSoal[idx].kunci = "A"; }
-      else if (tipe === "MENJODOHKAN") { draftSoal[idx].opsi = [{ kiri: "", kanan: "" }, { kiri: "", kanan: "" }]; }
+      else if (tipe === "MENJODOHKAN") draftSoal[idx].opsi = [{ kiri: "", kanan: "" }, { kiri: "", kanan: "" }];
       else draftSoal[idx].opsi = [];
       renderDraftSoal();
     }
-
     function terapkanBacaan(idx) {
       const bacaanSumber = draftSoal[idx].bacaan || "";
       if (!bacaanSumber.trim()) return showToast("Teks bacaan pada soal ini masih kosong.", "warn");
-      const defaultSampai = Math.min(idx + 3, draftSoal.length);
-      const input = prompt(`Salin bacaan Soal #${idx + 1} sampai soal nomor berapa? (Total soal: ${draftSoal.length})`, defaultSampai);
+      const input = prompt(`Salin bacaan Soal #${idx + 1} sampai soal nomor berapa? (Total soal: ${draftSoal.length})`, Math.min(idx + 3, draftSoal.length));
       if (input === null) return;
       const sampai = Number(input);
-      if (isNaN(sampai) || sampai <= idx + 1 || sampai > draftSoal.length) {
-        return showToast("Nomor soal tujuan tidak valid.", "error");
-      }
-      for (let i = idx + 1; i < sampai; i++) {
-        draftSoal[i].bacaan = bacaanSumber;
-      }
-      renderDraftSoal();
-      showToast(`Bacaan diterapkan ke Soal #${idx + 1} s/d #${sampai}.`);
+      if (isNaN(sampai) || sampai <= idx + 1 || sampai > draftSoal.length) return showToast("Nomor soal tujuan tidak valid.", "error");
+      for (let i = idx + 1; i < sampai; i++) draftSoal[i].bacaan = bacaanSumber;
+      renderDraftSoal(); showToast(`Bacaan diterapkan ke Soal #${idx + 1} s/d #${sampai}.`);
     }
-
     async function uploadMediaManual(e, idx) {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       showLoading("Mengunggah media ke Google Drive...");
       if (file.type.startsWith("image/")) {
         const compressed = await compressImageFile(file, 1000, 0.82);
         const res = await apiCall("uploadMedia", { base64: compressed, mimeType: "image/jpeg", fileName: file.name });
         hideLoading();
-        if (res.status === "success") { draftSoal[idx].mediaUrl = res.url; renderDraftSoal(); showToast("Gambar berhasil diunggah!"); }
-        else showToast(res.message, "error");
+        if (res.status === "success") { draftSoal[idx].mediaUrl = res.url; renderDraftSoal(); showToast("Gambar berhasil diunggah!"); } else showToast(res.message, "error");
       } else {
         const reader = new FileReader();
         reader.onload = async () => {
           const res = await apiCall("uploadMedia", { base64: reader.result, mimeType: file.type, fileName: file.name });
           hideLoading();
-          if (res.status === "success") { draftSoal[idx].mediaUrl = res.url; renderDraftSoal(); showToast("Audio berhasil diunggah!"); }
-          else showToast(res.message, "error");
+          if (res.status === "success") { draftSoal[idx].mediaUrl = res.url; renderDraftSoal(); showToast("Audio berhasil diunggah!"); } else showToast(res.message, "error");
         };
         reader.readAsDataURL(file);
       }
     }
-
     function openCropModal(idx) {
       activeCropIdx = idx;
       const pIdx = draftSoal[idx]._srcPageIdx !== undefined ? draftSoal[idx]._srcPageIdx : lksPageImages.length - 1;
-      const img = document.getElementById("cropImageTarget");
-      img.src = lksPageImages[pIdx];
+      const img = document.getElementById("cropImageTarget"); img.src = lksPageImages[pIdx];
       document.getElementById("cropModal").classList.remove("hidden");
       if (cropperInstance) cropperInstance.destroy();
       cropperInstance = new Cropper(img, { viewMode: 1 });
     }
-    function closeCropModal() {
-      document.getElementById("cropModal").classList.add("hidden");
-      if (cropperInstance) cropperInstance.destroy();
-    }
+    function closeCropModal() { document.getElementById("cropModal").classList.add("hidden"); if (cropperInstance) cropperInstance.destroy(); }
     async function saveCroppedImage() {
-      const canvas = cropperInstance.getCroppedCanvas({ maxWidth: 900 });
-      const base64 = canvas.toDataURL("image/jpeg", 0.85);
-      closeCropModal();
-      showLoading("Menyimpan potongan gambar ke Drive...");
+      const base64 = cropperInstance.getCroppedCanvas({ maxWidth: 900 }).toDataURL("image/jpeg", 0.85);
+      closeCropModal(); showLoading("Menyimpan potongan gambar ke Drive...");
       const res = await apiCall("uploadMedia", { base64, mimeType: "image/jpeg", fileName: "crop_" + Date.now() + ".jpg" });
       hideLoading();
-      if (res.status === "success") { draftSoal[activeCropIdx].mediaUrl = res.url; renderDraftSoal(); showToast("Gambar soal berhasil dipasang!"); }
-      else showToast(res.message, "error");
+      if (res.status === "success") { draftSoal[activeCropIdx].mediaUrl = res.url; renderDraftSoal(); showToast("Gambar soal berhasil dipasang!"); } else showToast(res.message, "error");
     }
 
     function editUjian(idUjian) {
-      const u = guruData.ujianList.find(x => x.ID_Ujian === idUjian);
-      if (!u) return;
+      const u = guruData.ujianList.find(x => x.ID_Ujian === idUjian); if (!u) return;
       editingUjianId = u.ID_Ujian;
-      document.getElementById("buatKelas").value = String(u.Kelas);
-      updateDropdownMapel("buatKelas", "buatMapel");
-      document.getElementById("buatMapel").value = u.Mapel;
-      document.getElementById("buatJenis").value = u.Jenis || "UJIAN";
-      document.getElementById("buatJudul").value = u.Judul_Ujian;
-      document.getElementById("buatDurasi").value = Number(u.Durasi || 0);
-      document.getElementById("buatBerbagi").value = u.Status_Berbagi || "PRIBADI";
-      document.getElementById("buatStatus").value = u.Status_Ujian || "AKTIF";
+      document.getElementById("buatKelas").value = String(u.Kelas); updateDropdownMapel("buatKelas", "buatMapel");
+      document.getElementById("buatMapel").value = u.Mapel; document.getElementById("buatJenis").value = u.Jenis || "UJIAN";
+      document.getElementById("buatJudul").value = u.Judul_Ujian; document.getElementById("buatDurasi").value = Number(u.Durasi || 0);
+      document.getElementById("buatBerbagi").value = u.Status_Berbagi || "PRIBADI"; document.getElementById("buatStatus").value = u.Status_Ujian || "AKTIF";
       document.getElementById("buatToken").value = u.Token || "";
-
-      draftSoal = u.Soal_List.map(s => ({
-        tipe: s.Tipe_Soal,
-        bacaan: s.Bacaan || "",
-        teks: s.Teks_Soal,
-        mediaUrl: s.Media_URL || "",
-        opsi: JSON.parse(s.Opsi_JSON || "[]"),
-        kunci: s.Kunci_Jawaban || "A",
-        bobot: Number(s.Bobot || 10),
-        penjelasan: s.Penjelasan || ""
-      }));
-
+      draftSoal = u.Soal_List.map(s => ({ tipe: s.Tipe_Soal, bacaan: s.Bacaan || "", teks: s.Teks_Soal, mediaUrl: s.Media_URL || "", opsi: JSON.parse(s.Opsi_JSON || "[]"), kunci: s.Kunci_Jawaban || "A", bobot: Number(s.Bobot || 10), penjelasan: s.Penjelasan || "" }));
       document.getElementById("editModeBanner").classList.remove("hidden");
       document.getElementById("btnSimpanUjian").innerText = "Simpan Perubahan Ujian";
-      renderDraftSoal();
-      switchGuruTab("BUAT");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderDraftSoal(); switchGuruTab("BUAT"); window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
     function batalEditUjian() {
-      editingUjianId = null;
-      draftSoal = [];
-      document.getElementById("buatJudul").value = "";
-      document.getElementById("buatDurasi").value = 60;
-      document.getElementById("buatToken").value = "";
-      document.getElementById("buatJenis").value = "UJIAN";
+      editingUjianId = null; draftSoal = [];
+      document.getElementById("buatJudul").value = ""; document.getElementById("buatDurasi").value = 60;
+      document.getElementById("buatToken").value = ""; document.getElementById("buatJenis").value = "UJIAN";
       document.getElementById("editModeBanner").classList.add("hidden");
-      document.getElementById("btnSimpanUjian").innerText = "Simpan ke Bank Soal";
-      renderDraftSoal();
+      document.getElementById("btnSimpanUjian").innerText = "Simpan ke Bank Soal"; renderDraftSoal();
     }
-
     async function simpanSemuaSoal() {
-      const kelas = document.getElementById("buatKelas").value;
-      const mapel = document.getElementById("buatMapel").value;
-      const jenis = document.getElementById("buatJenis").value;
-      const judul = document.getElementById("buatJudul").value.trim();
-      const durasi = Number(document.getElementById("buatDurasi").value || 0);
-      const statusBerbagi = document.getElementById("buatBerbagi").value;
-      const statusUjian = document.getElementById("buatStatus").value;
-      const token = document.getElementById("buatToken").value.trim();
-
+      const kelas = document.getElementById("buatKelas").value, mapel = document.getElementById("buatMapel").value, jenis = document.getElementById("buatJenis").value;
+      const judul = document.getElementById("buatJudul").value.trim(), durasi = Number(document.getElementById("buatDurasi").value || 0);
+      const statusBerbagi = document.getElementById("buatBerbagi").value, statusUjian = document.getElementById("buatStatus").value, token = document.getElementById("buatToken").value.trim();
       if (!judul) return showToast("Judul ujian wajib diisi.", "error");
-      for (let i = 0; i < draftSoal.length; i++) {
-        if (!draftSoal[i].teks.trim()) return showToast(`Pertanyaan Soal #${i+1} masih kosong.`, "error");
-      }
-
+      for (let i = 0; i < draftSoal.length; i++) if (!draftSoal[i].teks.trim()) return showToast(`Pertanyaan Soal #${i+1} masih kosong.`, "error");
       showLoading(editingUjianId ? "Menyimpan perubahan ujian..." : "Menyimpan ke Bank Soal...");
-      const action = editingUjianId ? "updateUjian" : "saveUjian";
-      const res = await apiCall(action, {
-        idUjian: editingUjianId, nip: currentUser.nip, kelas, mapel, jenis, judul, durasi, statusBerbagi, statusUjian, token, soalList: draftSoal
-      });
+      const res = await apiCall(editingUjianId ? "updateUjian" : "saveUjian", { idUjian: editingUjianId, nip: currentUser.nip, kelas, mapel, jenis, judul, durasi, statusBerbagi, statusUjian, token, soalList: draftSoal });
       hideLoading();
-      if (res.status === "success") {
-        showToast(res.message);
-        batalEditUjian();
-        await loadGuruDashboard();
-        switchGuruTab("BANK");
-      } else showToast(res.message, "error");
+      if (res.status === "success") { showToast(res.message); batalEditUjian(); await loadGuruDashboard(); switchGuruTab("BANK"); } else showToast(res.message, "error");
     }
 
     function renderGuruBankSoal() {
-      const box = document.getElementById("guruBankList");
-      const summaryBox = document.getElementById("guruBankSummary");
-
-      if (guruData.ujianList.length === 0) {
-        summaryBox.innerHTML = "";
-        box.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Belum ada bank soal.</p>`;
-        return;
-      }
-
+      const box = document.getElementById("guruBankList"), summaryBox = document.getElementById("guruBankSummary");
+      if (guruData.ujianList.length === 0) { summaryBox.innerHTML = ""; box.innerHTML = `<p class="text-sm text-slate-500 col-span-full">Belum ada bank soal.</p>`; return; }
       const grouped = {};
-      guruData.ujianList.forEach(u => {
-        const m = u.Mapel || "Umum";
-        if (!grouped[m]) grouped[m] = [];
-        grouped[m].push(u);
-      });
-
+      guruData.ujianList.forEach(u => { const m = String(u.Mapel || "Umum").trim() || "Umum"; if (!grouped[m]) grouped[m] = []; grouped[m].push(u); });
       const mapelKeys = Object.keys(grouped).sort();
-
-      summaryBox.innerHTML = mapelKeys.map(m => `
-        <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
-          ✓ ${m} (${grouped[m].length})
-        </span>`).join("");
-
+      summaryBox.innerHTML = mapelKeys.map(m => `<span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">✓ ${m} (${grouped[m].length})</span>`).join("");
       box.innerHTML = mapelKeys.map(mapel => {
         const items = grouped[mapel].sort((a, b) => Number(a.Kelas) - Number(b.Kelas));
         return `
@@ -2053,18 +1596,9 @@
                     <span class="text-[11px] font-bold px-2 py-0.5 rounded ${u.Status_Ujian==='AKTIF'?'bg-emerald-700 text-white':'bg-slate-200 text-slate-700'}">${u.Status_Ujian}</span>
                     ${!u.Is_Mine ? `<span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Dibagikan: ${u.Pembuat_NIP}</span>` : ''}
                   </div>
-                  <div>
-                    <h5 class="font-bold text-slate-900 text-sm">${u.Judul_Ujian}</h5>
-                    <p class="text-xs text-slate-500 mt-0.5">${u.Soal_List.length} Soal • ${u.Durasi > 0 ? '⏱️ ' + u.Durasi + ' Menit' : 'Tanpa Batas'}${u.Token ? ' • Token: ' + u.Token : ''}</p>
-                  </div>
+                  <div><h5 class="font-bold text-slate-900 text-sm">${u.Judul_Ujian}</h5><p class="text-xs text-slate-500 mt-0.5">${u.Soal_List.length} Soal • ${u.Durasi > 0 ? '⏱️ ' + u.Durasi + ' Menit' : 'Tanpa Batas'}${u.Token ? ' • Token: ' + u.Token : ''}</p></div>
                   <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
-                    ${u.Is_Mine ? `
-                      <button onclick="editUjian('${u.ID_Ujian}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-semibold hover:bg-amber-200">✏️ Edit</button>
-                      <button onclick="toggleUjian('${u.ID_Ujian}')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50">${u.Status_Ujian==='AKTIF'?'Jadikan Draft':'Aktifkan'}</button>
-                      <button onclick="hapusUjian('${u.ID_Ujian}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100">Hapus</button>
-                    ` : `
-                      <button onclick="salinUjian('${u.ID_Ujian}')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Salin ke Bank Saya</button>
-                    `}
+                    ${u.Is_Mine ? `<button onclick="editUjian('${u.ID_Ujian}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-semibold hover:bg-amber-200">✏️ Edit</button><button onclick="toggleUjian('${u.ID_Ujian}')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50">${u.Status_Ujian==='AKTIF'?'Jadikan Draft':'Aktifkan'}</button><button onclick="hapusUjian('${u.ID_Ujian}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100">Hapus</button>` : `<button onclick="salinUjian('${u.ID_Ujian}')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Salin ke Bank Saya</button>`}
                   </div>
                 </div>`).join("")}
             </div>
@@ -2072,395 +1606,130 @@
       }).join("");
     }
 
-    async function toggleUjian(idUjian) {
-      showLoading("Mengubah status ujian...");
-      const res = await apiCall("toggleStatusUjian", { idUjian, nip: currentUser.nip });
-      hideLoading();
-      showToast(res.message, res.status === "success" ? "success" : "error");
-      if (res.status === "success") await loadGuruDashboard();
-    }
-    async function salinUjian(idUjian) {
-      showLoading("Menyalin bank soal...");
-      const res = await apiCall("copyUjian", { idUjian, nip: currentUser.nip });
-      hideLoading();
-      showToast(res.message, res.status === "success" ? "success" : "error");
-      if (res.status === "success") await loadGuruDashboard();
-    }
-    function hapusUjian(idUjian) {
-      askConfirm("Yakin ingin menghapus ujian ini secara permanen?", async () => {
-        showLoading("Menghapus ujian...");
-        const res = await apiCall("deleteUjian", { idUjian, nip: currentUser.nip });
-        hideLoading();
-        showToast(res.message, res.status === "success" ? "success" : "error");
-        if (res.status === "success") await loadGuruDashboard();
-      });
-    }
+    async function toggleUjian(idUjian) { showLoading("Mengubah status ujian..."); const res = await apiCall("toggleStatusUjian", { idUjian, nip: currentUser.nip }); hideLoading(); showToast(res.message, res.status === "success" ? "success" : "error"); if (res.status === "success") await loadGuruDashboard(); }
+    async function salinUjian(idUjian) { showLoading("Menyalin bank soal..."); const res = await apiCall("copyUjian", { idUjian, nip: currentUser.nip }); hideLoading(); showToast(res.message, res.status === "success" ? "success" : "error"); if (res.status === "success") await loadGuruDashboard(); }
+    function hapusUjian(idUjian) { askConfirm("Yakin ingin menghapus ujian ini secara permanen?", async () => { showLoading("Menghapus ujian..."); const res = await apiCall("deleteUjian", { idUjian, nip: currentUser.nip }); hideLoading(); showToast(res.message, res.status === "success" ? "success" : "error"); if (res.status === "success") await loadGuruDashboard(); }); }
 
     async function simpanMateriBaru() {
       showLoading("Menyimpan materi...");
-      const res = await apiCall("saveMateri", {
-        kelas: document.getElementById("matKelas").value,
-        mapel: document.getElementById("matMapel").value,
-        urutan: document.getElementById("matUrutan").value,
-        tipe: document.getElementById("matTipe").value,
-        judul: document.getElementById("matJudul").value.trim(),
-        isi: document.getElementById("matIsi").value.trim(),
-        link: document.getElementById("matLink").value.trim(),
-        nip: currentUser.nip
-      });
-      hideLoading();
-      showToast(res.message, res.status === "success" ? "success" : "error");
-      if (res.status === "success") await loadGuruDashboard();
+      const res = await apiCall("saveMateri", { kelas: document.getElementById("matKelas").value, mapel: document.getElementById("matMapel").value, urutan: document.getElementById("matUrutan").value, tipe: document.getElementById("matTipe").value, judul: document.getElementById("matJudul").value.trim(), isi: document.getElementById("matIsi").value.trim(), link: document.getElementById("matLink").value.trim(), nip: currentUser.nip });
+      hideLoading(); showToast(res.message, res.status === "success" ? "success" : "error"); if (res.status === "success") await loadGuruDashboard();
     }
-
-    function renderGuruMateri() {
-      document.getElementById("guruMateriList").innerHTML = guruData.materiList.map(m => `
-        <div class="p-3 rounded-xl border border-emerald-100 flex justify-between items-center">
-          <div><b>Kelas ${m.Kelas} • ${m.Mapel}</b> — Bab ${m.Urutan_Bab}: ${m.Judul}</div>
-          <button onclick="hapusMateri('${m.ID_Materi}')" class="text-xs text-rose-600 font-semibold">Hapus</button>
-        </div>`).join("");
-    }
-    function hapusMateri(idMateri) {
-      askConfirm("Hapus materi ini?", async () => {
-        showLoading("Menghapus materi...");
-        await apiCall("deleteMateri", { idMateri });
-        await loadGuruDashboard();
-      });
-    }
+    function renderGuruMateri() { document.getElementById("guruMateriList").innerHTML = guruData.materiList.map(m => `<div class="p-3 rounded-xl border border-emerald-100 flex justify-between items-center"><div><b>Kelas ${m.Kelas} • ${m.Mapel}</b> — Bab ${m.Urutan_Bab}: ${m.Judul}</div><button onclick="hapusMateri('${m.ID_Materi}')" class="text-xs text-rose-600 font-semibold">Hapus</button></div>`).join(""); }
+    function hapusMateri(idMateri) { askConfirm("Hapus materi ini?", async () => { showLoading("Menghapus materi..."); await apiCall("deleteMateri", { idMateri }); await loadGuruDashboard(); }); }
 
     function renderGuruNilai() {
       document.getElementById("guruNilaiBody").innerHTML = guruData.nilaiList.map(n => `
         <tr>
-          <td class="p-3 font-semibold">${n.Nama}</td>
-          <td class="p-3">${n.Kelas}</td>
-          <td class="p-3">${n.Judul_Ujian}</td>
-          <td class="p-3">${n.Skor_Otomatis}</td>
-          <td class="p-3 font-bold text-emerald-700">${n.Skor_Akhir}</td>
-          <td class="p-3 text-xs">
-            ${n.Status_Koreksi}
-            ${n.Izin_Ulang === 'DIMINTA' ? `<span class="block mt-1 text-[11px] font-bold text-amber-700">Minta Izin Ulang</span>` : ''}
-            ${n.Izin_Ulang === 'DISETUJUI' ? `<span class="block mt-1 text-[11px] font-bold text-emerald-700">✓ Diizinkan Ulang</span>` : ''}
-          </td>
-          <td class="p-3 flex flex-wrap gap-1.5">
-            ${String(n.Status_Koreksi).includes("Menunggu") ? `<button onclick="bukaKoreksiModal('${n.ID_Rekap}')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-xs font-semibold">Koreksi Esai</button>` : ''}
-            ${n.Izin_Ulang === "DIMINTA" ? `<button onclick="setujuiUlang('${n.ID_Rekap}')" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-semibold">✓ Izinkan Ulang</button>` : ''}
-          </td>
+          <td class="p-3 font-semibold">${n.Nama}</td><td class="p-3">${n.Kelas}</td><td class="p-3">${n.Judul_Ujian}</td><td class="p-3">${n.Skor_Otomatis}</td><td class="p-3 font-bold text-emerald-700">${n.Skor_Akhir}</td>
+          <td class="p-3 text-xs">${n.Status_Koreksi}${n.Izin_Ulang === 'DIMINTA' ? `<span class="block mt-1 text-[11px] font-bold text-amber-700">Minta Izin Ulang</span>` : ''}${n.Izin_Ulang === 'DISETUJUI' ? `<span class="block mt-1 text-[11px] font-bold text-emerald-700">✓ Diizinkan Ulang</span>` : ''}</td>
+          <td class="p-3 flex flex-wrap gap-1.5">${String(n.Status_Koreksi).includes("Menunggu") ? `<button onclick="bukaKoreksiModal('${n.ID_Rekap}')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-xs font-semibold">Koreksi Esai</button>` : ''}${n.Izin_Ulang === "DIMINTA" ? `<button onclick="setujuiUlang('${n.ID_Rekap}')" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-semibold">✓ Izinkan Ulang</button>` : ''}</td>
         </tr>`).join("");
     }
-
-    async function setujuiUlang(idRekap) {
-      showLoading("Menyetujui izin ulang...");
-      const res = await apiCall("approveUlangUjian", { idRekap });
-      hideLoading();
-      showToast(res.message, res.status === "success" ? "success" : "error");
-      if (res.status === "success") { await loadGuruDashboard(); switchGuruTab("NILAI"); }
-    }
-
+    async function setujuiUlang(idRekap) { showLoading("Menyetujui izin ulang..."); const res = await apiCall("approveUlangUjian", { idRekap }); hideLoading(); showToast(res.message, res.status === "success" ? "success" : "error"); if (res.status === "success") { await loadGuruDashboard(); switchGuruTab("NILAI"); } }
     async function bukaKoreksiModal(idRekap) {
-      activeKoreksiRekapId = idRekap;
-      showLoading("Memuat jawaban siswa...");
-      const res = await apiCall("getKoreksiDetail", { idRekap });
-      hideLoading();
+      activeKoreksiRekapId = idRekap; showLoading("Memuat jawaban siswa...");
+      const res = await apiCall("getKoreksiDetail", { idRekap }); hideLoading();
       if (res.status !== "success") return showToast(res.message, "error");
-
-      const detail = (res.detail || []).filter(d => d.tipe === "ISIAN");
-      document.getElementById("koreksiIsianBody").innerHTML = detail.map(d => `
-        <div class="p-3 bg-slate-50 rounded-xl border">
-          <p class="font-semibold text-xs text-slate-500">Soal #${d.no}: ${d.teks}</p>
-          <p class="mt-1 text-slate-900"><b>Jawaban Siswa:</b> ${d.jawabanSiswa}</p>
-        </div>`).join("");
+      document.getElementById("koreksiIsianBody").innerHTML = (res.detail || []).filter(d => d.tipe === "ISIAN").map(d => `<div class="p-3 bg-slate-50 rounded-xl border"><p class="font-semibold text-xs text-slate-500">Soal #${d.no}: ${d.teks}</p><p class="mt-1 text-slate-900"><b>Jawaban Siswa:</b> ${d.jawabanSiswa}</p></div>`).join("");
       document.getElementById("koreksiModal").classList.remove("hidden");
     }
-
-    async function simpanKoreksiEsai() {
-      const skorEsai = document.getElementById("inputSkorEsai").value;
-      showLoading("Menyimpan nilai esai...");
-      const res = await apiCall("saveKoreksiEsai", { idRekap: activeKoreksiRekapId, skorEsai });
-      hideLoading();
-      document.getElementById("koreksiModal").classList.add("hidden");
-      showToast(res.message);
-      await loadGuruDashboard();
-    }
+    async function simpanKoreksiEsai() { showLoading("Menyimpan nilai esai..."); const res = await apiCall("saveKoreksiEsai", { idRekap: activeKoreksiRekapId, skorEsai: document.getElementById("inputSkorEsai").value }); hideLoading(); document.getElementById("koreksiModal").classList.add("hidden"); showToast(res.message); await loadGuruDashboard(); }
 
     function renderGuruChart(canvasId, instanceVarName) {
       if (!window.Chart) return;
-      const map = {};
-      guruData.nilaiList.forEach(n => {
-        if (!map[n.Mapel]) map[n.Mapel] = [];
-        map[n.Mapel].push(Number(n.Skor_Akhir || 0));
-      });
-      const labels = Object.keys(map);
-      const avgs = labels.map(l => Math.round(map[l].reduce((a, b) => a + b, 0) / map[l].length));
-
+      const map = {}; guruData.nilaiList.forEach(n => { if (!map[n.Mapel]) map[n.Mapel] = []; map[n.Mapel].push(Number(n.Skor_Akhir || 0)); });
+      const labels = Object.keys(map), avgs = labels.map(l => Math.round(map[l].reduce((a, b) => a + b, 0) / map[l].length));
       const ctx = document.getElementById(canvasId).getContext("2d");
       if (window[instanceVarName]) window[instanceVarName].destroy();
-      window[instanceVarName] = new Chart(ctx, {
-        type: "bar",
-        data: { labels: labels.length ? labels : ["Belum ada data"], datasets: [{ label: "Rata-rata Nilai", data: avgs.length ? avgs : [0], backgroundColor: "#059669", borderRadius: 8 }] },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: { y: { beginAtZero: true, max: 100, grid: { color: "#f1f5f9" } }, x: { grid: { display: false } } }
-        }
-      });
+      window[instanceVarName] = new Chart(ctx, { type: "bar", data: { labels: labels.length ? labels : ["Belum ada data"], datasets: [{ label: "Rata-rata Nilai", data: avgs.length ? avgs : [0], backgroundColor: "#059669", borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100, grid: { color: "#f1f5f9" } }, x: { grid: { display: false } } } } });
     }
 
-    // ================= DASHBOARD ADMIN + FOTO SISWA + CARD MAPEL =================
     function switchAdminTab(tab) {
       activeAdminTab = tab;
       ["BERANDA", "SISWA", "GURU", "MAPEL", "MAINT"].forEach(t => {
         const cap = t.charAt(0) + t.slice(1).toLowerCase();
         document.getElementById("adminPanel" + cap).classList.toggle("hidden", t !== tab);
-        document.getElementById("aTab" + cap).className = t === tab
-          ? "px-3.5 py-1.5 rounded-xl font-semibold bg-slate-900 text-white whitespace-nowrap"
-          : "px-3.5 py-1.5 rounded-xl font-semibold hover:bg-slate-100 whitespace-nowrap";
+        document.getElementById("aTab" + cap).className = t === tab ? "px-3.5 py-1.5 rounded-xl font-semibold bg-slate-900 text-white whitespace-nowrap" : "px-3.5 py-1.5 rounded-xl font-semibold hover:bg-slate-100 whitespace-nowrap";
       });
     }
 
     async function loadAdminDashboard(targetTab = "BERANDA") {
-      showLoading("Memuat beranda admin...");
-      const res = await apiCall("getAdminData");
-      hideLoading();
+      showLoading("Memuat beranda admin..."); const res = await apiCall("getAdminData"); hideLoading();
       if (res.status !== "success") return showToast(res.message, "error");
-      adminCacheData = res;
-      showView("viewAdmin");
-
-      const lockedSiswa = res.siswa.filter(s => String(s.Status).toUpperCase() === "TERKUNCI").length;
+      adminCacheData = res; showView("viewAdmin");
       document.getElementById("kpiAdmSiswa").innerText = res.siswa.length;
-      document.getElementById("kpiAdmSiswaLock").innerText = lockedSiswa + " akun terkunci";
+      document.getElementById("kpiAdmSiswaLock").innerText = res.siswa.filter(s => String(s.Status).toUpperCase() === "TERKUNCI").length + " akun terkunci";
       document.getElementById("kpiAdmGuru").innerText = res.guru.length;
       document.getElementById("kpiAdmMapel").innerText = res.mapel.length;
-
-      const isMaint = res.system.maintenance;
-      const maintEl = document.getElementById("kpiAdmMaint");
-      const badgeEl = document.getElementById("admHeroStatusBadge");
-      maintEl.innerText = isMaint ? "AKTIF" : "NONAKTIF";
-      maintEl.className = "text-2xl font-extrabold mt-2 " + (isMaint ? "text-rose-600" : "text-emerald-700");
+      const isMaint = res.system.maintenance, maintEl = document.getElementById("kpiAdmMaint"), badgeEl = document.getElementById("admHeroStatusBadge");
+      maintEl.innerText = isMaint ? "AKTIF" : "NONAKTIF"; maintEl.className = "text-2xl font-extrabold mt-2 " + (isMaint ? "text-rose-600" : "text-emerald-700");
       badgeEl.innerText = isMaint ? "● MODE MAINTENANCE" : "● SISTEM ONLINE";
-      badgeEl.className = isMaint
-        ? "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30"
-        : "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
-
+      badgeEl.className = isMaint ? "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30" : "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
       if (window.Chart) {
         const kelasCounts = [1, 2, 3, 4, 5, 6].map(k => res.siswa.filter(s => String(s.Kelas) === String(k)).length);
         const ctxAdm = document.getElementById("adminKelasChart").getContext("2d");
         if (window.adminKelasChartInstance) window.adminKelasChartInstance.destroy();
-        window.adminKelasChartInstance = new Chart(ctxAdm, {
-          type: "bar",
-          data: { labels: ["Kelas 1", "Kelas 2", "Kelas 3", "Kelas 4", "Kelas 5", "Kelas 6"], datasets: [{ label: "Jumlah Siswa", data: kelasCounts, backgroundColor: "#0f172a", borderRadius: 8 }] },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: "#f1f5f9" } }, x: { grid: { display: false } } } }
-        });
+        window.adminKelasChartInstance = new Chart(ctxAdm, { type: "bar", data: { labels: ["Kelas 1", "Kelas 2", "Kelas 3", "Kelas 4", "Kelas 5", "Kelas 6"], datasets: [{ label: "Jumlah Siswa", data: kelasCounts, backgroundColor: "#0f172a", borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: "#f1f5f9" } }, x: { grid: { display: false } } } } });
       }
-
-      document.getElementById("admSiswaBody").innerHTML = res.siswa.map(s => `
-        <tr>
-          <td class="p-3"><div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 overflow-hidden flex items-center justify-center font-bold text-xs">${renderAvatarHTML(s.Foto_URL, s.Nama)}</div></td>
-          <td class="p-3">${s.NISN}</td><td class="p-3 font-semibold">${s.Nama}</td><td class="p-3">Kelas ${s.Kelas}</td>
-          <td class="p-3"><span class="text-xs font-bold px-2 py-0.5 rounded ${s.Status==='AKTIF'?'bg-emerald-50 text-emerald-700':'bg-rose-50 text-rose-700'}">${s.Status}</span></td>
-          <td class="p-3 flex flex-wrap gap-1.5">
-            <button onclick="bukaEditSiswa('${s.NISN}')" class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 text-xs font-semibold">✏️ Edit</button>
-            <button onclick="adminResetPin('${s.NISN}')" class="px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold">Reset PIN</button>
-            <button onclick="adminToggleSiswa('${s.NISN}')" class="px-2.5 py-1 rounded bg-amber-100 text-xs font-semibold">Kunci/Buka</button>
-          </td>
-        </tr>`).join("");
-
-      document.getElementById("admGuruBody").innerHTML = res.guru.map(g => `
-        <tr>
-          <td class="p-3">${g.NIP_Username}</td><td class="p-3 font-semibold">${g.Nama_Guru}</td><td class="p-3">${g.Role}</td>
-          <td class="p-3"><span class="text-xs font-bold px-2 py-0.5 rounded ${g.Status==='AKTIF'?'bg-emerald-50 text-emerald-700':'bg-rose-50 text-rose-700'}">${g.Status}</span></td>
-          <td class="p-3 flex flex-wrap gap-1.5">
-            <button onclick="bukaEditGuru('${g.NIP_Username}')" class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 text-xs font-semibold">✏️ Edit</button>
-            <button onclick="adminResetPass('${g.NIP_Username}')" class="px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold">Reset Pass</button>
-            <button onclick="adminToggleGuru('${g.NIP_Username}')" class="px-2.5 py-1 rounded bg-amber-100 text-xs font-semibold">Kunci/Buka</button>
-          </td>
-        </tr>`).join("");
-
+      document.getElementById("admSiswaBody").innerHTML = res.siswa.map(s => `<tr><td class="p-3"><div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 overflow-hidden flex items-center justify-center font-bold text-xs">${renderAvatarHTML(s.Foto_URL, s.Nama)}</div></td><td class="p-3">${s.NISN}</td><td class="p-3 font-semibold">${s.Nama}</td><td class="p-3">Kelas ${s.Kelas}</td><td class="p-3"><span class="text-xs font-bold px-2 py-0.5 rounded ${s.Status==='AKTIF'?'bg-emerald-50 text-emerald-700':'bg-rose-50 text-rose-700'}">${s.Status}</span></td><td class="p-3 flex flex-wrap gap-1.5"><button onclick="bukaEditSiswa('${s.NISN}')" class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 text-xs font-semibold">✏️ Edit</button><button onclick="adminResetPin('${s.NISN}')" class="px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold">Reset PIN</button><button onclick="adminToggleSiswa('${s.NISN}')" class="px-2.5 py-1 rounded bg-amber-100 text-xs font-semibold">Kunci/Buka</button></td></tr>`).join("");
+      document.getElementById("admGuruBody").innerHTML = res.guru.map(g => `<tr><td class="p-3">${g.NIP_Username}</td><td class="p-3 font-semibold">${g.Nama_Guru}</td><td class="p-3">${g.Role}</td><td class="p-3"><span class="text-xs font-bold px-2 py-0.5 rounded ${g.Status==='AKTIF'?'bg-emerald-50 text-emerald-700':'bg-rose-50 text-rose-700'}">${g.Status}</span></td><td class="p-3 flex flex-wrap gap-1.5"><button onclick="bukaEditGuru('${g.NIP_Username}')" class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 text-xs font-semibold">✏️ Edit</button><button onclick="adminResetPass('${g.NIP_Username}')" class="px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold">Reset Pass</button><button onclick="adminToggleGuru('${g.NIP_Username}')" class="px-2.5 py-1 rounded bg-amber-100 text-xs font-semibold">Kunci/Buka</button></td></tr>`).join("");
       document.getElementById("admMapelList").innerHTML = [1, 2, 3, 4, 5, 6].map(k => {
         const items = res.mapel.filter(m => String(m.Kelas) === String(k));
-        return `
-          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs flex flex-col">
-            <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
-              <h4 class="font-bold text-sm">Kelas ${k}</h4>
-              <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">${items.length} Mapel</span>
-            </div>
-            <div class="p-3 space-y-2 flex-1">
-              ${items.length === 0 ? `<p class="text-xs text-slate-400 italic py-2 text-center">Belum ada mata pelajaran</p>` : items.map(m => `
-                <div class="p-2 rounded-xl bg-slate-50 border border-slate-100 flex justify-between items-center gap-2">
-                  <span class="font-medium text-slate-800 text-xs sm:text-sm">${m.Nama_Mapel}</span>
-                  <div class="flex gap-2 shrink-0">
-                    <button onclick="bukaEditMapel('${m.ID_Mapel}')" class="text-xs text-emerald-700 font-semibold hover:underline">Edit</button>
-                    <button onclick="adminHapusMapel('${m.ID_Mapel}')" class="text-xs text-rose-600 font-semibold hover:underline">Hapus</button>
-                  </div>
-                </div>`).join("")}
-            </div>
-          </div>`;
+        return `<div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs flex flex-col"><div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between"><h4 class="font-bold text-sm">Kelas ${k}</h4><span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">${items.length} Mapel</span></div><div class="p-3 space-y-2 flex-1">${items.length === 0 ? `<p class="text-xs text-slate-400 italic py-2 text-center">Belum ada mata pelajaran</p>` : items.map(m => `<div class="p-2 rounded-xl bg-slate-50 border border-slate-100 flex justify-between items-center gap-2"><span class="font-medium text-slate-800 text-xs sm:text-sm">${m.Nama_Mapel}</span><div class="flex gap-2 shrink-0"><button onclick="bukaEditMapel('${m.ID_Mapel}')" class="text-xs text-emerald-700 font-semibold hover:underline">Edit</button><button onclick="adminHapusMapel('${m.ID_Mapel}')" class="text-xs text-rose-600 font-semibold hover:underline">Hapus</button></div></div>`).join("")}</div></div>`;
       }).join("");
-
-      document.getElementById("admMaintToggle").checked = res.system.maintenance;
-      document.getElementById("admMaintPesan").value = res.system.pesan;
+      document.getElementById("admMaintToggle").checked = res.system.maintenance; document.getElementById("admMaintPesan").value = res.system.pesan;
       switchAdminTab(targetTab);
     }
 
     function bukaEditSiswa(nisn) {
-      const s = adminCacheData.siswa.find(x => String(x.NISN) === String(nisn));
-      if (!s) return;
+      const s = adminCacheData.siswa.find(x => String(x.NISN) === String(nisn)); if (!s) return;
       adminEditCtx = { type: "SISWA", id: nisn, existingFoto: s.Foto_URL || "" };
       document.getElementById("admEditTitle").innerText = "Edit Data Siswa (NISN: " + nisn + ")";
-      document.getElementById("admEditFields").innerHTML = `
-        <div class="flex items-center gap-3 pb-2">
-          <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 overflow-hidden flex items-center justify-center font-bold">${renderAvatarHTML(s.Foto_URL, s.Nama)}</div>
-          <label class="cursor-pointer px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50">
-            <span id="edFotoLbl">📷 Ganti Foto Siswa</span>
-            <input id="edFotoFile" type="file" accept="image/*" class="hidden" onchange="previewLabelFoto(this, 'edFotoLbl')" />
-          </label>
-        </div>
-        <div><label class="text-xs font-semibold">Nama Lengkap</label><input id="edNama" value="${s.Nama}" class="w-full px-3 py-2 rounded-xl border mt-1" /></div>
-        <div><label class="text-xs font-semibold">Kelas</label>
-          <select id="edKelas" class="w-full px-3 py-2 rounded-xl border mt-1">
-            ${[1,2,3,4,5,6].map(k => `<option value="${k}" ${String(s.Kelas)===String(k)?'selected':''}>Kelas ${k}</option>`).join("")}
-          </select>
-        </div>
-        <div><label class="text-xs font-semibold">PIN</label><input id="edPin" value="${s.PIN}" class="w-full px-3 py-2 rounded-xl border mt-1" /></div>`;
+      document.getElementById("admEditFields").innerHTML = `<div class="flex items-center gap-3 pb-2"><div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 overflow-hidden flex items-center justify-center font-bold">${renderAvatarHTML(s.Foto_URL, s.Nama)}</div><label class="cursor-pointer px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50"><span id="edFotoLbl">📷 Ganti Foto Siswa</span><input id="edFotoFile" type="file" accept="image/*" class="hidden" onchange="previewLabelFoto(this, 'edFotoLbl')" /></label></div><div><label class="text-xs font-semibold">Nama Lengkap</label><input id="edNama" value="${s.Nama}" class="w-full px-3 py-2 rounded-xl border mt-1" /></div><div><label class="text-xs font-semibold">Kelas</label><select id="edKelas" class="w-full px-3 py-2 rounded-xl border mt-1">${[1,2,3,4,5,6].map(k => `<option value="${k}" ${String(s.Kelas)===String(k)?'selected':''}>Kelas ${k}</option>`).join("")}</select></div><div><label class="text-xs font-semibold">PIN</label><input id="edPin" value="${s.PIN}" class="w-full px-3 py-2 rounded-xl border mt-1" /></div>`;
       document.getElementById("adminEditModal").classList.remove("hidden");
     }
-
     function bukaEditGuru(nip) {
-      const g = adminCacheData.guru.find(x => String(x.NIP_Username) === String(nip));
-      if (!g) return;
+      const g = adminCacheData.guru.find(x => String(x.NIP_Username) === String(nip)); if (!g) return;
       adminEditCtx = { type: "GURU", id: nip };
       document.getElementById("admEditTitle").innerText = "Edit Data Guru (" + nip + ")";
-      document.getElementById("admEditFields").innerHTML = `
-        <div><label class="text-xs font-semibold">Nama Guru</label><input id="edNamaGuru" value="${g.Nama_Guru}" class="w-full px-3 py-2 rounded-xl border mt-1" /></div>
-        <div><label class="text-xs font-semibold">Mapel Ampu</label><input id="edMapelGuru" value="${g.Mapel_Ampu || ''}" class="w-full px-3 py-2 rounded-xl border mt-1" /></div>
-        <div><label class="text-xs font-semibold">Role</label>
-          <select id="edRoleGuru" class="w-full px-3 py-2 rounded-xl border mt-1">
-            <option value="GURU" ${g.Role==='GURU'?'selected':''}>GURU</option>
-            <option value="ADMIN" ${g.Role==='ADMIN'?'selected':''}>ADMIN</option>
-          </select>
-        </div>`;
+      document.getElementById("admEditFields").innerHTML = `<div><label class="text-xs font-semibold">Nama Guru</label><input id="edNamaGuru" value="${g.Nama_Guru}" class="w-full px-3 py-2 rounded-xl border mt-1" /></div><div><label class="text-xs font-semibold">Mapel Ampu</label><input id="edMapelGuru" value="${g.Mapel_Ampu || ''}" class="w-full px-3 py-2 rounded-xl border mt-1" /></div><div><label class="text-xs font-semibold">Role</label><select id="edRoleGuru" class="w-full px-3 py-2 rounded-xl border mt-1"><option value="GURU" ${g.Role==='GURU'?'selected':''}>GURU</option><option value="ADMIN" ${g.Role==='ADMIN'?'selected':''}>ADMIN</option></select></div>`;
       document.getElementById("adminEditModal").classList.remove("hidden");
     }
-
     function bukaEditMapel(idMapel) {
-      const m = adminCacheData.mapel.find(x => String(x.ID_Mapel) === String(idMapel));
-      if (!m) return;
+      const m = adminCacheData.mapel.find(x => String(x.ID_Mapel) === String(idMapel)); if (!m) return;
       adminEditCtx = { type: "MAPEL", id: idMapel };
       document.getElementById("admEditTitle").innerText = "Edit Mata Pelajaran";
-      document.getElementById("admEditFields").innerHTML = `
-        <div><label class="text-xs font-semibold">Kelas</label>
-          <select id="edMapelKelas" class="w-full px-3 py-2 rounded-xl border mt-1">
-            ${[1,2,3,4,5,6].map(k => `<option value="${k}" ${String(m.Kelas)===String(k)?'selected':''}>Kelas ${k}</option>`).join("")}
-          </select>
-        </div>
-        <div><label class="text-xs font-semibold">Nama Mata Pelajaran</label><input id="edMapelNama" value="${m.Nama_Mapel}" class="w-full px-3 py-2 rounded-xl border mt-1" /></div>`;
+      document.getElementById("admEditFields").innerHTML = `<div><label class="text-xs font-semibold">Kelas</label><select id="edMapelKelas" class="w-full px-3 py-2 rounded-xl border mt-1">${[1,2,3,4,5,6].map(k => `<option value="${k}" ${String(m.Kelas)===String(k)?'selected':''}>Kelas ${k}</option>`).join("")}</select></div><div><label class="text-xs font-semibold">Nama Mata Pelajaran</label><input id="edMapelNama" value="${m.Nama_Mapel}" class="w-full px-3 py-2 rounded-xl border mt-1" /></div>`;
       document.getElementById("adminEditModal").classList.remove("hidden");
     }
-
     async function simpanEditAdmin() {
-      showLoading("Menyimpan perubahan...");
-      let res = { status: "error", message: "Tidak valid" };
+      showLoading("Menyimpan perubahan..."); let res = { status: "error", message: "Tidak valid" };
       if (adminEditCtx.type === "SISWA") {
-        let fotoUrl = adminEditCtx.existingFoto;
-        const fileEl = document.getElementById("edFotoFile");
-        if (fileEl && fileEl.files[0]) {
-          const compressed = await compressImageFile(fileEl.files[0], 400, 0.8);
-          const up = await apiCall("uploadMedia", { base64: compressed, mimeType: "image/jpeg", fileName: "siswa_" + adminEditCtx.id + ".jpg" });
-          if (up.status === "success") fotoUrl = up.url;
-          else showToast(up.message, "error");
-        }
-        res = await apiCall("updateSiswa", {
-          nisn: adminEditCtx.id, nama: document.getElementById("edNama").value, kelas: document.getElementById("edKelas").value, pin: document.getElementById("edPin").value, fotoUrl
-        });
-      } else if (adminEditCtx.type === "GURU") {
-        res = await apiCall("updateGuru", {
-          nip: adminEditCtx.id, nama: document.getElementById("edNamaGuru").value, mapel: document.getElementById("edMapelGuru").value, role: document.getElementById("edRoleGuru").value
-        });
-      } else if (adminEditCtx.type === "MAPEL") {
-        res = await apiCall("updateMapel", {
-          idMapel: adminEditCtx.id, kelas: document.getElementById("edMapelKelas").value, namaMapel: document.getElementById("edMapelNama").value
-        });
-      }
-      hideLoading();
-      document.getElementById("adminEditModal").classList.add("hidden");
-      showToast(res.message, res.status === "success" ? "success" : "error");
+        let fotoUrl = adminEditCtx.existingFoto; const fileEl = document.getElementById("edFotoFile");
+        if (fileEl && fileEl.files[0]) { const up = await apiCall("uploadMedia", { base64: await compressImageFile(fileEl.files[0], 400, 0.8), mimeType: "image/jpeg", fileName: "siswa_" + adminEditCtx.id + ".jpg" }); if (up.status === "success") fotoUrl = up.url; else showToast(up.message, "error"); }
+        res = await apiCall("updateSiswa", { nisn: adminEditCtx.id, nama: document.getElementById("edNama").value, kelas: document.getElementById("edKelas").value, pin: document.getElementById("edPin").value, fotoUrl });
+      } else if (adminEditCtx.type === "GURU") res = await apiCall("updateGuru", { nip: adminEditCtx.id, nama: document.getElementById("edNamaGuru").value, mapel: document.getElementById("edMapelGuru").value, role: document.getElementById("edRoleGuru").value });
+      else if (adminEditCtx.type === "MAPEL") res = await apiCall("updateMapel", { idMapel: adminEditCtx.id, kelas: document.getElementById("edMapelKelas").value, namaMapel: document.getElementById("edMapelNama").value });
+      hideLoading(); document.getElementById("adminEditModal").classList.add("hidden"); showToast(res.message, res.status === "success" ? "success" : "error");
       if (res.status === "success") await loadAdminDashboard(adminEditCtx.type);
     }
-
     async function adminTambahSiswa() {
-      showLoading("Menyimpan siswa...");
-      let fotoUrl = "";
-      const fileEl = document.getElementById("admFotoSiswa");
-      if (fileEl && fileEl.files[0]) {
-        const compressed = await compressImageFile(fileEl.files[0], 400, 0.8);
-        const up = await apiCall("uploadMedia", { base64: compressed, mimeType: "image/jpeg", fileName: "siswa_" + Date.now() + ".jpg" });
-        if (up.status === "success") fotoUrl = up.url;
-      }
-      const res = await apiCall("saveSiswa", {
-        nisn: document.getElementById("admNisn").value, nama: document.getElementById("admNamaSiswa").value,
-        kelas: document.getElementById("admKelasSiswa").value, pin: document.getElementById("admPinSiswa").value, fotoUrl
-      });
-      hideLoading();
-      showToast(res.message, res.status === "success" ? "success" : "error");
-      if (res.status === "success") {
-        document.getElementById("admNisn").value = "";
-        document.getElementById("admNamaSiswa").value = "";
-        document.getElementById("admFotoSiswa").value = "";
-        document.getElementById("admFotoLabel").innerText = "📷 Foto (Opsional)";
-        await loadAdminDashboard("SISWA");
-      }
+      showLoading("Menyimpan siswa..."); let fotoUrl = ""; const fileEl = document.getElementById("admFotoSiswa");
+      if (fileEl && fileEl.files[0]) { const up = await apiCall("uploadMedia", { base64: await compressImageFile(fileEl.files[0], 400, 0.8), mimeType: "image/jpeg", fileName: "siswa_" + Date.now() + ".jpg" }); if (up.status === "success") fotoUrl = up.url; }
+      const res = await apiCall("saveSiswa", { nisn: document.getElementById("admNisn").value, nama: document.getElementById("admNamaSiswa").value, kelas: document.getElementById("admKelasSiswa").value, pin: document.getElementById("admPinSiswa").value, fotoUrl });
+      hideLoading(); showToast(res.message, res.status === "success" ? "success" : "error");
+      if (res.status === "success") { document.getElementById("admNisn").value = ""; document.getElementById("admNamaSiswa").value = ""; document.getElementById("admFotoSiswa").value = ""; document.getElementById("admFotoLabel").innerText = "📷 Foto (Opsional)"; await loadAdminDashboard("SISWA"); }
     }
-    async function adminResetPin(nisn) {
-      const pinBaru = prompt("Masukkan PIN baru untuk NISN " + nisn + ":", "1234");
-      if (!pinBaru) return;
-      const res = await apiCall("resetPinSiswa", { nisn, pinBaru });
-      showToast(res.message); await loadAdminDashboard("SISWA");
-    }
-    async function adminToggleSiswa(nisn) {
-      const res = await apiCall("toggleStatusSiswa", { nisn });
-      showToast(res.message); await loadAdminDashboard("SISWA");
-    }
-    async function adminTambahGuru() {
-      showLoading("Menyimpan guru...");
-      const res = await apiCall("saveGuru", {
-        nip: document.getElementById("admNip").value, nama: document.getElementById("admNamaGuru").value,
-        password: document.getElementById("admPassGuru").value, role: document.getElementById("admRoleGuru").value
-      });
-      hideLoading();
-      showToast(res.message, res.status === "success" ? "success" : "error");
-      if (res.status === "success") await loadAdminDashboard("GURU");
-    }
-    async function adminResetPass(nip) {
-      const passBaru = prompt("Masukkan Password baru untuk " + nip + ":", "guru123");
-      if (!passBaru) return;
-      const res = await apiCall("resetPassGuru", { nip, passBaru });
-      showToast(res.message); await loadAdminDashboard("GURU");
-    }
-    async function adminToggleGuru(nip) {
-      const res = await apiCall("toggleStatusGuru", { nip });
-      showToast(res.message); await loadAdminDashboard("GURU");
-    }
-    async function adminTambahMapel() {
-      const res = await apiCall("saveMapel", {
-        kelas: document.getElementById("admMapelKelas").value, namaMapel: document.getElementById("admMapelNama").value
-      });
-      showToast(res.message, res.status === "success" ? "success" : "error");
-      if (res.status === "success") { document.getElementById("admMapelNama").value = ""; await loadAdminDashboard("MAPEL"); }
-    }
-    async function adminHapusMapel(idMapel) {
-      await apiCall("deleteMapel", { idMapel }); await loadAdminDashboard("MAPEL");
-    }
-    async function adminPresetMapel() {
-      showLoading("Menambahkan mapel standar MI...");
-      const res = await apiCall("presetMapelMI");
-      hideLoading();
-      showToast(res.message); await loadAdminDashboard("MAPEL");
-    }
-    async function adminSimpanMaint() {
-      const res = await apiCall("saveMaintenance", {
-        maintenance: document.getElementById("admMaintToggle").checked, pesan: document.getElementById("admMaintPesan").value
-      });
-      showToast(res.message); await loadAdminDashboard("MAINT");
-    }
+    async function adminResetPin(nisn) { const pinBaru = prompt("Masukkan PIN baru untuk NISN " + nisn + ":", "1234"); if (!pinBaru) return; const res = await apiCall("resetPinSiswa", { nisn, pinBaru }); showToast(res.message); await loadAdminDashboard("SISWA"); }
+    async function adminToggleSiswa(nisn) { const res = await apiCall("toggleStatusSiswa", { nisn }); showToast(res.message); await loadAdminDashboard("SISWA"); }
+    async function adminTambahGuru() { showLoading("Menyimpan guru..."); const res = await apiCall("saveGuru", { nip: document.getElementById("admNip").value, nama: document.getElementById("admNamaGuru").value, password: document.getElementById("admPassGuru").value, role: document.getElementById("admRoleGuru").value }); hideLoading(); showToast(res.message, res.status === "success" ? "success" : "error"); if (res.status === "success") await loadAdminDashboard("GURU"); }
+    async function adminResetPass(nip) { const passBaru = prompt("Masukkan Password baru untuk " + nip + ":", "guru123"); if (!passBaru) return; const res = await apiCall("resetPassGuru", { nip, passBaru }); showToast(res.message); await loadAdminDashboard("GURU"); }
+    async function adminToggleGuru(nip) { const res = await apiCall("toggleStatusGuru", { nip }); showToast(res.message); await loadAdminDashboard("GURU"); }
+    async function adminTambahMapel() { const res = await apiCall("saveMapel", { kelas: document.getElementById("admMapelKelas").value, namaMapel: document.getElementById("admMapelNama").value }); showToast(res.message, res.status === "success" ? "success" : "error"); if (res.status === "success") { document.getElementById("admMapelNama").value = ""; await loadAdminDashboard("MAPEL"); } }
+    async function adminHapusMapel(idMapel) { await apiCall("deleteMapel", { idMapel }); await loadAdminDashboard("MAPEL"); }
+    async function adminPresetMapel() { showLoading("Menambahkan mapel standar MI..."); const res = await apiCall("presetMapelMI"); hideLoading(); showToast(res.message); await loadAdminDashboard("MAPEL"); }
+    async function adminSimpanMaint() { const res = await apiCall("saveMaintenance", { maintenance: document.getElementById("admMaintToggle").checked, pesan: document.getElementById("admMaintPesan").value }); showToast(res.message); await loadAdminDashboard("MAINT"); }
   </script>
 </body>
 </html>
