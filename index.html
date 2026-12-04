@@ -17,6 +17,7 @@
   <style>
     body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background-color: #f2f6f3; color: #0f172a; }
     .arabic-text { direction: rtl; text-align: right; font-family: "Traditional Arabic", "Amiri", serif; font-size: 1.45rem; line-height: 2.2rem; }
+    .arabic-inline { font-family: "Traditional Arabic", "Amiri", serif; font-size: 1.35rem; line-height: 2rem; unicode-bidi: isolate; }
     .madrasah-pattern {
       background-color: #064e3b;
       background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px),
@@ -813,7 +814,26 @@
     function closeConfirm(ok) { document.getElementById("confirmModal").classList.add("hidden"); if (ok && confirmCallback) confirmCallback(); confirmCallback = null; }
     function showView(id) { ["viewMaintenance", "viewLogin", "viewSiswa", "viewCBT", "viewGuru", "viewAdmin"].forEach(v => document.getElementById(v).classList.add("hidden")); document.getElementById(id).classList.remove("hidden"); }
     function isArabic(txt) { return /[\u0600-\u06FF]/.test(String(txt || "")); }
-    function formatTextRTL(txt) { const safe = String(txt || "").replace(/</g, "&lt;").replace(/>/g, "&gt;"); return isArabic(safe) ? `<div class="arabic-text">${safe}</div>` : `<div>${safe}</div>`; }
+    function formatTextRTL(txt) {
+      const safe = String(txt || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return safe.split(/\r?\n/).map(line => {
+        if (line.trim() === "") return `<div class="h-3"></div>`;
+        const hasArabic = /[\u0600-\u06FF]/.test(line);
+        const hasLatin = /[a-zA-Z]/.test(line);
+
+        // Jika 1 baris penuh huruf Arab (tanpa huruf Latin), rata kanan RTL
+        if (hasArabic && !hasLatin) {
+          return `<div dir="rtl" class="arabic-text">${line}</div>`;
+        }
+
+        // Jika campuran Indonesia + Arab, pertahankan arah LTR dan isolasi potongan Arab-nya
+        const formattedLine = hasArabic
+          ? line.replace(/([\u0600-\u06FF\u064B-\u065F\u0670]+(?:\s+[\u0600-\u06FF\u064B-\u065F\u0670]+)*)/g, '<span dir="rtl" class="arabic-inline">$1</span>')
+          : line;
+
+        return `<div dir="ltr" class="text-left">${formattedLine}</div>`;
+      }).join("");
+    }
     function fixDriveUrl(url) {
       const s = String(url || "").trim();
       if (!s) return "";
